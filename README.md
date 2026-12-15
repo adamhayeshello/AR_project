@@ -1,10 +1,10 @@
-# AR — Ahmad Raza
+# AR-Project — Ahmad Raza
 
-Small worlds, beautifully made.
+Small projects, one signature.
 
-The home of Ahmad Raza's small projects, gathered under one signature.
-A pure-black liquid-glass landing page with ambient fireflies, breathing
-glow, gloss-sweep cover cards and reversible scroll reveals.
+The complete AR home for Ahmad Raza's small projects: a night-forest
+liquid-glass landing page with fireflies, breathing teal glow, reversible
+scroll reveals and an add-a-project collection saved in the browser.
 
 ## Projects inside
 
@@ -15,8 +15,8 @@ glow, gloss-sweep cover cards and reversible scroll reveals.
 - **AURELIAN** — Bronze and Time: a cinematic Three.js scroll experience
   orbiting a real bronze horse model a full 360 degrees
 
-Cover images live in `assets/` and are embedded into `index.html`, so the
-page is fully self-contained apart from Google Fonts.
+Hero and cover images live in `assets/` and are embedded into
+`index.html`, so the page is fully self-contained apart from Google Fonts.
 
 ## Run it
 
