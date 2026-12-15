@@ -51,9 +51,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;justify-content:
 .btn.white:hover{background:var(--teal);transform:translateY(-2px);box-shadow:0 16px 38px rgba(45,212,191,.28)}
 .btn.glass{background:rgba(12,18,17,.5);color:#fff;border-color:var(--gb);backdrop-filter:blur(12px)}
 .btn.glass:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
-.scrollcue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:3;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;gap:10px}
-.scrollcue::after{content:'';width:1px;height:44px;background:linear-gradient(180deg,rgba(255,255,255,.65),transparent);animation:cue 2.2s ease-in-out infinite}
-@keyframes cue{0%,100%{transform:scaleY(.55);transform-origin:top;opacity:.5}50%{transform:scaleY(1);opacity:1}}
 .rise{opacity:0;transform:translateY(34px);filter:blur(10px);animation:rise 1.15s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes rise{to{opacity:1;transform:none;filter:blur(0)}}
 .d1{animation-delay:.15s}.d2{animation-delay:.32s}.d3{animation-delay:.52s}.d4{animation-delay:.72s}
@@ -152,7 +149,6 @@ footer p{position:relative;color:var(--muted);line-height:1.85;font-weight:300;m
       <button class="btn glass" data-add>＋ Add a project →</button>
     </div>
   </div>
-  <div class="scrollcue">Scroll</div>
 </header>
 
 <section class="shining rv">
