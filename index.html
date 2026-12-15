@@ -99,11 +99,12 @@ nav{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;justify-content:
 .rv.in{opacity:1;transform:none;filter:blur(0)}
 /* ---------- next / footer ---------- */
 footer{position:relative;z-index:1;text-align:center;padding:130px 6vw 56px;overflow:hidden;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.88) 34%,rgba(0,0,0,.94));backdrop-filter:blur(6px)}
-footer .wave{position:absolute;left:50%;top:8%;transform:translateX(-50%);width:min(1200px,130vw);opacity:.5;pointer-events:none}
+footer .wave{position:absolute;left:50%;top:4%;transform:translateX(-50%);width:min(1500px,160vw);opacity:.95;pointer-events:none;filter:drop-shadow(0 0 14px rgba(226,232,240,.35))}
 footer h2{position:relative;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(42px,6.4vw,82px);line-height:1.08;margin:24px 0 22px}
 footer p{position:relative;color:var(--muted);line-height:1.85;font-weight:300;max-width:560px;margin:0 auto 36px}
-.footbar{position:relative;border-top:1px solid rgba(255,255,255,.12);margin-top:90px;padding-top:28px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:12.5px;color:rgba(255,255,255,.5)}
-.footbar .sig{font-family:var(--serif);font-style:italic;font-size:15px;color:rgba(255,255,255,.8)}
+.howpill{position:relative;display:inline-flex;align-items:center;padding:10px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(10,14,13,.55);backdrop-filter:blur(10px);font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.backbtn{position:relative;display:inline-flex;align-items:center;gap:9px;padding:16px 34px;border-radius:999px;background:rgba(16,20,20,.72);border:1px solid rgba(255,255,255,.30);color:#fff;font-size:14.5px;font-weight:600;text-decoration:none;backdrop-filter:blur(12px);transition:all .35s cubic-bezier(.22,1,.36,1)}
+.backbtn:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
 /* ---------- modal ---------- */
 .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(10px)}
 .modal.open{display:flex}
@@ -123,8 +124,7 @@ footer p{position:relative;color:var(--muted);line-height:1.85;font-weight:300;m
   .row .txt{padding:26px 26px 30px}
   .collection{padding-top:80px}.col-head{margin-bottom:40px}
   .hero{padding-top:120px}
-  .footbar{justify-content:center;text-align:center}
-}
+  }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -207,15 +207,25 @@ footer p{position:relative;color:var(--muted);line-height:1.85;font-weight:300;m
 </main>
 
 <footer>
-  <svg class="wave" viewBox="0 0 1200 220" fill="none" aria-hidden="true">
-    <path d="M0 130 C 200 40, 380 200, 600 110 S 1000 30, 1200 120" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>
-    <path d="M0 155 C 220 70, 400 220, 620 135 S 1010 60, 1200 145" stroke="rgba(94,234,212,.28)" stroke-width="1.2"/>
-    <path d="M0 105 C 180 20, 360 175, 580 88 S 990 10, 1200 95" stroke="rgba(255,255,255,.16)" stroke-width="1"/>
+  <svg class="wave" viewBox="0 0 1500 340" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="silver" x1="0" y1="0" x2="1500" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#f8fafc" stop-opacity=".95"/>
+        <stop offset=".28" stop-color="#94a3b8" stop-opacity=".45"/>
+        <stop offset=".55" stop-color="#e2e8f0" stop-opacity=".85"/>
+        <stop offset=".8" stop-color="#64748b" stop-opacity=".4"/>
+        <stop offset="1" stop-color="#f1f5f9" stop-opacity=".95"/>
+      </linearGradient>
+    </defs>
+    <path d="M-40 210 C 260 90, 520 300, 820 185 S 1290 70, 1540 175" stroke="url(#silver)" stroke-width="3.2" opacity=".9"/>
+    <path d="M-40 238 C 280 125, 540 325, 840 212 S 1300 100, 1540 202" stroke="url(#silver)" stroke-width="1.6" opacity=".65"/>
+    <path d="M-40 182 C 240 62, 500 272, 800 158 S 1280 42, 1540 148" stroke="url(#silver)" stroke-width="1.3" opacity=".55"/>
+    <path d="M-40 262 C 300 155, 560 345, 860 238 S 1310 128, 1540 228" stroke="url(#silver)" stroke-width=".9" opacity=".4"/>
   </svg>
-  <h2 class="rv">Your next idea<br>belongs here.</h2>
-  <p class="rv">Small projects, gathered under one signature — each one a little world of its own, kept together in the dark and the light.</p>
-  <button class="btn white rv" data-add>＋ Add a project →</button>
-  <div class="footbar"><span>Small projects, one signature.</span></div>
+  <span class="howpill rv">How AR works</span>
+  <h2 class="rv">You dream it. AR ships it.</h2>
+  <p class="rv">One home for every small project — each with its own room, its own light, and the same signature underneath. New builds are added here as they are finished.</p>
+  <a class="backbtn rv" href="#collection">Back to the projects ↗</a>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Add a project">
