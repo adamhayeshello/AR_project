@@ -25,3 +25,9 @@ Open `index.html` in any browser — no build step.
 ## Live
 
 https://adamhayeshello.github.io/AR_project/
+
+Project pages (click a card on the home page):
+
+- VÉLORA — https://adamhayeshello.github.io/AR_project/velora/
+- Ma TechnoCam — https://adamhayeshello.github.io/AR_project/ma-technocam/
+- AURELIAN — https://adamhayeshello.github.io/AR_project/aurelian/
