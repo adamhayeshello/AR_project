@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AR — Ahmad Raza · Small Projects, One Signature</title>
+<meta name="description" content="AR is the home of Ahmad Raza's small projects — VÉLORA luxury perfume and Ma TechnoCam jewellery CAD/CAM, gathered under one signature.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --serif:'Playfair Display',Georgia,serif;
+    --sans:'Inter',system-ui,-apple-system,sans-serif;
+    --glass:rgba(255,255,255,.05);
+    --glass-border:rgba(255,255,255,.16);
+    --muted:rgba(255,255,255,.55);
+  }
+  html{scroll-behavior:smooth}
+  body{background:#000;color:#fff;font-family:var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  ::selection{background:rgba(45,212,191,.35)}
+
+  /* scroll progress */
+  #progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;
+    background:linear-gradient(90deg,#2dd4bf,#f59e0b,#a78bfa);box-shadow:0 0 12px rgba(45,212,191,.8)}
+
+  /* ---------- nav ---------- */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+    padding:26px 4vw;animation:navIn 1.1s cubic-bezier(.22,1,.36,1) both}
+  @keyframes navIn{from{opacity:0;transform:translateY(-28px)}to{opacity:1;transform:none}}
+  .monogram{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff}
+  .ring{width:44px;height:44px;border-radius:50%;border:1px solid var(--glass-border);display:grid;place-items:center;
+    font-family:var(--serif);font-style:italic;font-size:15px;position:relative;background:var(--glass);backdrop-filter:blur(8px)}
+  .ring::before{content:'';position:absolute;inset:-1px;border-radius:50%;
+    background:conic-gradient(from 0deg,transparent 0 70%,rgba(45,212,191,.9) 82%,transparent 100%);
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+            mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+    animation:spin 7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .monogram small{display:block;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .monogram b{font-weight:500;font-size:14px;letter-spacing:.06em}
+  .pillnav{display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(20,20,24,.45);
+    border:1px solid var(--glass-border);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+  .pillnav a{color:rgba(255,255,255,.82);text-decoration:none;font-size:12.5px;padding:8px 16px;border-radius:999px;transition:.35s}
+  .pillnav a:hover{background:rgba(255,255,255,.1);color:#fff}
+  .pillnav a.cta{background:#fff;color:#000;font-weight:600}
+  .pillnav a.cta:hover{background:#e8fff9}
+  @media(max-width:640px){.pillnav a:not(.cta){display:none}.monogram small{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:118vh;display:flex;flex-direction:column;align-items:center;
+    padding:19vh 6vw 0;text-align:center;overflow:hidden}
+  .meadow{position:absolute;left:-4%;right:-4%;bottom:-6%;height:72%;pointer-events:none;will-change:transform}
+  .meadow-inner{position:absolute;inset:0;animation:kenburns 26s ease-in-out infinite alternate;transform-origin:50% 90%}
+  @keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.09) translateY(-2.2%)}}
+  .glow{position:absolute;left:50%;bottom:8%;width:74vw;height:46vh;transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(45,212,191,.34),rgba(14,116,144,.16) 42%,transparent 70%);
+    filter:blur(28px);animation:breathe 6.5s ease-in-out infinite}
+  .glow.amber{left:12%;bottom:16%;width:36vw;height:34vh;
+    background:radial-gradient(ellipse at center,rgba(245,158,11,.20),transparent 68%);animation-delay:-2s}
+  .glow.violet{left:auto;right:4%;bottom:20%;width:34vw;height:32vh;transform:none;
+    background:radial-gradient(ellipse at center,rgba(167,139,250,.18),transparent 68%);animation-delay:-4s}
+  @keyframes breathe{0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.13)}}
+  .glow.amber,.glow.violet{animation-name:breatheSide}
+  @keyframes breatheSide{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.16)}}
+  .meadow svg{position:absolute;inset:0;width:100%;height:100%}
+  .fade-bottom{position:absolute;left:0;right:0;bottom:0;height:34%;
+    background:linear-gradient(to bottom,transparent,#000 88%);pointer-events:none}
+  #fireflies{position:absolute;inset:0;pointer-events:none}
+  .hero-content{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;will-change:transform,opacity}
+  .badge{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;
+    background:var(--glass);border:1px solid var(--glass-border);backdrop-filter:blur(10px);
+    font-size:12px;color:rgba(255,255,255,.75);animation:rise 1s .15s cubic-bezier(.22,1,.36,1) both,floaty 5.5s 1.4s ease-in-out infinite}
+  .badge i{font-style:normal;background:#fff;color:#000;font-weight:600;font-size:11px;padding:3px 10px;border-radius:999px}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(44px,7.4vw,104px);
+    line-height:1.04;letter-spacing:-.01em;margin-top:34px;padding-bottom:.12em}
+  h1 .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+  h1 .line span{display:inline-block;animation:lineUp 1.25s cubic-bezier(.22,1,.36,1) both}
+  h1 .line:nth-child(2) span{animation-delay:.22s}
+  @keyframes lineUp{from{opacity:0;transform:translateY(72%);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+  @keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+  .shimmer{background:linear-gradient(100deg,#fff 30%,#99f6e4 46%,#fde68a 54%,#fff 70%);
+    background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shimmerMove 5.5s ease-in-out infinite}
+  @keyframes shimmerMove{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+  .sub{margin-top:26px;max-width:560px;color:var(--muted);font-size:15.5px;line-height:1.75;font-weight:300;
+    animation:rise 1.1s .55s cubic-bezier(.22,1,.36,1) both}
+  .hero-btns{margin-top:38px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;
+    animation:rise 1.1s .75s cubic-bezier(.22,1,.36,1) both}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:999px;font-size:13.5px;
+    text-decoration:none;color:#fff;background:var(--glass);border:1px solid var(--glass-border);
+    backdrop-filter:blur(10px);transition:.4s;cursor:pointer;font-family:var(--sans)}
+  .btn .arr{transition:transform .4s}
+  .btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);box-shadow:0 0 26px rgba(45,212,191,.22)}
+  .btn:hover .arr{transform:translate(3px,-3px)}
+  .btn.plain{background:none;border-color:transparent;color:rgba(255,255,255,.85)}
+  .scroll-cue{position:relative;z-index:3;margin-top:auto;padding-bottom:7vh;display:flex;flex-direction:column;
+    align-items:center;gap:10px;color:var(--muted);font-size:10px;letter-spacing:.4em;text-transform:uppercase;
+    animation:rise 1.2s 1.1s both}
+  .scroll-cue::after{content:'';width:1px;height:52px;
+    background:linear-gradient(to bottom,rgba(255,255,255,.65),transparent);
+    animation:cueDrop 2.2s ease-in-out infinite;transform-origin:top}
+  @keyframes cueDrop{0%{transform:scaleY(0);opacity:0}35%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) translateY(14px);opacity:0}}
+
+  /* ---------- word strip ---------- */
+  .strip{padding:9vh 6vw 4vh;text-align:center;overflow:hidden}
+  .strip p{font-size:10.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);margin-bottom:30px}
+  .strip-row{display:flex;justify-content:center;gap:clamp(26px,5.5vw,84px);flex-wrap:wrap;will-change:transform}
+  .strip-row span{font-family:var(--serif);font-style:italic;font-size:clamp(19px,2.3vw,29px);color:rgba(255,255,255,.62);
+    transition:color .4s}
+  .strip-row span:hover{color:#fff}
+
+  /* ---------- projects ---------- */
+  .projects{padding:13vh 7vw 6vh;max-width:1440px;margin:0 auto}
+  .eyebrow{display:inline-block;padding:7px 18px;border-radius:999px;background:var(--glass);
+    border:1px solid var(--glass-border);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+  .projects-head{text-align:center;margin-bottom:11vh}
+  .projects-head h2{font-family:var(--serif);font-style:italic;font-weight:500;
+    font-size:clamp(34px,4.8vw,66px);margin-top:28px;line-height:1.12;padding-bottom:.1em}
+  .row{display:grid;grid-template-columns:38% 1fr;gap:7%;align-items:center;margin-bottom:17vh;will-change:transform,opacity}
+  .row.flip{grid-template-columns:1fr 38%}
+  .row.flip .row-text{order:2}.row.flip .card{order:1}
+  .row-text h3{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(27px,3.1vw,44px);
+    line-height:1.18;padding-bottom:.1em}
+  .row-text .cat{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:#5eead4;margin-bottom:18px}
+  .row.flip .cat{color:#fcd34d}
+  .row-text p{color:var(--muted);font-size:15px;line-height:1.8;font-weight:300;margin:20px 0 26px;max-width:44ch}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+  .tags span{font-size:11px;padding:6px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.7)}
+  .card{position:relative;border-radius:20px;border:1px solid rgba(255,255,255,.15);overflow:hidden;
+    aspect-ratio:1.43/1;background:#050507;box-shadow:0 40px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.14);
+    transition:transform .6s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d}
+  .card-art{position:absolute;inset:-7%;will-change:transform}
+  .card-art.velora{background:
+    radial-gradient(ellipse 62% 46% at 78% 8%,rgba(124,58,237,.85),transparent 62%),
+    radial-gradient(ellipse 55% 60% at 12% 96%,rgba(217,119,6,.75),transparent 60%),
+    radial-gradient(ellipse 40% 34% at 50% 55%,rgba(45,212,191,.28),transparent 70%),
+    linear-gradient(150deg,#12081f,#000 55%,#1a0e02)}
+  .card-art.technocam{background:
+    radial-gradient(ellipse 58% 44% at 84% 88%,rgba(220,38,38,.55),transparent 60%),
+    radial-gradient(ellipse 52% 58% at 10% 6%,rgba(245,158,11,.7),transparent 58%),
+    radial-gradient(ellipse 42% 36% at 52% 48%,rgba(59,130,246,.34),transparent 70%),
+    linear-gradient(210deg,#170d02,#000 55%,#0a0618)}
+  .card-art.custom{background:
+    radial-gradient(ellipse 60% 50% at 80% 10%,var(--accent,#2dd4bf),transparent 62%),
+    linear-gradient(150deg,#0b0b12,#000 60%)}
+  .ribbon{position:absolute;left:-12%;right:-12%;height:120px;border-radius:50%;filter:blur(2px);opacity:.85;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
+    animation:ribbonDrift 11s ease-in-out infinite alternate}
+  .ribbon.r1{top:16%;transform:rotate(-9deg)}
+  .ribbon.r2{bottom:10%;transform:rotate(7deg);animation-delay:-5s;opacity:.5}
+  @keyframes ribbonDrift{from{translate:-4% 0}to{translate:4% 14px}}
+  .card-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:8%;z-index:2}
+  .card-inner .mini-nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
+    padding:16px 22px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.65);
+    background:linear-gradient(to bottom,rgba(0,0,0,.4),transparent)}
+  .card-inner .mini-nav b{background:#fff;color:#000;padding:5px 13px;border-radius:999px;letter-spacing:.05em;text-transform:none;font-size:11px}
+  .card-inner h4{font-size:clamp(21px,2.7vw,38px);font-weight:600;line-height:1.22;letter-spacing:-.01em;max-width:16ch;
+    text-shadow:0 4px 30px rgba(0,0,0,.6)}
+  .card-inner h4 em{font-family:var(--serif);font-style:italic;font-weight:500}
+  .card-inner p{margin-top:14px;font-size:12.5px;color:rgba(255,255,255,.66);max-width:38ch;line-height:1.7}
+  .card-inner .open{margin-top:22px;background:#fff;color:#000;font-size:12.5px;font-weight:600;
+    padding:10px 22px;border-radius:999px;text-decoration:none;transition:.35s}
+  .card-inner .open:hover{box-shadow:0 0 30px rgba(255,255,255,.45);transform:translateY(-2px)}
+  .gloss{position:absolute;top:-30%;bottom:-30%;width:42%;left:-60%;z-index:3;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.20),rgba(255,255,255,.05),transparent);
+    transform:skewX(-18deg);animation:glossSweep 6.5s ease-in-out infinite}
+  .row.flip .gloss{animation-delay:-3.2s}
+  @keyframes glossSweep{0%,55%{left:-60%}85%,100%{left:130%}}
+  .status{position:absolute;bottom:16px;left:22px;z-index:4;font-size:10.5px;letter-spacing:.26em;
+    text-transform:uppercase;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:8px}
+  .status::before{content:'';width:7px;height:7px;border-radius:50%;background:#34d399;
+    box-shadow:0 0 10px #34d399;animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+  .card-actions{position:absolute;bottom:12px;right:16px;z-index:4;display:flex;gap:8px}
+  .card-actions button{background:rgba(10,10,14,.55);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.85);
+    font-size:11px;padding:7px 14px;border-radius:999px;cursor:pointer;backdrop-filter:blur(8px);transition:.3s;font-family:var(--sans)}
+  .card-actions button:hover{background:rgba(255,255,255,.16);color:#fff}
+  @media(max-width:860px){
+    .row,.row.flip{grid-template-columns:1fr;gap:34px;margin-bottom:13vh}
+    .row.flip .row-text{order:1}.row.flip .card{order:2}
+  }
+
+  .add-wrap{text-align:center;padding:2vh 0 6vh}
+
+  /* ---------- closing ---------- */
+  .closing{position:relative;padding:26vh 6vw 20vh;text-align:center;overflow:hidden}
+  .wave{position:absolute;left:-6%;right:-6%;top:16%;height:190px;pointer-events:none;will-change:transform}
+  .wave svg{width:100%;height:100%;overflow:visible}
+  .wave .flow{animation:waveFlow 9s ease-in-out infinite alternate}
+  @keyframes waveFlow{from{transform:translateX(-2.5%)}to{transform:translateX(2.5%)}}
+  .closing .inner{position:relative;z-index:2}
+  .closing h2{font-family:var(--serif);font-style:italic;font-weight:500;
+    font-size:clamp(38px,5.6vw,80px);margin-top:30px;line-height:1.1;padding-bottom:.12em}
+  .closing p{color:var(--muted);font-weight:300;line-height:1.8;margin:24px auto 38px;max-width:52ch;font-size:15px}
+  .sign{margin-top:12vh;font-family:var(--serif);font-style:italic;color:rgba(255,255,255,.4);font-size:15px}
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:20px;
+    background:rgba(0,0,0,.72);backdrop-filter:blur(10px)}
+  .modal.open{display:grid}
+  .panel{width:min(480px,100%);border-radius:22px;border:1px solid var(--glass-border);
+    background:rgba(16,16,22,.9);padding:34px;box-shadow:0 50px 120px rgba(0,0,0,.8);
+    animation:rise .55s cubic-bezier(.22,1,.36,1) both;max-height:92vh;overflow:auto}
+  .panel h3{font-family:var(--serif);font-style:italic;font-weight:500;font-size:28px;margin-bottom:24px}
+  .panel label{display:block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:16px 0 7px}
+  .panel input,.panel textarea,.panel select{width:100%;background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.14);border-radius:12px;color:#fff;padding:12px 14px;
+    font-family:var(--sans);font-size:14px;outline:none;transition:.3s}
+  .panel input:focus,.panel textarea:focus,.panel select:focus{border-color:rgba(94,234,212,.6)}
+  .panel select option{background:#101016}
+  .panel .rowbtns{display:flex;gap:12px;margin-top:28px}
+  .panel .rowbtns .btn{flex:1;justify-content:center}
+  .btn.solid{background:#fff;color:#000;font-weight:600;border-color:#fff}
+  .btn.solid:hover{background:#e8fff9}
+
+  .reveal{opacity:0}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <a class="monogram" href="#top">
+    <span class="ring">AR</span>
+    <span><b>Ahmad Raza</b><small>Small projects · one signature</small></span>
+  </a>
+  <div class="pillnav">
+    <a href="#top">Home</a>
+    <a href="#projects">Projects</a>
+    <a href="#velora">VÉLORA</a>
+    <a href="#technocam">Ma TechnoCam</a>
+    <a class="cta" href="#projects">Explore ↗</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="meadow" id="meadow">
+    <div class="meadow-inner">
+      <div class="glow"></div><div class="glow amber"></div><div class="glow violet"></div>
+      <svg id="flowers" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+    </div>
+    <div class="fade-bottom"></div>
+  </div>
+  <canvas id="fireflies"></canvas>
+
+  <div class="hero-content" id="heroContent">
+    <div class="badge"><i>AR</i> The home of Ahmad Raza&rsquo;s small projects</div>
+    <h1>
+      <span class="line"><span>Small projects,</span></span>
+      <span class="line"><span class="shimmer">one signature.</span></span>
+    </h1>
+    <p class="sub">Every build gathered under one roof — a luxury perfume house, a jewellery
+      CAD/CAM studio, and whatever is made next. Designed slowly, finished properly.</p>
+    <div class="hero-btns">
+      <a class="btn" href="#projects">See the projects <span class="arr">↗</span></a>
+      <a class="btn plain" href="#closing">▶&nbsp; The idea</a>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</header>
+
+<section class="strip">
+  <p>Gathered under AR</p>
+  <div class="strip-row" id="stripRow">
+    <span>VÉLORA</span><span>Ma TechnoCam</span><span>Milo AI</span><span>Portfolio</span><span>Next build</span>
+  </div>
+</section>
+
+<main class="projects" id="projects">
+  <div class="projects-head reveal" data-reveal>
+    <span class="eyebrow">The Collection</span>
+    <h2>Two projects. Zero noise.</h2>
+  </div>
+  <div id="projectRows"></div>
+  <div class="add-wrap reveal" data-reveal>
+    <button class="btn" id="addBtn">＋ Add a project <span class="arr">↗</span></button>
+  </div>
+</main>
+
+<section class="closing" id="closing">
+  <div class="wave" id="wave">
+    <svg viewBox="0 0 1600 190" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#000"/><stop offset=".18" stop-color="#9ca3af"/>
+          <stop offset=".34" stop-color="#fff"/><stop offset=".5" stop-color="#6b7280"/>
+          <stop offset=".68" stop-color="#e5e7eb"/><stop offset=".85" stop-color="#374151"/>
+          <stop offset="1" stop-color="#000"/>
+        </linearGradient>
+      </defs>
+      <g class="flow" fill="none" stroke="url(#chrome)" stroke-linecap="round">
+        <path d="M-40 118 C 260 40, 520 168, 820 96 S 1360 30, 1660 108" stroke-width="7" opacity=".95"/>
+        <path d="M-40 134 C 300 66, 560 182, 860 112 S 1380 52, 1660 124" stroke-width="3" opacity=".65"/>
+        <path d="M-40 102 C 240 26, 500 150, 800 82 S 1340 14, 1660 92" stroke-width="2" opacity=".45"/>
+      </g>
+    </svg>
+  </div>
+  <div class="inner reveal" data-reveal>
+    <span class="eyebrow">How AR Works</span>
+    <h2>You dream it. AR ships it.</h2>
+    <p>One home for every small project — each with its own room, its own light,
+       and the same signature underneath. New builds are added here as they are finished.</p>
+    <a class="btn" href="#projects">Back to the projects <span class="arr">↗</span></a>
+    <div class="sign">— AR · Ahmad Raza</div>
+  </div>
+</section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="panel">
+    <h3 id="modalTitle">Add a project</h3>
+    <form id="projectForm">
+      <label for="fName">Project name</label>
+      <input id="fName" required maxlength="60" placeholder="e.g. Milo AI">
+      <label for="fCat">Category</label>
+      <input id="fCat" maxlength="60" placeholder="e.g. Shopify AI Chatbot">
+      <label for="fDesc">Description</label>
+      <textarea id="fDesc" rows="3" maxlength="280" placeholder="What is this project?"></textarea>
+      <label for="fTags">Tags (comma separated)</label>
+      <input id="fTags" maxlength="120" placeholder="Design, Motion, Store">
+      <label for="fLink">Link (optional)</label>
+      <input id="fLink" type="url" placeholder="https://…">
+      <label for="fStatus">Status</label>
+      <select id="fStatus">
+        <option>Live</option><option>In progress</option><option>Concept</option><option>Archived</option>
+      </select>
+      <label for="fAccent">Accent colour</label>
+      <input id="fAccent" type="color" value="#2dd4bf" style="height:46px;padding:6px">
+      <div class="rowbtns">
+        <button type="button" class="btn" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn solid">Save project</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+/* ================= projects data ================= */
+const SEED = [
+  { id:'velora', name:'VÉLORA', category:'Luxury Perfume Website', art:'velora',
+    headline:'The art of <em>fragrance,</em> bottled in motion.',
+    desc:'A complete animated perfume house — a signature bottle that travels through the page as you scroll, opens its cap, sprays, and lets the scent unfold minute by minute with its projection.',
+    tags:['Scent Journey','Personalisation','Gift Box','Store'], link:'', status:'Live concept', accent:'#a78bfa' },
+  { id:'technocam', name:'Ma TechnoCam', category:'Jewellery CAD/CAM Studio · Dubai / Ajman', art:'technocam',
+    headline:'Designed in CAD. <em>Crafted</em> in gold.',
+    desc:'A luxury brown-and-gold website for a high-end jewellery design studio — custom CAD design, 3D wax models, casting and enamel art, presented with cinematic spacing and light.',
+    tags:['CAD Design','Wax Models','Casting','Enamel Art'], link:'', status:'In progress', accent:'#f59e0b' }
+];
+const KEY = 'ar-projects-v1';
+let projects;
+try { projects = JSON.parse(localStorage.getItem(KEY)) || null; } catch(e){ projects = null; }
+if (!Array.isArray(projects) || !projects.length) projects = SEED.slice();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(projects)); } catch(e){} };
+const esc = s => String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function renderProjects(){
+  const wrap = document.getElementById('projectRows');
+  wrap.innerHTML = projects.map((p,i)=>`
+    <article class="row ${i%2?'flip':''}" id="${esc(p.id)}" data-row>
+      <div class="row-text">
+        <div class="cat">${esc(p.category)}</div>
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.desc)}</p>
+        <div class="tags">${(p.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+        ${p.link ? `<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">Open project <span class="arr">↗</span></a>`
+                 : `<button class="btn" data-edit="${i}">Add its link <span class="arr">↗</span></button>`}
+      </div>
+      <div class="card" data-card>
+        <div class="card-art ${p.art||'custom'}" ${p.art?'':`style="--accent:${esc(p.accent||'#2dd4bf')}"`} data-art>
+          <div class="ribbon r1"></div><div class="ribbon r2"></div>
+        </div>
+        <div class="card-inner">
+          <div class="mini-nav"><span>${esc(p.name)}</span><b>${esc(p.status||'Live')}</b></div>
+          <h4>${p.headline || esc(p.name)}</h4>
+          <p>${esc(p.category)}</p>
+          ${p.link ? `<a class="open" href="${esc(p.link)}" target="_blank" rel="noopener">Open project</a>` : ''}
+        </div>
+        <div class="gloss"></div>
+        <div class="status">${esc(p.status||'Live')}</div>
+        <div class="card-actions">
+          <button data-edit="${i}">Edit</button>
+          <button data-del="${i}">Delete</button>
+        </div>
+      </div>
+    </article>`).join('');
+  bindCards(); bindActions();
+}
+
+/* card tilt + gloss follows pointer */
+function bindCards(){
+  document.querySelectorAll('[data-card]').forEach(card=>{
+    card.addEventListener('pointermove', e=>{
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX-r.left)/r.width - .5, y = (e.clientY-r.top)/r.height - .5;
+      card.style.transform = `perspective(1100px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-4px)`;
+    });
+    card.addEventListener('pointerleave', ()=> card.style.transform = '');
+  });
+}
+
+/* add / edit / delete */
+let editing = -1;
+const modal = document.getElementById('modal');
+function openModal(i){
+  editing = i;
+  const p = i>=0 ? projects[i] : {};
+  document.getElementById('modalTitle').textContent = i>=0 ? 'Edit project' : 'Add a project';
+  fName.value=p.name||''; fCat.value=p.category||''; fDesc.value=p.desc||'';
+  fTags.value=(p.tags||[]).join(', '); fLink.value=p.link||'';
+  fStatus.value=['Live','In progress','Concept','Archived'].includes(p.status)?p.status:'Live';
+  fAccent.value=p.accent||'#2dd4bf';
+  modal.classList.add('open'); fName.focus();
+}
+function bindActions(){
+  document.querySelectorAll('[data-edit]').forEach(b=> b.onclick=()=>openModal(+b.dataset.edit));
+  document.querySelectorAll('[data-del]').forEach(b=> b.onclick=()=>{
+    const p = projects[+b.dataset.del];
+    if (confirm('Delete “'+p.name+'” from AR?')){ projects.splice(+b.dataset.del,1); save(); renderProjects(); }
+  });
+}
+document.getElementById('addBtn').onclick = ()=>openModal(-1);
+document.getElementById('cancelBtn').onclick = ()=>modal.classList.remove('open');
+modal.addEventListener('click', e=>{ if(e.target===modal) modal.classList.remove('open'); });
+document.getElementById('projectForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const data = { name:fName.value.trim(), category:fCat.value.trim(), desc:fDesc.value.trim(),
+    tags:fTags.value.split(',').map(s=>s.trim()).filter(Boolean), link:fLink.value.trim(),
+    status:fStatus.value, accent:fAccent.value };
+  if (!data.name) return;
+  if (editing>=0) Object.assign(projects[editing], data);
+  else projects.push(Object.assign({ id:'p'+Date.now(), art:'', headline:esc(data.name) }, data));
+  save(); renderProjects(); modal.classList.remove('open');
+});
+renderProjects();
+
+/* ================= meadow flowers (generated) ================= */
+(function flowers(){
+  const svg = document.getElementById('flowers');
+  const NS = 'http://www.w3.org/2000/svg';
+  let seed = 42; const rnd = ()=> (seed = (seed*16807)%2147483647) / 2147483647;
+  const mk = (tag,attrs)=>{ const el=document.createElementNS(NS,tag);
+    for(const k in attrs) el.setAttribute(k,attrs[k]); svg.appendChild(el); return el; };
+  /* distant dark foliage */
+  for(let i=0;i<70;i++){
+    const x=rnd()*1600, h=60+rnd()*190;
+    mk('path',{d:`M${x} 700 Q ${x+ (rnd()*60-30)} ${700-h*.6} ${x+(rnd()*90-45)} ${700-h}`,
+      stroke:'rgba(6,24,20,.9)','stroke-width':5+rnd()*9,fill:'none','stroke-linecap':'round'});
+  }
+  /* flower stalks: amber left, pale right, teal-lit centre */
+  for(let i=0;i<120;i++){
+    const side = rnd(); let x, col;
+    if (side<.38){ x=rnd()*520; col=['#f59e0b','#d97706','#fbbf24','#b45309'][i%4]; }
+    else if (side<.72){ x=1080+rnd()*520; col=['#f8fafc','#e7e5e4','#fef3c7','#e2e8f0'][i%4]; }
+    else { x=520+rnd()*560; col=['#99f6e4','#5eead4','#ccfbf1'][i%3]; }
+    const h=150+rnd()*430, sway=rnd()*70-35, topX=x+sway, topY=700-h;
+    const g=mk('g',{opacity:(.45+rnd()*.55).toFixed(2)});
+    const stem=document.createElementNS(NS,'path');
+    stem.setAttribute('d',`M${x} 700 Q ${x+sway*.3} ${700-h*.55} ${topX} ${topY}`);
+    stem.setAttribute('stroke','rgba(20,60,50,.85)'); stem.setAttribute('stroke-width',2.4);
+    stem.setAttribute('fill','none'); g.appendChild(stem);
+    const heads=5+Math.floor(rnd()*7);
+    for(let j=0;j<heads;j++){
+      const a=rnd()*Math.PI*2, r=rnd()*30;
+      const c=document.createElementNS(NS,'circle');
+      c.setAttribute('cx',topX+Math.cos(a)*r); c.setAttribute('cy',topY+Math.sin(a)*r*.62);
+      c.setAttribute('r',3.4+rnd()*6.5); c.setAttribute('fill',col);
+      c.setAttribute('opacity',(.55+rnd()*.45).toFixed(2)); g.appendChild(c);
+    }
+    const halo=document.createElementNS(NS,'circle');
+    halo.setAttribute('cx',topX); halo.setAttribute('cy',topY); halo.setAttribute('r',26+rnd()*22);
+    halo.setAttribute('fill',col); halo.setAttribute('opacity','.10'); g.appendChild(halo);
+    g.style.transformOrigin=`${x}px 700px`;
+    g.style.animation=`sway ${5+rnd()*5}s ease-in-out ${-rnd()*6}s infinite alternate`;
+  }
+  const st=document.createElement('style');
+  st.textContent='@keyframes sway{from{transform:rotate(-1.15deg)}to{transform:rotate(1.15deg)}}';
+  document.head.appendChild(st);
+})();
+
+/* ================= fireflies ================= */
+(function fireflies(){
+  const cv=document.getElementById('fireflies'), ctx=cv.getContext('2d');
+  let W,H,parts=[];
+  function size(){ W=cv.width=cv.offsetWidth; H=cv.height=cv.offsetHeight; }
+  size(); addEventListener('resize',size);
+  const N = Math.min(90, Math.floor(innerWidth/14));
+  for(let i=0;i<N;i++) parts.push({ x:Math.random(), y:.35+Math.random()*.65,
+    r:.8+Math.random()*2.4, ph:Math.random()*Math.PI*2, sp:.25+Math.random()*.8,
+    hue:[160,42,265][i%3] });
+  (function tick(t){
+    ctx.clearRect(0,0,W,H);
+    for(const p of parts){
+      p.y -= .00016*p.sp; if(p.y<.18) p.y=1.02;
+      const x=(p.x + Math.sin(t*.0004*p.sp+p.ph)*.018)*W;
+      const y=p.y*H + Math.cos(t*.0006*p.sp+p.ph)*9;
+      const tw=.35+.65*Math.abs(Math.sin(t*.0011*p.sp+p.ph));
+      const g=ctx.createRadialGradient(x,y,0,x,y,p.r*7);
+      g.addColorStop(0,`hsla(${p.hue},95%,82%,${.95*tw})`);
+      g.addColorStop(.35,`hsla(${p.hue},90%,65%,${.35*tw})`);
+      g.addColorStop(1,'transparent');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,p.r*7,0,7); ctx.fill();
+      ctx.fillStyle=`hsla(${p.hue},100%,92%,${tw})`;
+      ctx.beginPath(); ctx.arc(x,y,p.r,0,7); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  })(0);
+})();
+
+/* ================= scroll-scrubbed motion ================= */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const meadow=document.getElementById('meadow'), heroContent=document.getElementById('heroContent'),
+      stripRow=document.getElementById('stripRow'), wave=document.getElementById('wave'),
+      progress=document.getElementById('progress');
+function scrub(){
+  const vh=innerHeight, sy=scrollY;
+  const doc=document.documentElement.scrollHeight-vh;
+  progress.style.width=(doc>0? sy/doc*100:0)+'%';
+  /* hero parallax: meadow slower + scale, content faster + fade */
+  const hp=clamp(sy/(vh*1.05),0,1);
+  meadow.style.transform=`translateY(${hp*vh*.30}px) scale(${1+hp*.14})`;
+  heroContent.style.transform=`translateY(${-hp*vh*.20}px)`;
+  heroContent.style.opacity=1-hp*.92;
+  /* strip drift */
+  const sr=stripRow.getBoundingClientRect();
+  const sp=clamp((vh-sr.top)/(vh+sr.height),0,1);
+  stripRow.style.transform=`translateX(${lerp(46,-46,sp)}px)`;
+  stripRow.style.opacity=.35+sp*.65;
+  /* project rows: scrubbed opposite-side entry, reversible */
+  document.querySelectorAll('[data-row]').forEach((row,i)=>{
+    const r=row.getBoundingClientRect();
+    const p=clamp((vh*.96-r.top)/(vh*.72),0,1);
+    const e=1-Math.pow(1-p,3), off=(1-e)*120, dir=i%2?1:-1;
+    row.style.opacity=.12+e*.88;
+    row.style.transform=`translateY(${(1-e)*70}px)`;
+    const text=row.querySelector('.row-text'), card=row.querySelector('[data-card]'),
+          art=row.querySelector('[data-art]');
+    if(text) text.style.transform=`translateX(${dir*off*.55}px)`;
+    if(card && !card.matches(':hover'))
+      card.style.transform=`translateX(${-dir*off}px) rotate(${dir*(1-e)*2.4}deg)`;
+    if(art){ const cp=clamp((vh-r.top)/(vh+r.height),0,1);
+      art.style.transform=`translateY(${lerp(-26,26,cp)}px) scale(1.06)`; }
+  });
+  /* reveals */
+  document.querySelectorAll('[data-reveal]').forEach(el=>{
+    const r=el.getBoundingClientRect();
+    const p=clamp((vh*.94-r.top)/(vh*.55),0,1), e=1-Math.pow(1-p,3);
+    el.style.opacity=e; el.style.transform=`translateY(${(1-e)*54}px) scale(${.965+e*.035})`;
+    el.style.filter=`blur(${(1-e)*7}px)`;
+  });
+  /* closing wave shift */
+  const wr=wave.parentElement.getBoundingClientRect();
+  const wp=clamp((vh-wr.top)/(vh+wr.height),0,1);
+  wave.style.transform=`translateX(${lerp(-60,60,wp)}px) translateY(${lerp(34,-20,wp)}px)`;
+  requestAnimationFrame(scrub);
+}
+requestAnimationFrame(scrub);
+</script>
+</body>
+</html>
