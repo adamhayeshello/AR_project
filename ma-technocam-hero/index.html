@@ -9,6 +9,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Italiana&family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@1,500&display=swap');
 
+:root { --max: 1420px; }
 * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; -webkit-user-select: none; }
 
 html, body {
@@ -53,8 +54,9 @@ body {
 
 .title-layer {
     position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: min(var(--max), 100%); height: 100%;
     height: 100dvh;
     z-index: 1;
     pointer-events: none;
@@ -107,8 +109,9 @@ a { cursor: pointer; }
 /* ---------- Overlay container (copy + nav, above the horse) ---------- */
 .cinematic-container {
     position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: min(var(--max), 100%); height: 100%;
     height: 100dvh;
     z-index: 10;
     pointer-events: none;
@@ -147,22 +150,22 @@ a { cursor: pointer; }
 .pos-1 .desc-row { position: relative; display: flex; width: 100%; }
 .pos-1 .col-1 {
     margin-left: 60px;
-    width: calc(25vw - 60px);
-    max-width: calc(25vw - 60px);
+    width: min(calc(25vw - 60px), 295px);
+    max-width: min(calc(25vw - 60px), 295px);
 }
 .pos-1 .col-2 {
     position: absolute;
-    left: calc(25vw + 40px);
-    width: calc(25vw - 60px);
-    max-width: calc(25vw - 60px);
+    left: min(calc(25vw + 40px), 395px);
+    width: min(calc(25vw - 60px), 295px);
+    max-width: min(calc(25vw - 60px), 295px);
 }
 
 .pos-2 { left: 0; width: 100%; }
 #slide-2-img {
     position: fixed;
     top: 90px;
-    left: 60px;
-    width: calc(25vw - 60px);
+    left: max(60px, calc((100vw - var(--max)) / 2 + 60px));
+    width: min(calc(25vw - 60px), 295px);
     aspect-ratio: 1 / 1;
     overflow: hidden;
     z-index: 6;
@@ -185,9 +188,9 @@ a { cursor: pointer; }
 /* Marble title low-left, copy held right of the centred horse. */
 .pos-2 .slide-title { margin-left: 60px; }
 .pos-2 .slide-desc {
-    margin-left: calc(50vw + 20px);
-    width: calc(25vw - 60px);
-    max-width: calc(25vw - 60px);
+    margin-left: min(calc(50vw + 20px), 730px);
+    width: min(calc(25vw - 60px), 295px);
+    max-width: min(calc(25vw - 60px), 295px);
 }
 
 /* Half turn: horse swings left, Custom <br>Studio swaps to the right side.
@@ -207,8 +210,8 @@ a { cursor: pointer; }
 }
 .pos-3 .slide-desc {
     text-align: left;
-    width: calc(25vw - 60px);
-    max-width: calc(25vw - 60px);
+    width: min(calc(25vw - 60px), 295px);
+    max-width: min(calc(25vw - 60px), 295px);
     margin-left: auto;
 }
 
@@ -278,8 +281,9 @@ a { cursor: pointer; }
     z-index: 5; pointer-events: none;
 }
 .grid-lines {
-    position: fixed; top: 0; left: 40px; right: 40px;
-    width: calc(100% - 80px); height: 100vh; height: 100dvh;
+    position: fixed; top: 0; left: 50%; right: auto;
+    transform: translateX(-50%);
+    width: min(calc(var(--max) - 80px), calc(100% - 80px)); height: 100vh; height: 100dvh;
     display: flex; justify-content: space-between;
     z-index: 5; pointer-events: none;
 }
@@ -384,7 +388,7 @@ a { cursor: pointer; }
     .main-header { flex-wrap: wrap; padding: 14px 0 6px; row-gap: 2px; }
     .brand { font-size: 12px; letter-spacing: 4px; }
     .grid-horizontal-line { top: 54px; }
-    .grid-lines { left: 20px; right: 20px; width: calc(100% - 40px); }
+    .grid-lines { left: 20px; right: 20px; transform: none; width: calc(100% - 40px); }
     .grid-line:nth-child(3) { margin-top: 54px; height: calc(100dvh - 54px); }
     .story-dash { height: 30px; }
 
@@ -677,7 +681,7 @@ a { cursor: pointer; }
          1.00 back to the first flank, closer and more centred
        off > 0 puts the horse right of centre, off < 0 left.            */
     var KEYS = [
-        { s: 0.00, r: 4.35, y:  0.02, lookY: -0.16, off:  1.18, /* horse shifted right, balanced in right half */
+        { s: 0.00, r: 4.35, y:  0.02, lookY: -0.16, off:  1.32, /* horse shifted a little more right at 1420 container */
           env: 0.55, rough: 0.22, rim: '#e0bc7d', rimI: 5.0,
           fill: '#d9ba82', fillI: 1.15, keyI: 11.5, spark: 0.85 },
         { s: 0.25, r: 3.50, y:  0.88, lookY: -0.28, off:  0.00,
@@ -689,7 +693,7 @@ a { cursor: pointer; }
         { s: 0.75, r: 2.82, y: -0.98, lookY:  0.38, off:  0.05,
           env: 0.55, rough: 0.22, rim: '#c9a66b', rimI: 9.0,
           fill: '#d2ae72', fillI: 1.65, keyI: 13, spark: 1.00 },
-        { s: 1.00, r: 3.70, y:  0.12, lookY: -0.14, off:  0.72,
+        { s: 1.00, r: 3.70, y:  0.12, lookY: -0.14, off:  0.84,
           env: 0.55, rough: 0.22, rim: '#b98a4a', rimI: 7.0,
           fill: '#c49a5b', fillI: 1.50, keyI: 12, spark: 1.00 }
     ];
@@ -1444,7 +1448,7 @@ a { cursor: pointer; }
         if (titleLayer && Math.abs(parallax - lastParallax) > 0.1) {
             lastParallax = parallax;
             titleLayer.style.transform =
-                'translate3d(' + parallax.toFixed(1) + 'px, 0, 0)';
+                'translate3d(calc(-50% + ' + parallax.toFixed(1) + 'px), 0, 0)';
         }
 
         if (keyLight) keyLight.intensity = stage.keyI;
@@ -1645,7 +1649,7 @@ a { cursor: pointer; }
 <a href="../" aria-label="Back to AR projects" style="position:fixed;left:16px;bottom:16px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(8,10,10,.72);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);font:600 13px/1 system-ui,-apple-system,sans-serif;text-decoration:none;box-shadow:0 12px 34px rgba(0,0,0,.45)">← AR</a>
 
 <style>
-#find-panel{position:fixed;left:50%;bottom:6vh;transform:translate(-50%,60px);width:min(860px,calc(100vw - 40px));z-index:30;text-align:center;opacity:0;pointer-events:none;transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1);padding:34px 30px;border-radius:24px;background:rgba(20,13,7,.72);border:1px solid rgba(201,166,107,.35);backdrop-filter:blur(16px);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+#find-panel{position:fixed;left:50%;bottom:6vh;transform:translate(-50%,60px);width:min(860px,calc(min(var(--max),100vw) - 40px));z-index:30;text-align:center;opacity:0;pointer-events:none;transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1);padding:34px 30px;border-radius:24px;background:rgba(20,13,7,.72);border:1px solid rgba(201,166,107,.35);backdrop-filter:blur(16px);box-shadow:0 30px 70px rgba(0,0,0,.5)}
 #find-panel.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #find-panel .kicker{letter-spacing:.32em;font-size:11px;text-transform:uppercase;color:#c9a66b;margin-bottom:12px}
 #find-panel h2{font-family:'Italiana',serif;font-weight:400;font-size:clamp(32px,4.4vw,54px);color:#f5e3ba;line-height:1.05;margin-bottom:14px}
