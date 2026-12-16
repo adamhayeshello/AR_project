@@ -333,9 +333,40 @@ body[data-font="cormorant"] .find-design h2{font-size:clamp(42px,5vw,66px)}
   .nav{gap:10px}.nav .right{gap:10px}
 }
 
-/* VELMARA section — exact original page, before MA TechnoCam hero */
-.velmara-intro{position:relative;height:900vh;background:#120722}
-.velmara-frame{position:sticky;top:0;display:block;width:100%;height:100svh;border:0;background:#120722;pointer-events:none}
+
+/* ===== MAIN HERO SCENE (sticky sticky scroll, MA TechnoCam theme) ===== */
+.scene{position:relative;height:460vh;background:var(--page-bg)}
+.hero{position:sticky;top:0;height:100svh;min-height:100svh}
+.scene-bg{position:absolute;inset:-12% -6%;z-index:0;pointer-events:none;will-change:transform;
+ background:
+  radial-gradient(900px 620px at 78% 34%,var(--hero-glow),transparent 62%),
+  radial-gradient(760px 560px at 8% 88%,var(--hero-glow2),transparent 60%),
+  radial-gradient(620px 420px at 52% 108%,rgba(201,166,107,.12),transparent 65%),
+  linear-gradient(180deg,var(--page-bg),var(--page-bg))}
+.scene-wave{position:absolute;left:-10%;right:-10%;height:46vh;z-index:0;pointer-events:none;will-change:transform;opacity:.55;
+ background:radial-gradient(58% 120% at 50% 0%,transparent 58%,rgba(201,166,107,.20) 59%,transparent 62%),
+            radial-gradient(58% 120% at 50% 0%,transparent 68%,rgba(201,166,107,.12) 69%,transparent 72%)}
+.scene-wave.w1{top:38%}.scene-wave.w2{top:58%;opacity:.35}
+.hero .inner,.hero-cards,.ring-stage{will-change:transform,opacity}
+.find-panel{position:absolute;left:50%;bottom:0;z-index:6;width:min(var(--max),100%);max-height:92svh;overflow:auto;
+ transform:translate(-50%,112%);opacity:0;pointer-events:none;text-align:center;
+ padding:clamp(36px,6vh,64px) var(--pad) clamp(40px,7vh,72px);
+ background:linear-gradient(180deg,transparent,var(--page-bg) 18%);
+ color:var(--ink-soft)}
+.find-panel .find-kicker{letter-spacing:.22em;text-transform:uppercase;font-size:12px;font-weight:600;color:var(--accent);margin-bottom:14px}
+.find-panel h2{font-family:var(--font-head);font-weight:600;font-size:clamp(34px,4.4vw,58px);line-height:1.12;color:var(--ink)}
+@media(min-width:1100px){.find-panel h2{white-space:nowrap}}
+.find-panel .find-sub{margin:18px auto 34px;max-width:620px;font-size:calc(16px*var(--fs));line-height:1.6;color:var(--ink-faint)}
+@media(max-width:680px){
+ .scene{height:420vh}
+ .ring-stage{position:absolute;top:96px;right:0;width:62vw;height:300px;margin:0;opacity:.9}
+ .hero .inner{max-width:78%}
+ .hero-cards{padding-bottom:28px}
+ .hero-caption{display:none}
+ .portfolio-box{max-width:100%}
+ .find-panel h2{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){.scene{height:220vh}}
 </style>
 </head>
 <body data-theme="dark" data-font="marcellus" data-size="small">
@@ -372,14 +403,12 @@ body[data-font="cormorant"] .find-design h2{font-size:clamp(42px,5vw,66px)}
 </div>
 
 <main id="top">
-  <!-- VELMARA — exact original section before MA TechnoCam hero -->
-  <section class="velmara-intro" id="velmara" aria-label="VELMARA">
-    <iframe class="velmara-frame" id="velmaraFrame" src="../velmara/" title="VELMARA — Marble in Violet" loading="eager"></iframe>
-  </section>
-
-
-  <!-- HERO — the only section for now; further sections will be added one by one on instruction -->
-  <div class="hero">
+  <section class="scene" id="scene" aria-label="MA TechnoCam">
+<!-- HERO — the only section for now; further sections will be added one by one on instruction -->
+  <div class="hero" id="hero">
+    <div class="scene-bg" id="sceneBg" aria-hidden="true"></div>
+    <div class="scene-wave w1" id="wave1" aria-hidden="true"></div>
+    <div class="scene-wave w2" id="wave2" aria-hidden="true"></div>
 
     <header id="header">
       <div class="nav">
@@ -422,11 +451,8 @@ body[data-font="cormorant"] .find-design h2{font-size:clamp(42px,5vw,66px)}
         </div>
       </div>
     </div>
-  </div>
-
-
-  <!-- SECTION 2 — centred heading + product search -->
-  <section class="find-design" id="find-design" aria-labelledby="findHeading">
+  <!-- Premium library emerges at last scroll of hero scene -->
+  <section class="find-panel" id="find-design" aria-labelledby="findHeading">
     <div class="find-inner" id="findInner">
       <p class="find-kicker">Premium Jewellery CAD Library</p>
       <h2 id="findHeading">Find Your Jewellery CAD Design</h2>
@@ -439,7 +465,8 @@ body[data-font="cormorant"] .find-design h2{font-size:clamp(42px,5vw,66px)}
       <p class="search-status" id="searchStatus" aria-live="polite"></p>
     </div>
   </section>
-
+  </div>
+  </section>
 </main>
 
 <script>
@@ -645,16 +672,10 @@ try {
 
   let heroVisible = true;
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; }, {threshold:0.02}).observe(hero);
+    new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; }, {threshold:0.01}).observe(document.getElementById('scene')||hero);
   }
 
-  let scrollTurn = 0, shownTurn = 0;
-  function readScroll(){
-    const total = Math.max(hero.offsetHeight, 1);
-    scrollTurn = Math.min(Math.max(window.scrollY / total, 0), 1);
-  }
-  readScroll();
-  window.addEventListener('scroll', readScroll, {passive:true});
+  let shownTurn = 0;
 
   const clock = new THREE.Clock();
   let firstFrame = true;
@@ -662,8 +683,9 @@ try {
     requestAnimationFrame(tick);
     if (!heroVisible && !firstFrame) return;
     const t = clock.getElapsedTime();
-    shownTurn += (scrollTurn - shownTurn) * 0.07;           /* smooth, reversible */
-    const idle = reduced ? -0.45 : -0.45 + t * 0.2;
+    const scrollTurn = Math.min(Math.max((window.__sceneProgress||0)/0.78,0),1);
+    shownTurn += (scrollTurn - shownTurn) * 0.085;
+    const idle = reduced ? -0.45 : -0.45 + t * 0.12;
     group.rotation.y = idle + shownTurn * Math.PI * 2;       /* full 360° on scroll */
     group.rotation.x = Math.sin(shownTurn * Math.PI) * 0.16;
     group.position.y = reduced ? 0 : Math.sin(t * 1.15) * 0.09;  /* gentle float */
@@ -678,24 +700,53 @@ try {
 </script>
 <a href="../" aria-label="Back to AR projects" style="position:fixed;left:16px;bottom:16px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(8,10,10,.72);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);font:600 13px/1 system-ui,-apple-system,sans-serif;text-decoration:none;box-shadow:0 12px 34px rgba(0,0,0,.45)">← AR</a>
 
+
 <script>
-/* Sync parent scroll into exact VELMARA page (same-origin) */
+/* Main hero scene: one rAF loop, lerped progress, transform/opacity only */
 (function(){
-  var wrap=document.getElementById('velmara'),frame=document.getElementById('velmaraFrame'),ticking=false;
-  function sync(){
-    ticking=false;
-    try{
-      var win=frame.contentWindow,doc=win.document;
-      var max=Math.max(0,doc.documentElement.scrollHeight-win.innerHeight);
-      var rect=wrap.getBoundingClientRect();
-      var progress=Math.min(1,Math.max(0,-rect.top/Math.max(1,wrap.offsetHeight-window.innerHeight)));
-      win.scrollTo(0,progress*max);
-    }catch(e){}
+  var scene=document.getElementById('scene'),hero=document.getElementById('hero');
+  var inner=hero.querySelector('.inner'),cards=hero.querySelector('.hero-cards'),
+      ring=document.getElementById('ringStage'),panel=hero.querySelector('.find-panel'),
+      bg=document.getElementById('sceneBg'),w1=document.getElementById('wave1'),w2=document.getElementById('wave2');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var target=0,shown=0,running=false;
+  function clamp(v){return Math.min(1,Math.max(0,v));}
+  function seg(p,a,b){return clamp((p-a)/(b-a));}
+  function ease(v){return v*v*(3-2*v);}
+  function read(){
+    var r=scene.getBoundingClientRect();
+    target=clamp(-r.top/Math.max(1,scene.offsetHeight-window.innerHeight));
   }
-  function request(){if(!ticking){ticking=true;requestAnimationFrame(sync);}}
-  window.addEventListener('scroll',request,{passive:true});
-  window.addEventListener('resize',request);
-  frame.addEventListener('load',sync);
+  function apply(p){
+    window.__sceneProgress=p;
+    var out=ease(seg(p,.52,.74)), fin=ease(seg(p,.72,.97));
+    inner.style.transform='translateY('+(-90*out)+'px)';
+    inner.style.opacity=String(1-out);
+    cards.style.transform='translateY('+(70*out)+'px)';
+    cards.style.opacity=String(1-out);
+    var ringX=(window.innerWidth>680? -window.innerWidth*0.16*fin:0);
+    ring.style.transform='translate('+ringX+'px,'+(-70*fin)+'px) scale('+(1-0.22*fin)+')';
+    ring.style.opacity=String(1-0.25*fin);
+    bg.style.transform='translateY('+(-120*p)+'px) scale('+(1+0.08*p)+')';
+    w1.style.transform='translateY('+(-160*p)+'px)';
+    w2.style.transform='translateY('+(-90*p)+'px)';
+    panel.style.transform='translate(-50%,'+(112*(1-fin))+'%)';
+    panel.style.opacity=String(fin);
+    panel.style.pointerEvents=fin>0.85?'auto':'none';
+    var fi=document.getElementById('findInner'); if(fi) fi.classList.add('in');
+  }
+  function tick(){
+    read();
+    shown += (target-shown)*(reduced?1:0.09);
+    if(Math.abs(target-shown)<0.0004) shown=target;
+    apply(shown);
+    if(shown!==target){requestAnimationFrame(tick);}
+    else running=false;
+  }
+  function kick(){if(!running){running=true;requestAnimationFrame(tick);}}
+  window.addEventListener('scroll',kick,{passive:true});
+  window.addEventListener('resize',kick);
+  read(); shown=target; apply(shown);
 })();
 </script>
 </body>
