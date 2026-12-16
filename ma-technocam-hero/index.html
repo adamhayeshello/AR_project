@@ -332,6 +332,57 @@ body[data-font="cormorant"] .find-design h2{font-size:clamp(42px,5vw,66px)}
   .get-started .gs-text{display:none}
   .nav{gap:10px}.nav .right{gap:10px}
 }
+
+/* ===== Scroll background + section animation (AURELIAN-style ambient) =====
+   One fixed bronze/gold ambient layer sits behind BOTH sections, so hero
+   and Premium Library feel like one continuous scene while scrolling. */
+:root{--amb-y:0px;--amb-scale:1;--amb-hue:0deg;--hero-p:0}
+body{background:var(--page-bg)}
+.ambient{position:fixed;inset:-12% -6%;z-index:0;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(880px 560px at 76% 30%,var(--hero-glow),transparent 62%),
+    radial-gradient(760px 560px at 10% 82%,var(--hero-glow2),transparent 62%),
+    radial-gradient(620px 460px at 52% 108%,var(--hero-glow),transparent 66%),
+    linear-gradient(180deg,var(--page-bg),var(--page-bg));
+  transform:translate3d(0,var(--amb-y),0) scale(var(--amb-scale));
+  filter:hue-rotate(var(--amb-hue));
+  will-change:transform,filter}
+.ambient::before{content:"";position:absolute;left:50%;top:6%;width:min(1120px,120vw);aspect-ratio:1;transform:translateX(-50%);
+  border-radius:50%;opacity:.5;
+  background:repeating-radial-gradient(circle at 50% 50%,transparent 0 118px,rgba(201,166,107,.10) 118px 119px,transparent 119px 238px);
+  -webkit-mask-image:radial-gradient(circle,#000 0 58%,transparent 72%);mask-image:radial-gradient(circle,#000 0 58%,transparent 72%)}
+.ambient::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;
+  background-image:radial-gradient(rgba(255,255,255,.16) .6px,transparent .7px);background-size:4px 4px}
+body[data-theme="cream"] .ambient::before{background:repeating-radial-gradient(circle at 50% 50%,transparent 0 118px,rgba(107,74,43,.12) 118px 119px,transparent 119px 238px)}
+main{position:relative;z-index:1}
+.board,header{position:relative;z-index:60}
+header{position:absolute}
+.hero,.find-design{background:transparent}
+.hero::after{background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.16))}
+body[data-theme="cream"] .hero::after{background:radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(107,74,43,.08))}
+/* hero content gently parallaxes/fades as you scroll into section 2 */
+.hero .inner{transform:translate3d(0,calc(var(--hero-p)*-46px),0);opacity:calc(1 - var(--hero-p)*.38);will-change:transform,opacity}
+.hero-cards{transform:translate3d(0,calc(var(--hero-p)*-26px),0);opacity:calc(1 - var(--hero-p)*.3);will-change:transform,opacity}
+.ring-stage{transform:translate3d(0,calc(var(--hero-p)*34px),0);will-change:transform}
+@media(max-width:680px){.ring-stage{transform:translate3d(0,calc(var(--hero-p)*18px),0)}}
+/* Premium Library rises up from below, children staggered */
+.find-design{padding-left:0;padding-right:0}
+.find-inner{max-width:var(--max);width:100%;padding-left:var(--pad);padding-right:var(--pad);
+  opacity:0;transform:translate3d(0,96px,0) scale(.965);
+  transition:opacity 1.05s ease,transform 1.15s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}
+.find-inner.in{opacity:1;transform:none}
+.find-inner>*{opacity:0;transform:translate3d(0,38px,0);transition:opacity .85s ease,transform .95s cubic-bezier(.22,1,.36,1)}
+.find-inner.in>*{opacity:1;transform:none}
+.find-inner.in>.find-kicker{transition-delay:.08s}
+.find-inner.in>h2{transition-delay:.18s}
+.find-inner.in>.find-sub{transition-delay:.30s}
+.find-inner.in>.search-bar{transition-delay:.44s}
+.find-inner.in>.search-status{transition-delay:.56s}
+@media(prefers-reduced-motion:reduce){
+  .ambient{transform:none;filter:none}
+  .hero .inner,.hero-cards,.ring-stage{transform:none;opacity:1}
+  .find-inner,.find-inner>*{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 <body data-theme="dark" data-font="marcellus" data-size="small">
@@ -367,6 +418,7 @@ body[data-font="cormorant"] .find-design h2{font-size:clamp(42px,5vw,66px)}
   </div>
 </div>
 
+<div class="ambient" aria-hidden="true"></div>
 <main id="top">
 
   <!-- HERO — the only section for now; further sections will be added one by one on instruction -->
@@ -434,6 +486,32 @@ body[data-font="cormorant"] .find-design h2{font-size:clamp(42px,5vw,66px)}
 </main>
 
 <script>
+/* Ambient scroll background + hero parallax — smooth, reversible, rAF-throttled */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var hero=document.querySelector('.hero'), root=document.documentElement, ticking=false, shown=0, target=0;
+  function read(){
+    var total=Math.max(hero?hero.offsetHeight:window.innerHeight,1);
+    target=Math.min(Math.max(window.scrollY/total,0),1.6);
+    if(!ticking){ticking=true;requestAnimationFrame(step);}
+  }
+  function step(){
+    shown+=(target-shown)*0.085;
+    if(Math.abs(target-shown)<0.0005) shown=target;
+    var p=Math.min(shown,1);
+    root.style.setProperty('--hero-p',p.toFixed(4));
+    root.style.setProperty('--amb-y',(-shown*90).toFixed(1)+'px');
+    root.style.setProperty('--amb-scale',(1+shown*0.07).toFixed(4));
+    root.style.setProperty('--amb-hue',(shown*-7).toFixed(2)+'deg');
+    if(shown!==target){requestAnimationFrame(step);}else{ticking=false;}
+  }
+  read();
+  window.addEventListener('scroll',read,{passive:true});
+  window.addEventListener('resize',read);
+})();
+</script>
+
+<script>
 /* Selection board — theme / font / size apply live to the hero */
 document.querySelectorAll('.opt').forEach(function(btn){
  btn.addEventListener('click',function(){
@@ -496,7 +574,7 @@ document.querySelectorAll('.mobile-menu a').forEach(function(a){
   if(inner && 'IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){ if(e.isIntersecting){ inner.classList.add('in'); io.disconnect(); } });
-    },{threshold:.25});
+    },{threshold:.15,rootMargin:'0px 0px -8% 0px'});
     io.observe(inner);
   } else if(inner){ inner.classList.add('in'); }
 
