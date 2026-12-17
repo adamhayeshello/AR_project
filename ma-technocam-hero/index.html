@@ -1295,7 +1295,7 @@ body.past-hero input,body.past-hero textarea{cursor:text}
         /* Portrait screens pull back so the profile still fits, and the
            side offset shrinks so the horse never leaves the frame. */
         var frameScale = aspect >= 1.25 ? 1.0 :
-            Math.min(1.55, 1.0 + (1.25 - aspect) * 0.65);
+            Math.min(1.95, 1.0 + (1.25 - aspect) * 1.05);
         var offScale = clamp(aspect / 1.5, 0.22, 1.0);
         var off = stage.off * offScale;
 
@@ -1313,7 +1313,7 @@ body.past-hero input,body.past-hero textarea{cursor:text}
            side of the frame — right at the start, left at half turn.
            Portrait screens aim lower so the horse rides higher and the
            copy below stays clear of the bright pedestal. */
-        var lookAdjust = aspect < 0.75 ? -0.35 : (aspect < 1.1 ? -0.15 : 0);
+        var lookAdjust = aspect < 0.75 ? -0.62 : (aspect < 1.1 ? -0.34 : 0);
         camera.lookAt(
             -rightX * off,
             stage.lookY + lookAdjust,
@@ -1421,7 +1421,7 @@ body.past-hero input,body.past-hero textarea{cursor:text}
         var startStage = sampleStage(startFrac);
         var startAspect = sizes.width / Math.max(1, sizes.height);
         var startScale = startAspect >= 1.25 ? 1.0 :
-            Math.min(1.55, 1.0 + (1.25 - startAspect) * 0.65);
+            Math.min(1.95, 1.0 + (1.25 - startAspect) * 1.05);
         camera.position.set(0, startStage.y, startStage.r * startScale);
         camera.lookAt(-startStage.off * clamp(startAspect / 1.5, 0.22, 1.0), startStage.lookY, 0);
         scene.add(camera);
@@ -2523,6 +2523,50 @@ img{max-width:100%}
   .slide-title{font-size:calc(clamp(40px,9vh,64px) * var(--sb-scale));margin-bottom:12px}
   .pos-3 .slide-title{font-size:calc(clamp(36px,8vh,54px) * var(--sb-scale))}
   .slide-desc{font-size:calc(14px * var(--sb-scale));line-height:1.55}
+}
+</style>
+
+<style>
+/* mobile-hero-fix: tablet/phone hero layout. Desktop (>900px) untouched.
+   Root cause of overlap: slide is bottom-anchored and title+two stacked
+   paragraphs grew upward into the header on narrow/short screens. */
+@media(max-width:900px){
+  .cinematic-container{padding:0 20px 24px}
+  .cinematic-container::before{content:'';position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(to top,rgba(5,3,2,.92) 0%,rgba(5,3,2,.62) 55%,rgba(5,3,2,0) 100%);z-index:-1;pointer-events:none}
+  .main-header{flex-wrap:wrap;padding:14px 0 8px;row-gap:10px;column-gap:12px}
+  .brand-wrap{gap:9px;min-width:0}
+  .brand-logo{width:28px;height:28px;flex:none}
+  .brand{font-size:12px;letter-spacing:3px;white-space:nowrap}
+  .header-actions{width:100%;justify-content:space-between;gap:8px}
+  #board-toggle{min-height:42px;padding:10px 16px;font-size:10.5px;letter-spacing:.12em;flex:none}
+  .vel-nav{flex:1;justify-content:space-between;padding:5px}
+  .vel-nav button{min-height:40px;padding:10px 12px;font-size:11px;letter-spacing:.1em}
+  .grid-horizontal-line{display:none}
+  .grid-lines{left:20px;right:20px;transform:none;width:calc(100% - 40px)}
+  .slide{left:20px!important;right:20px!important;width:auto!important;max-width:none!important;bottom:max(78px,9dvh);max-height:calc(100dvh - 190px)}
+  .title-slide.pos-2,.title-slide.pos-3{transform:none}
+  .slide-title,.pos-3 .slide-title{font-size:calc(clamp(44px,9.5vw,66px) * var(--sb-scale));line-height:1.02;margin:0 0 14px;text-align:left;width:auto;white-space:normal}
+  .slide-desc{font-size:calc(15.5px * var(--sb-scale));line-height:1.6;letter-spacing:.2px;max-width:min(88vw,540px);width:auto}
+  .pos-1 .desc-row{flex-direction:column}
+  .pos-1 .col-1{position:static;margin:0;width:auto;max-width:min(88vw,540px)}
+  .pos-1 .col-2{display:none}
+  .pos-2 .slide-desc,.pos-3 .slide-desc,.pos-4 .slide-desc{margin:0;width:auto;max-width:min(88vw,540px)}
+  #find-panel{width:calc(100vw - 32px)}
+}
+@media(max-width:640px){
+  .brand{font-size:11px;letter-spacing:2.4px}
+  #board-toggle{padding:10px 13px}
+  .vel-nav button{padding:10px 8px;font-size:10.5px;letter-spacing:.06em}
+  .slide{bottom:max(72px,8dvh);max-height:calc(100dvh - 180px)}
+  .slide-title,.pos-3 .slide-title{font-size:calc(clamp(40px,11.5vw,52px) * var(--sb-scale))}
+  .slide-desc{font-size:calc(15px * var(--sb-scale));line-height:1.58}
+  #find-panel form{padding:6px 6px 6px 16px}
+  #find-panel button{padding:12px 18px;flex:none}
+}
+@media(max-width:900px) and (max-height:640px){
+  .slide{bottom:64px;max-height:calc(100dvh - 170px)}
+  .slide-title,.pos-3 .slide-title{font-size:calc(clamp(36px,8vh,50px) * var(--sb-scale));margin-bottom:10px}
+  .slide-desc{font-size:calc(14px * var(--sb-scale));line-height:1.5}
 }
 </style>
 </body>
