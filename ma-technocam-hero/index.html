@@ -1544,6 +1544,13 @@ body.past-hero input,body.past-hero textarea{cursor:text}
 #find-panel.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #find-panel.docked{position:relative;left:auto;bottom:auto;transform:none;margin:0 auto;opacity:1;pointer-events:auto;transition:none}
 body.find-in .cinematic-container .slide-desc,body.past-hero .cinematic-container .slide-desc{opacity:0 !important;transform:translateY(18px);transition:opacity .35s ease,transform .35s ease;transition-delay:0s}
+/* Once the lower sections fully cover the viewport, kill every fixed hero
+   layer so it can never bleed through below the CAD Library / craft
+   section (incl. overscroll at page bottom). Header stays. */
+body.hero-off #bg-canvas,body.hero-off #webgl,body.hero-off .title-layer,body.hero-off .grid-lines,body.hero-off .cinematic-container .slide,body.hero-off .cinematic-container::before{opacity:0 !important;visibility:hidden !important}
+body.hero-off{background:#140d07}
+html[data-sb-theme="black"] body.hero-off{background:#050505}
+html[data-sb-theme="cream"] body.hero-off{background:#f3ead9}
 #find-panel .kicker{letter-spacing:.32em;font-size:11px;text-transform:uppercase;color:#c9a66b;margin-bottom:12px}
 #find-panel h2{font-family:'Italiana',serif;font-weight:400;font-size:clamp(32px,4.4vw,54px);color:#f5e3ba;line-height:1.05;margin-bottom:14px}
 #find-panel p{color:#e6d3ae;font-size:15px;margin-bottom:22px}
@@ -1571,7 +1578,9 @@ p.classList.toggle('show',pr>0.93);document.body.classList.toggle('find-in',pr>0
    natural in-flow top reaches the fixed bottom:6vh top (4vh mobile). */
 var pad=innerWidth<=720?48:88,padBottom=innerWidth<=720?4:12,bottomFrac=innerWidth<=720?0.96:0.94;
 wrap.style.minHeight=(p.offsetHeight+pad+padBottom)+'px';
-var naturalTop=wrap.getBoundingClientRect().top+pad;
+var wrapTop=wrap.getBoundingClientRect().top;
+document.body.classList.toggle('hero-off',wrapTop<=1);
+var naturalTop=wrapTop+pad;
 var fixedTop=vh*bottomFrac-p.offsetHeight;
 var dock=pr>0.93&&naturalTop<=fixedTop;
 if(dock!==wasDocked){p.style.transition='none';p.classList.toggle('docked',dock);void p.offsetHeight;p.style.transition='';wasDocked=dock;}}
