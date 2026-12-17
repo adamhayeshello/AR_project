@@ -1422,14 +1422,16 @@ a, button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 <a href="../" aria-label="Back to AR projects" style="position:fixed;left:16px;bottom:16px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(8,10,10,.72);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);font:600 13px/1 system-ui,-apple-system,sans-serif;text-decoration:none;box-shadow:0 12px 34px rgba(0,0,0,.45)">← AR</a>
 
 <style>
-/* Lower section rises with a hard straight top edge. NO gradient/veil/wash
-   anywhere in this transition: section backgrounds are one solid colour.
-   The search card first appears over the hero (JS lifts it to centre and
-   fades it in during the last hero stage); when this section rises behind
-   it and catches up, the lift reaches 0 and the section carries the card
-   upward in normal flow. */
-#find-wrap{position:relative;z-index:8;margin-top:1000vh;padding:40px 40px 0;border-top:1px solid rgba(201,166,107,.4);background:#140d07}
-#find-panel{position:relative;width:min(860px,100%);margin:-140px auto 0;text-align:center;padding:34px 30px;border-radius:24px;background:rgba(20,13,7,.72);border:1px solid rgba(201,166,107,.35);backdrop-filter:blur(16px);box-shadow:0 30px 70px rgba(0,0,0,.5);will-change:transform,opacity}
+/* FIRST/original search-card behaviour restored: fixed panel appears from
+   the bottom (bottom:6vh) over the hero at the last scroll stage.
+   Minimal adaptation for the CAD Library below: once the rising lower
+   section catches the panel, it docks into flow above the library
+   (same position, no jump) and scrolls up with the section.
+   Solid background only, hard top edge, no gradient. */
+#find-wrap{position:relative;z-index:8;margin-top:900vh;padding:40px 40px 0;border-top:1px solid rgba(201,166,107,.4);background:#140d07}
+#find-panel{position:fixed;left:50%;bottom:6vh;transform:translate(-50%,60px);width:min(860px,calc(min(var(--max),100vw) - 40px));z-index:30;text-align:center;opacity:0;pointer-events:none;transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1);padding:34px 30px;border-radius:24px;background:rgba(20,13,7,.72);border:1px solid rgba(201,166,107,.35);backdrop-filter:blur(16px);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+#find-panel.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#find-panel.docked{position:relative;left:auto;bottom:auto;transform:none;margin:0 auto;opacity:1;pointer-events:auto;transition:none}
 body.past-hero .cinematic-container .slide-desc{opacity:0 !important;transform:translateY(30px);transition-delay:0s}
 #find-panel .kicker{letter-spacing:.32em;font-size:11px;text-transform:uppercase;color:#c9a66b;margin-bottom:12px}
 #find-panel h2{font-family:'Italiana',serif;font-weight:400;font-size:clamp(32px,4.4vw,54px);color:#f5e3ba;line-height:1.05;margin-bottom:14px}
@@ -1439,7 +1441,7 @@ body.past-hero .cinematic-container .slide-desc{opacity:0 !important;transform:t
 #find-panel input::placeholder{color:rgba(230,211,174,.6)}
 #find-panel button{border:0;border-radius:999px;background:#c9a66b;color:#1c1108;font:600 15px 'Outfit',sans-serif;padding:14px 32px;cursor:pointer}
 #find-status{margin-top:14px;font-size:13px;color:rgba(230,211,174,.75);min-height:18px}
-@media(max-width:720px){#find-wrap{padding:28px 18px 0}#find-panel{margin-top:-90px;padding:24px 18px}#find-panel form{padding-left:16px}#find-panel button{padding:12px 20px}}
+@media(max-width:720px){#find-wrap{padding:28px 18px 0}#find-panel{bottom:4vh;padding:24px 18px}#find-panel form{padding-left:16px}#find-panel button{padding:12px 20px}}
 </style>
 <section id="find-wrap" aria-label="Premium Jewellery CAD Library">
 <div id="find-panel">
@@ -1451,32 +1453,20 @@ body.past-hero .cinematic-container .slide-desc{opacity:0 !important;transform:t
 </div>
 </section>
 <script>
-(function(){
-var panel=document.getElementById('find-panel'),wrap=document.getElementById('find-wrap'),ty=0,ticking=false;
-function clamp01(v){return Math.max(0,Math.min(1,v));}
-function upd(){ticking=false;var vh=innerHeight,pr=scrollY/(vh*8);
-document.body.classList.toggle('past-hero',pr>1.16);
-/* Card appears over the hero during the last stage (pr .84-.94, fade+rise)
-   and settles centred ALONE over the hero: the section top edge is still
-   below the viewport until pr 1.125 (margin-top:1000vh), giving a clear
-   hold of ~1.5 screens where the card is not attached to the section.
-   Only then does the hard-edged section rise behind it, catch up
-   (lift = 0) and carry the card up in flow. Reverse scroll retraces. */
-var t=clamp01((pr-0.84)/0.10),e=t*t*(3-2*t);
-var rect=panel.getBoundingClientRect(),naturalTop=rect.top-ty;
-var centreTop=Math.max(88,(vh-rect.height)/2);
-ty=Math.min(0,centreTop-naturalTop)+(1-e)*56;
-panel.style.transform='translate3d(0,'+ty.toFixed(1)+'px,0)';
-panel.style.opacity=e.toFixed(3);
-panel.style.visibility=e>0?'visible':'hidden';
-panel.style.pointerEvents=e>0.6?'auto':'none';
-/* Above hero caption while appearing/rising; back below the fixed header
-   once carried in flow (switch happens with no overlap, so no visual jump). */
-wrap.style.zIndex=(e>0&&naturalTop>centreTop)?'11':'8';}
-function queue(){if(!ticking){ticking=true;requestAnimationFrame(upd);}}
-addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);upd();
+(function(){var p=document.getElementById('find-panel'),wrap=document.getElementById('find-wrap'),wasDocked=false;
+function upd(){var vh=innerHeight,pr=scrollY/(vh*8);
+p.classList.toggle('show',pr>0.93);document.body.classList.toggle('past-hero',pr>1.02);
+/* Dock into flow when the rising section catches the fixed panel:
+   natural in-flow top reaches the fixed bottom:6vh top (4vh mobile). */
+var pad=innerWidth<=720?28:40,bottomFrac=innerWidth<=720?0.96:0.94;
+wrap.style.minHeight=(p.offsetHeight+pad)+'px';
+var naturalTop=wrap.getBoundingClientRect().top+pad;
+var fixedTop=vh*bottomFrac-p.offsetHeight;
+var dock=pr>0.93&&naturalTop<=fixedTop;
+if(dock!==wasDocked){p.style.transition='none';p.classList.toggle('docked',dock);void p.offsetHeight;p.style.transition='';wasDocked=dock;}}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 document.getElementById('find-form').addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('find-input').value.trim();
-document.getElementById('find-status').textContent=q?('Catalogue coming soon — no live results for "'+q+'" yet.'):'Catalogue coming soon.';});})();
+document.getElementById('find-status').textContent=q?('Catalogue coming soon \u2014 no live results for "'+q+'" yet.'):'Catalogue coming soon.';});})();
 </script>
 
 <style>
@@ -1492,7 +1482,7 @@ document.getElementById('find-status').textContent=q?('Catalogue coming soon —
 #cad-library .lib-filters button:hover{border-color:#c9a66b}
 #cad-library .lib-filters button.active{background:#c9a66b;color:#1c1108;border-color:#c9a66b;font-weight:600}
 #cad-library .lib-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-#cad-library .lib-card{background:linear-gradient(180deg,rgba(250,243,227,.045),rgba(250,243,227,.015));border:1px solid rgba(201,166,107,.28);border-radius:16px;overflow:hidden;transition:transform .35s ease,border-color .35s ease}
+#cad-library .lib-card{background:rgba(250,243,227,.03);border:1px solid rgba(201,166,107,.28);border-radius:16px;overflow:hidden;transition:transform .35s ease,border-color .35s ease}
 #cad-library .lib-card:hover{transform:translateY(-5px);border-color:rgba(201,166,107,.65)}
 #cad-library .lib-card.hide{display:none}
 #cad-library .lib-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#120b06}
