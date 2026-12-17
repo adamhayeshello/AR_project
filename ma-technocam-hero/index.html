@@ -1428,7 +1428,7 @@ a, button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
    section catches the panel, it docks into flow above the library
    (same position, no jump) and scrolls up with the section.
    Solid background only, hard top edge, no gradient. */
-#find-wrap{position:relative;z-index:8;margin-top:900vh;padding:40px 40px 0;border-top:1px solid rgba(201,166,107,.4);background:#140d07}
+#find-wrap{position:relative;z-index:8;margin-top:900vh;padding:88px 54px 20px;border-top:1px solid rgba(201,166,107,.4);background:#140d07}
 #find-panel{position:fixed;left:50%;bottom:6vh;transform:translate(-50%,60px);width:min(860px,calc(min(var(--max),100vw) - 40px));z-index:30;text-align:center;opacity:0;pointer-events:none;transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1);padding:34px 30px;border-radius:24px;background:rgba(20,13,7,.72);border:1px solid rgba(201,166,107,.35);backdrop-filter:blur(16px);box-shadow:0 30px 70px rgba(0,0,0,.5)}
 #find-panel.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #find-panel.docked{position:relative;left:auto;bottom:auto;transform:none;margin:0 auto;opacity:1;pointer-events:auto;transition:none}
