@@ -4,6 +4,63 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<script>
+/* Deterministic refresh behaviour (round 2). The browser's automatic
+   scroll restoration + scroll anchoring fought this page's fixed hero
+   layers and 900vh spacer: refreshing mid-hero could land with CAD
+   Library cards above the hero chapter (mixed order). So restoration is
+   manual: we save the scroll position ourselves, and on reload —
+   inside the hero scene (<= 8.2 viewport heights) start cleanly at the
+   top; beyond the hero (search card / CAD Library) restore the exact
+   saved position. Fresh navigations always start at the top. */
+(function () {
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+    var KEY = 'mtc-hero-scroll-y';
+    var navType = 'navigate';
+    try {
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (nav && nav.type) navType = nav.type;
+    } catch (e) {}
+    var saved = NaN;
+    try { saved = parseFloat(sessionStorage.getItem(KEY)); } catch (e) {}
+    var restoring = (navType === 'reload' || navType === 'back_forward') && isFinite(saved) && saved > 2;
+    var target = (restoring && saved > window.innerHeight * 8.2) ? saved : 0;
+    if (!restoring) { try { sessionStorage.removeItem(KEY); } catch (e) {} }
+    var userMoved = false;
+    ['wheel', 'touchmove', 'pointerdown', 'keydown'].forEach(function (type) {
+        window.addEventListener(type, function () { userMoved = true; }, { passive: true });
+    });
+    function apply() {
+        if (userMoved) return;
+        window.scrollTo(0, target);
+        if (document.documentElement) document.documentElement.scrollTop = target;
+        if (document.body) document.body.scrollTop = target;
+    }
+    apply();
+    document.addEventListener('DOMContentLoaded', function () {
+        apply();
+        requestAnimationFrame(function () { apply(); requestAnimationFrame(apply); });
+    });
+    window.addEventListener('load', function () {
+        apply();
+        setTimeout(apply, 60);
+        setTimeout(apply, 250);
+    });
+    window.addEventListener('pageshow', function (event) { if (!event.persisted) apply(); });
+    var ticking = false;
+    function save() {
+        try { sessionStorage.setItem(KEY, String(window.scrollY || document.documentElement.scrollTop || 0)); } catch (e) {}
+    }
+    window.addEventListener('scroll', function () {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(function () { ticking = false; save(); });
+        }
+    }, { passive: true });
+    window.addEventListener('pagehide', save);
+    window.addEventListener('beforeunload', save);
+})();
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'><rect%20width='64'%20height='64'%20rx='14'%20fill='%231b0b2e'/><path%20d='M14%2012%20L32%2052%20L50%2012'%20fill='none'%20stroke='%23e8b4b8'%20stroke-width='3.4'%20stroke-linecap='round'%20stroke-linejoin='round'/><path%20d='M20%2012%20C26%2022%2030%2026%2032%2034%20C34%2026%2038%2022%2044%2012'%20fill='none'%20stroke='%23b76e79'%20stroke-width='2.2'%20stroke-linecap='round'/></svg>">
 <title>MA TechnoCam — Premium Jewellery CAD Library</title>
 <style>
@@ -19,6 +76,9 @@ html, body {
     background-color: #140d07;
     -ms-overflow-style: none;
     scrollbar-width: none;
+    /* No scroll anchoring: the browser must not shift the offset to
+       chase an anchor node while the fixed hero / 900vh spacer lays out. */
+    overflow-anchor: none;
 }
 
 body {
