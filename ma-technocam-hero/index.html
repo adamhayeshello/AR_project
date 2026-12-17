@@ -476,6 +476,7 @@ body.past-hero input,body.past-hero textarea{cursor:text}
        document scrolling is seen, it takes over permanently. */
     var virtualScroll = 0;
     var nativeScrollSeen = false;
+    var userGestured = false;
     var gestureAccum = 0;
     var lastTouchY = null;
 
@@ -1070,6 +1071,7 @@ body.past-hero input,body.past-hero textarea{cursor:text}
 
     /* ---------------- Keyboard jump (Home / End) ---------------- */
     function goToScroll(fraction) {
+        userGestured = true;
         virtualScroll = fraction;
         gestureAccum += 100;
         var rs = readScroll();
@@ -1082,6 +1084,34 @@ body.past-hero input,body.past-hero textarea{cursor:text}
         }
     }
 
+
+    /* Refresh / scroll-restoration fix: the scene must start AT the
+       restored scroll position, not ease from 0 toward it (that made
+       the animation auto-play on refresh and then appear frozen).
+       Snap state to the real scroll position on init, on load/pageshow
+       (restoration can land late), and on any scroll event that arrives
+       before the user has gestured (that scroll is the browser
+       restoring position, not the user). */
+    function snapToScroll() {
+        var rs = readScroll();
+        var f = rs.max > 0 ? clamp01(rs.top / rs.max) : 0;
+        currentScroll = f;
+        virtualScroll = f;
+        nativeScrollSeen = rs.top > 2;
+        lastDomScroll = -1;
+        updateSlides(f);
+        updateGridDots(f);
+    }
+    window.addEventListener('scroll', function () {
+        if (!userGestured) snapToScroll();
+    }, { passive: true });
+    window.addEventListener('load', function () {
+        if (!userGestured) snapToScroll();
+    });
+    window.addEventListener('pageshow', function (event) {
+        if (event.persisted || !userGestured) snapToScroll();
+    });
+    window.addEventListener('pointerdown', function () { userGestured = true; }, { passive: true });
 
     /* ---------------- Resize + pointer ---------------- */
     function applyPixelRatios() {
@@ -1119,6 +1149,7 @@ body.past-hero input,body.past-hero textarea{cursor:text}
     });
 
     window.addEventListener('wheel', function (event) {
+        userGestured = true;
         gestureAccum += Math.abs(event.deltaY);
         virtualScroll = clamp01(virtualScroll + event.deltaY / (window.innerHeight * 8));
     }, { passive: true });
@@ -1132,6 +1163,7 @@ body.past-hero input,body.past-hero textarea{cursor:text}
             targetMouseX = (event.touches[0].clientX / window.innerWidth) * 2 - 1;
             targetMouseY = (event.touches[0].clientY / window.innerHeight) * 2 - 1;
             if (lastTouchY !== null) {
+                userGestured = true;
                 var dy = lastTouchY - event.touches[0].clientY;
                 gestureAccum += Math.abs(dy);
                 virtualScroll = clamp01(virtualScroll + dy / (window.innerHeight * 8));
@@ -1141,6 +1173,7 @@ body.past-hero input,body.past-hero textarea{cursor:text}
     }, { passive: true });
 
     window.addEventListener('keydown', function (event) {
+        userGestured = true;
         var step = 0;
         if (event.key === 'ArrowDown' || event.key === 'PageDown' || event.key === ' ') step = 0.08;
         else if (event.key === 'ArrowUp' || event.key === 'PageUp') step = -0.08;
@@ -1172,6 +1205,7 @@ body.past-hero input,body.past-hero textarea{cursor:text}
             nativeScrollSeen = true;
             if (rs.max > 0) virtualScroll = clamp01(rs.top / rs.max);
         }
+        if (nativeScrollSeen && rs.max > 0) virtualScroll = clamp01(rs.top / rs.max);
         var useVirtualScroll = !nativeScrollSeen && (rs.max <= 0 || gestureAccum > 60);
         var targetScroll = useVirtualScroll ? virtualScroll
             : (rs.max > 0 ? clamp01(rs.top / rs.max) : 0);
@@ -1316,7 +1350,14 @@ body.past-hero input,body.past-hero textarea{cursor:text}
         scene.background = null;
 
         camera = new THREE.PerspectiveCamera(50, sizes.width / sizes.height, 0.1, 100);
-        var startStage = sampleStage(0);
+        /* Start at the restored scroll position (refresh mid-page must
+           not replay the orbit from the beginning). */
+        var rs0 = readScroll();
+        var startFrac = rs0.max > 0 ? clamp01(rs0.top / rs0.max) : 0;
+        currentScroll = startFrac;
+        virtualScroll = startFrac;
+        nativeScrollSeen = rs0.top > 2;
+        var startStage = sampleStage(startFrac);
         var startAspect = sizes.width / Math.max(1, sizes.height);
         var startScale = startAspect >= 1.25 ? 1.0 :
             Math.min(1.55, 1.0 + (1.25 - startAspect) * 0.65);
@@ -1409,7 +1450,8 @@ body.past-hero input,body.past-hero textarea{cursor:text}
         createSparks();
         loadModel();
         onWindowResize();
-        updateSlides(0);
+        updateSlides(startFrac);
+        updateGridDots(startFrac);
         animate();
     }
 
@@ -1473,7 +1515,7 @@ var naturalTop=wrap.getBoundingClientRect().top+pad;
 var fixedTop=vh*bottomFrac-p.offsetHeight;
 var dock=pr>0.93&&naturalTop<=fixedTop;
 if(dock!==wasDocked){p.style.transition='none';p.classList.toggle('docked',dock);void p.offsetHeight;p.style.transition='';wasDocked=dock;}}
-addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('load',upd);addEventListener('pageshow',upd);upd();
 document.getElementById('find-form').addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('find-input').value.trim();
 document.getElementById('find-status').textContent=q?('Catalogue coming soon \u2014 no live results for "'+q+'" yet.'):'Catalogue coming soon.';});})();
 </script>
