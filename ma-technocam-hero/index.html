@@ -448,6 +448,15 @@ body.past-hero input,body.past-hero textarea{cursor:text}
             <button type="button" data-glide="0.86">Shine</button>
         </nav>
         </div>
+        <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+            <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+        <div id="mobile-menu" aria-hidden="true">
+            <button type="button" class="mobile-menu-link" data-glide="0">CAD</button>
+            <button type="button" class="mobile-menu-link" data-glide="0.44">Custom</button>
+            <button type="button" class="mobile-menu-link" data-glide="0.86">Shine</button>
+            <button type="button" class="mobile-menu-link mobile-menu-customize" id="mobile-customize">Customize</button>
+        </div>
     </div>
 
     <!-- Ghost titles hold the space; the real titles render behind the horse. -->
@@ -2590,5 +2599,63 @@ img{max-width:100%}
   #cad-library .lib-gridbtn{flex:0 0 auto;height:42px;min-width:52px;padding:0 12px;justify-content:center;font-size:13.5px}
 }
 </style>
+
+<style>
+/* Mobile hamburger menu. Desktop/tablet (>720px) unchanged: toggle and
+   panel are hidden, existing header actions stay exactly as before. */
+#menu-toggle{display:none}
+#mobile-menu{display:none}
+@media(max-width:720px){
+  .main-header{position:relative;flex-wrap:nowrap;padding:14px 0 8px;row-gap:0;column-gap:12px}
+  .header-actions{display:none!important}
+  #menu-toggle{appearance:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;flex:none;margin-left:auto;padding:0;border-radius:999px;background:rgba(28,17,8,.55);border:1px solid rgba(238,208,154,.45);backdrop-filter:blur(12px);cursor:pointer}
+  #menu-toggle span{display:block;width:18px;height:2px;border-radius:2px;background:#e8c98f;transition:transform .3s ease,opacity .2s ease}
+  #menu-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  #menu-toggle.open span:nth-child(2){opacity:0}
+  #menu-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  #mobile-menu{display:flex;flex-direction:column;position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:40;padding:10px;border-radius:18px;background:rgba(20,13,7,.96);border:1px solid rgba(201,166,107,.45);box-shadow:0 28px 60px rgba(0,0,0,.55);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none;transition:opacity .3s ease,transform .3s ease,visibility .3s}
+  #mobile-menu.open{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+  .mobile-menu-link{appearance:none;border:0;background:transparent;color:#faf3e3;font:600 13px/1 'Outfit',sans-serif;letter-spacing:.18em;text-transform:uppercase;text-align:left;min-height:48px;padding:14px 16px;border-radius:12px;cursor:pointer}
+  .mobile-menu-link + .mobile-menu-link{border-top:1px solid rgba(238,208,154,.14)}
+  .mobile-menu-link:active,.mobile-menu-link.active{background:rgba(201,166,107,.28);color:#fff}
+  .mobile-menu-customize{color:#1c1108;background:rgba(201,166,107,.92);text-align:center;margin-top:8px;border-top:0!important}
+  html[data-sb-theme="cream"] #mobile-menu{background:rgba(251,245,232,.97);border-color:rgba(122,77,28,.5)}
+  html[data-sb-theme="cream"] .mobile-menu-link{color:#2e1c0c}
+  html[data-sb-theme="cream"] .mobile-menu-link + .mobile-menu-link{border-top-color:rgba(122,77,28,.18)}
+  html[data-sb-theme="cream"] .mobile-menu-customize{color:#fffaf0;background:#7a4d1c}
+}
+</style>
+<script>
+(function(){
+  var toggle=document.getElementById('menu-toggle'),menu=document.getElementById('mobile-menu');
+  if(!toggle||!menu)return;
+  function setOpen(open){
+    toggle.classList.toggle('open',open);
+    menu.classList.toggle('open',open);
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+    menu.setAttribute('aria-hidden',open?'false':'true');
+  }
+  toggle.addEventListener('click',function(){setOpen(!menu.classList.contains('open'));});
+  menu.querySelectorAll('.mobile-menu-link[data-glide]').forEach(function(link){
+    link.addEventListener('click',function(){
+      setOpen(false);
+      var target=document.querySelector('.vel-nav button[data-glide="'+link.getAttribute('data-glide')+'"]');
+      if(target)target.click();
+    });
+  });
+  var customize=document.getElementById('mobile-customize');
+  if(customize)customize.addEventListener('click',function(){
+    setOpen(false);
+    var boardToggle=document.getElementById('board-toggle');
+    if(boardToggle)boardToggle.click();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
+  document.addEventListener('click',function(e){
+    if(menu.classList.contains('open')&&!menu.contains(e.target)&&!toggle.contains(e.target))setOpen(false);
+  });
+  window.addEventListener('resize',function(){if(window.innerWidth>720)setOpen(false);});
+})();
+</script>
 </body>
 </html>
