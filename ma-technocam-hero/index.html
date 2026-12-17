@@ -1424,6 +1424,7 @@ a, button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 <style>
 #find-panel{position:fixed;left:50%;bottom:6vh;transform:translate(-50%,60px);width:min(860px,calc(min(var(--max),100vw) - 40px));z-index:30;text-align:center;opacity:0;pointer-events:none;transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1);padding:34px 30px;border-radius:24px;background:rgba(20,13,7,.72);border:1px solid rgba(201,166,107,.35);backdrop-filter:blur(16px);box-shadow:0 30px 70px rgba(0,0,0,.5)}
 #find-panel.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+body.past-hero .cinematic-container .slide-desc{opacity:0 !important;transform:translateY(30px);transition-delay:0s}
 #find-panel .kicker{letter-spacing:.32em;font-size:11px;text-transform:uppercase;color:#c9a66b;margin-bottom:12px}
 #find-panel h2{font-family:'Italiana',serif;font-weight:400;font-size:clamp(32px,4.4vw,54px);color:#f5e3ba;line-height:1.05;margin-bottom:14px}
 #find-panel p{color:#e6d3ae;font-size:15px;margin-bottom:22px}
@@ -1443,7 +1444,7 @@ a, button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 </section>
 <script>
 (function(){var p=document.getElementById('find-panel');
-function upd(){var pr=scrollY/(innerHeight*8);p.classList.toggle('show',pr>0.93&&pr<1.08);}
+function upd(){var pr=scrollY/(innerHeight*8);p.classList.toggle('show',pr>0.93&&pr<1.08);document.body.classList.toggle('past-hero',pr>1.02);}
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 document.getElementById('find-form').addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('find-input').value.trim();
 document.getElementById('find-status').textContent=q?('Catalogue coming soon — no live results for "'+q+'" yet.'):'Catalogue coming soon.';});})();
