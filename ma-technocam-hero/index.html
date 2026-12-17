@@ -1497,6 +1497,7 @@ document.getElementById('find-status').textContent=q?('Catalogue coming soon \u2
 #cad-library .lib-card{background:#181009;border:1px solid rgba(201,166,107,.26);border-radius:16px;overflow:hidden;transition:transform .35s ease,border-color .35s ease;display:flex;flex-direction:column}
 #cad-library .lib-card:hover{transform:translateY(-5px);border-color:rgba(201,166,107,.6)}
 #cad-library .lib-card.hide{display:none}
+#cad-library .lib-grid.lib-noanim .lib-card,#cad-library .lib-grid.lib-noanim .lib-img img,#cad-library .lib-grid.lib-noanim .lib-heart,#cad-library .lib-grid.lib-noanim .lib-expand{transition:none!important;transform:none!important}
 #cad-library .lib-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:#120b06}
 #cad-library .lib-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
 #cad-library .lib-card:hover .lib-img img{transform:scale(1.05)}
@@ -1691,11 +1692,16 @@ function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f
 function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show');},2600);}
 function apply(){
   var q=norm(search.value.trim()),visible=0;
+  /* Kill card/image transitions + hover transforms during the filter
+     reflow so no ghost slivers of badges/icons linger at card edges. */
+  grid.classList.add('lib-noanim');
   cards.forEach(function(c){
     var ok=(activeFilter==='all'||c.getAttribute('data-cat')===activeFilter)&&(!q||norm(c.getAttribute('data-name')).indexOf(q)>-1);
     c.classList.toggle('hide',!ok);if(ok)visible++;
   });
   empty.classList.toggle('show',visible===0);
+  void grid.offsetHeight;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){grid.classList.remove('lib-noanim');});});
 }
 btns.forEach(function(b){b.addEventListener('click',function(){
   btns.forEach(function(x){x.classList.toggle('active',x===b);});
@@ -1708,9 +1714,12 @@ sort.addEventListener('change',function(){
   else if(v==='price-desc')sorted.sort(function(a,b){return b.dataset.price-a.dataset.price;});
   else if(v==='name')sorted.sort(function(a,b){return a.dataset.name.localeCompare(b.dataset.name);});
   else sorted.sort(function(a,b){return a.dataset.order-b.dataset.order;});
+  grid.classList.add('lib-noanim');
   sorted.forEach(function(c){grid.appendChild(c);});
+  void grid.offsetHeight;
+  requestAnimationFrame(function(){requestAnimationFrame(function(){grid.classList.remove('lib-noanim');});});
 });
-document.getElementById('lib-gridbtn').addEventListener('click',function(){grid.classList.toggle('two');});
+document.getElementById('lib-gridbtn').addEventListener('click',function(){grid.classList.add('lib-noanim');grid.classList.toggle('two');void grid.offsetHeight;requestAnimationFrame(function(){requestAnimationFrame(function(){grid.classList.remove('lib-noanim');});});});
 function addToCart(name,btn){
   cartCount++;
   showToast(name+' added to cart ('+cartCount+' item'+(cartCount>1?'s':'')+')');
