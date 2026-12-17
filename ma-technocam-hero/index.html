@@ -2391,5 +2391,139 @@ document.querySelectorAll('[data-sb-group]').forEach(function(g){
 apply();
 })();
 </script>
+
+<style id="responsive-polish">
+/* Final responsive + spacing polish. Desktop (>1100px) approved design
+   untouched; safeguards below only prevent overflow/clipping. */
+html{overflow-x:clip}
+img{max-width:100%}
+#cad-library .lib-card,#site-footer .foot-grid>*,#cad-library .lib-head>*,.main-header>*{min-width:0}
+#cad-library .lib-body h3{overflow-wrap:break-word}
+#cad-library .lib-meta{line-height:1.55}
+#cad-library .lib-actions button{min-width:0}
+#site-footer .foot-name{overflow-wrap:break-word}
+
+/* Laptop / small desktop */
+@media(max-width:1100px){
+  .cinematic-container{padding:0 40px 36px}
+  .pos-1 .slide-title,.pos-2 .slide-title{margin-left:0}
+  .pos-1 .col-1{margin-left:0;width:min(30vw,295px);max-width:min(30vw,295px)}
+  .pos-1 .col-2{left:calc(30vw + 44px);width:min(30vw,295px);max-width:min(30vw,295px)}
+  .pos-3{right:0}
+  .pos-3 .slide-desc{width:min(32vw,295px);max-width:min(32vw,295px)}
+  .pos-4{left:0}
+  #cad-library .lib-head{gap:28px}
+  #cad-library .lib-sub{max-width:440px}
+  #site-footer .foot-grid{gap:40px}
+  #site-footer .foot-name{font-size:min(calc(38px * var(--sb-scale)),4.2vw)}
+}
+
+/* Tablet */
+@media(max-width:900px){
+  .main-header{gap:14px}
+  .brand{font-size:13px;letter-spacing:3px;white-space:nowrap}
+  .vel-nav button{padding:10px 12px;letter-spacing:.12em}
+  #board-toggle{padding:11px 14px;letter-spacing:.12em}
+  .pos-1 .desc-row{gap:24px}
+  .pos-1 .col-1,.pos-1 .col-2{position:static;width:min(42vw,300px);max-width:min(42vw,300px)}
+  .pos-3 .slide-desc{width:min(42vw,300px);max-width:min(42vw,300px)}
+  #cad-library .lib-head{flex-direction:column;align-items:flex-start;gap:20px}
+  #cad-library .lib-toolbar{margin:32px 0 24px}
+  #craft-journey{padding:88px 0 96px}
+  #craft-journey h2{margin-bottom:48px}
+}
+
+/* Phone */
+@media(max-width:720px){
+  .main-header{row-gap:10px}
+  .header-actions{width:100%;justify-content:space-between}
+  .vel-nav{flex:1;justify-content:space-between}
+  .vel-nav button{min-height:44px;padding:12px 14px}
+  #board-toggle{min-height:44px}
+  .slide-desc{max-width:min(86vw,340px)}
+  #find-panel{width:calc(100vw - 32px);padding:26px 20px}
+  #find-panel .kicker{letter-spacing:.24em;font-size:10px;line-height:1.6}
+  #find-panel h2{font-size:calc(clamp(30px,8.6vw,40px) * var(--sb-scale))}
+  #find-panel form{padding:6px 6px 6px 18px}
+  #find-panel button{min-height:48px;padding:13px 22px;flex:none}
+  #cad-library{padding:56px 18px 68px}
+  #cad-library .lib-head{gap:18px}
+  #cad-library h2{font-size:calc(clamp(46px,13vw,56px) * var(--sb-scale))}
+  #cad-library .lib-stats{white-space:normal}
+  #cad-library .lib-toolbar{gap:16px;margin:30px 0 22px}
+  #cad-library .lib-filters{gap:8px}
+  #cad-library .lib-filters button{min-height:44px;padding:10px 16px}
+  #cad-library .lib-tools{width:100%}
+  #cad-library .lib-search{flex:1 1 100%;height:48px}
+  #cad-library .lib-sort{flex:1;height:48px;min-width:0}
+  #cad-library .lib-gridbtn{height:48px;min-width:58px;justify-content:center}
+  #cad-library .lib-modal{padding:14px}
+  #cad-library .lib-modal-box{max-height:calc(100dvh - 28px);overflow-y:auto}
+  #cad-library .lib-modal-img{min-height:0}
+  #cad-library .lib-modal-body{padding:26px 22px 30px;max-height:none;overflow:visible}
+  #cad-library .lib-modal-close{width:44px;height:44px}
+  #cad-library .lib-heart,#cad-library .lib-expand{width:40px;height:40px}
+  #cad-library .lib-grid.cols-6 .lib-heart,#cad-library .lib-grid.cols-6 .lib-expand,
+  #cad-library .lib-grid.cols-8 .lib-heart,#cad-library .lib-grid.cols-8 .lib-expand{width:34px;height:34px}
+  #craft-journey{padding:72px 0 84px}
+  #craft-journey h2{font-size:calc(clamp(36px,10vw,46px) * var(--sb-scale))}
+  #craft-journey .craft-btn{margin-top:64px;padding:17px 34px;max-width:100%;text-align:center}
+  #site-footer{padding:68px 22px 0}
+  #site-footer .foot-brand{gap:14px}
+  #site-footer .foot-logo{width:60px;height:60px}
+  #site-footer .foot-name{font-size:min(calc(34px * var(--sb-scale)),8.4vw)}
+  #site-footer .foot-links{gap:6px}
+  #site-footer .foot-links button,#site-footer .foot-links a{display:inline-flex;align-items:center;min-height:40px;padding:6px 0}
+  #site-footer .foot-bottom{gap:14px;padding:24px 0 28px}
+  #site-footer .foot-top{min-height:44px}
+  #selection-board{width:calc(100vw - 20px);padding:80px 18px 24px}
+  .sb-head h2{font-size:26px}
+  .sb-close{width:44px;height:44px;flex:none}
+  .sb-opt{min-height:44px;padding:11px 16px}
+  a[aria-label="Back to AR projects"]{left:12px!important;bottom:12px!important;padding:11px 16px!important;min-height:42px}
+}
+
+@media(max-width:480px){
+  .brand{font-size:11.5px;letter-spacing:3px}
+  .header-actions{gap:6px}
+  .vel-nav button{font-size:10.5px;padding:12px 10px;letter-spacing:.06em}
+  #board-toggle{font-size:10px;padding:12px}
+  #find-panel h2{font-size:calc(29px * var(--sb-scale))}
+  #find-panel p{font-size:calc(14.5px * var(--sb-scale))}
+  #find-panel form{gap:6px;padding-left:16px}
+  #find-panel button{padding:13px 18px}
+  #cad-library h2{font-size:calc(44px * var(--sb-scale))}
+  #cad-library .lib-sub{font-size:calc(15px * var(--sb-scale))}
+  #cad-library .lib-filters button{font-size:13px;padding:9px 14px}
+  #cad-library .lib-grid{gap:14px}
+  #cad-library .lib-body{padding:16px}
+  #cad-library .lib-actions button{min-height:48px}
+  #craft-journey .craft-card{flex-basis:148px;height:284px}
+  #craft-journey h2{font-size:calc(34px * var(--sb-scale))}
+  #craft-journey .craft-btn{letter-spacing:.16em;padding:16px 26px;font-size:calc(12px * var(--sb-scale))}
+  #site-footer .foot-logo{width:54px;height:54px}
+  #site-footer .foot-name{font-size:min(calc(30px * var(--sb-scale)),8vw)}
+  #site-footer .foot-insta{padding:12px 18px}
+}
+
+@media(max-width:380px){
+  .brand{letter-spacing:2.5px}
+  .vel-nav button{padding:12px 8px}
+  #board-toggle{padding:12px 10px}
+  #cad-library .lib-stats{font-size:12.5px}
+  #cad-library .lib-grid.cols-6 .lib-body,#cad-library .lib-grid.cols-8 .lib-body{padding:10px}
+  #cad-library .lib-grid.cols-6 .lib-body h3,#cad-library .lib-grid.cols-8 .lib-body h3{font-size:17px}
+  #cad-library .lib-actions button{font-size:12.5px;padding:11px 6px}
+  #craft-journey .craft-card{flex-basis:138px;height:268px}
+}
+
+/* Short / landscape screens: keep hero copy clear of the header */
+@media(max-height:560px){
+  .slide{bottom:6%}
+  .slide-title{font-size:calc(clamp(40px,9vh,64px) * var(--sb-scale));margin-bottom:12px}
+  .pos-3 .slide-title{font-size:calc(clamp(36px,8vh,54px) * var(--sb-scale))}
+  .slide-desc{font-size:calc(14px * var(--sb-scale));line-height:1.55}
+}
+</style>
 </body>
 </html>
