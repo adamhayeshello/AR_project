@@ -2691,5 +2691,22 @@ img{max-width:100%}
   #find-panel button{padding:10px 14px!important}
 }
 </style>
+<style id="find-search-mobile-final2">
+/* FINAL2 mobile search (<=720px): short placeholder via JS below, compact
+   button/input. Appended last + !important so it wins every cascade. */
+@media(max-width:720px){
+  #find-panel{width:calc(100vw - 24px)!important;padding:22px 14px!important}
+  #find-panel form{gap:6px!important;padding:4px 4px 4px 12px!important}
+  #find-panel input{flex:1 1 auto!important;min-width:0!important;width:100%!important;font-size:13.5px!important}
+  #find-panel button{flex:none!important;min-height:40px!important;padding:9px 14px!important;font-size:13.5px!important}
+}
+</style>
+<script>
+(function(){var i=document.getElementById('find-input');if(!i)return;
+var mq=window.matchMedia('(max-width:720px)');
+function set(){i.placeholder=mq.matches?'Search designs\u2026':'Search CAD designs...';}
+set();if(mq.addEventListener)mq.addEventListener('change',set);else if(mq.addListener)mq.addListener(set);
+window.addEventListener('resize',set);})();
+</script>
 </body>
 </html>
