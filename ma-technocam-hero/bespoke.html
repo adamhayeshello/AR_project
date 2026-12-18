@@ -506,6 +506,7 @@ h1{font-size:calc(clamp(58px,6.4vw,104px)*var(--sb-scale))!important}
     <div class="sb-group"><h3>Colouring Scheme</h3><div class="sb-opts" data-sb-group="theme">
       <button type="button" class="sb-opt" data-sb-value="brown"><span class="sb-swatch" style="background:linear-gradient(135deg,#140d07 55%,#c9a66b 55%)"></span>Brown &amp; Gold</button>
       <button type="button" class="sb-opt" data-sb-value="black"><span class="sb-swatch" style="background:linear-gradient(135deg,#050505 55%,#d4af37 55%)"></span>Black &amp; Gold</button>
+      <button type="button" class="sb-opt" data-sb-value="emerald"><span class="sb-swatch" style="background:linear-gradient(135deg,#06231b 55%,#d4af37 55%)"></span>Emerald &amp; Gold</button>
       <button type="button" class="sb-opt" data-sb-value="cream"><span class="sb-swatch" style="background:linear-gradient(135deg,#f3ead9 55%,#9a6b2f 55%)"></span>Cream &amp; Brown</button>
     </div></div>
     <div class="sb-group"><h3>Headings Font Family</h3><div class="sb-opts" data-sb-group="font">
@@ -546,5 +547,28 @@ document.querySelectorAll('[data-sb-group]').forEach(function(g){var key=g.getAt
 apply();
 })();
 </script>
+
+<style id="sb-emerald">
+/* Emerald & Gold + headings everywhere */
+h1,h2,h3,h4,h5,h6,.sb-head h2{font-family:var(--sb-headfont,'Italiana',serif)!important}
+html[data-sb-theme="emerald"]{--bg:#06231b;--bg2:#041a13;--panel:#0a2e23;--panel2:#0d3629;--gold:#d4af37;--gold2:#e8c96a;--cream:#f3ead9;--muted:rgba(220,235,220,.82);--line:rgba(212,175,55,.38)}
+html[data-sb-theme="emerald"] body{background:#06231b!important;color:#f3ead9}
+html[data-sb-theme="emerald"] main,html[data-sb-theme="emerald"] section,html[data-sb-theme="emerald"] footer{background-color:transparent;color:#f3ead9}
+html[data-sb-theme="emerald"] h1,html[data-sb-theme="emerald"] h2,html[data-sb-theme="emerald"] h3{color:#f7e7c3!important}
+html[data-sb-theme="emerald"] a{color:#e8c96a}
+html[data-sb-theme="emerald"] input,html[data-sb-theme="emerald"] select,html[data-sb-theme="emerald"] textarea{background:#0a2e23!important;color:#f3ead9!important;border-color:rgba(212,175,55,.5)!important}
+html[data-sb-theme="emerald"] input::placeholder,html[data-sb-theme="emerald"] textarea::placeholder{color:rgba(220,235,220,.65)!important;opacity:1}
+html[data-sb-theme="emerald"] [class*="card"],html[data-sb-theme="emerald"] [class*="panel"],html[data-sb-theme="emerald"] [class*="box"],html[data-sb-theme="emerald"] aside,html[data-sb-theme="emerald"] [class*="faq"],html[data-sb-theme="emerald"] [class*="spec"]{background-color:#0a2e23!important;color:#f3ead9!important;border-color:rgba(212,175,55,.38)!important}
+html[data-sb-theme="emerald"] #selection-board{background:#07271e!important;border-color:rgba(212,175,55,.55)!important;color:#f3ead9!important}
+html[data-sb-theme="emerald"] .sb-head h2{color:#f7e7c3!important}html[data-sb-theme="emerald"] .sb-group h3{color:#d4af37!important}
+html[data-sb-theme="emerald"] .sb-opt{color:#f3ead9!important;border-color:rgba(212,175,55,.5)!important;background:rgba(243,234,217,.05)!important}
+html[data-sb-theme="emerald"] .sb-opt.selected{background:#d4af37!important;border-color:#d4af37!important;color:#06231b!important}
+html[data-sb-theme="emerald"] .sb-close{color:#f7e7c3!important;border-color:rgba(212,175,55,.6)!important}
+/* index sections in emerald */
+html[data-sb-theme="emerald"] #find-wrap,html[data-sb-theme="emerald"] #cad-library,html[data-sb-theme="emerald"] #craft-journey,html[data-sb-theme="emerald"] #site-footer{background:#06231b!important;color:#f3ead9}
+html[data-sb-theme="emerald"] #find-panel{background:#06231b!important;border-color:rgba(212,175,55,.5)!important}
+html[data-sb-theme="emerald"] #cad-library .lib-card{background:#0a2e23!important;border-color:rgba(212,175,55,.35)!important}
+html[data-sb-theme="emerald"] #cad-library .lib-body h3,html[data-sb-theme="emerald"] #find-panel h2,html[data-sb-theme="emerald"] #cad-library h2{color:#f7e7c3!important}
+</style>
 </body>
 </html>
