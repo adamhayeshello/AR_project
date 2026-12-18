@@ -2675,5 +2675,21 @@ img{max-width:100%}
   #cad-library .lib-gridbtn{flex:0 0 auto!important;height:42px!important;min-width:52px;padding:0 12px;justify-content:center;font-size:13.5px}
 }
 </style>
+<style id="find-search-mobile-final">
+/* FINAL mobile search card sizing (<=720px): full placeholder
+   "Search CAD designs..." must fit beside a compact Search button at
+   360-390px. Last in document so it wins the cascade. Desktop untouched. */
+@media(max-width:720px){
+  #find-panel{padding:24px 16px!important}
+  #find-panel form{gap:6px!important;padding:5px 5px 5px 14px!important}
+  #find-panel input{flex:1 1 auto!important;min-width:0!important;font-size:14px!important}
+  #find-panel button{flex:none!important;min-height:42px!important;padding:10px 16px!important;font-size:14px!important}
+}
+@media(max-width:380px){
+  #find-panel{width:calc(100vw - 24px)!important;padding:22px 14px!important}
+  #find-panel form{padding-left:12px!important}
+  #find-panel button{padding:10px 14px!important}
+}
+</style>
 </body>
 </html>
