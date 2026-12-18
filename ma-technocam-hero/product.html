@@ -227,17 +227,10 @@ setTimeout(ready,1500);})();</script>
 </div>
 </section>
 
-<section class="section">
-<h2>What&rsquo;s Included</h2>
-<p class="sub">Everything you need to move from design to production with confidence.</p>
-<div class="included">
-<div class="inc-card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg></div><h3>3DM + STL Files</h3><p>Editable 3DM source file plus a print-ready STL, ready for resin or wax printing and casting.</p></div>
-<div class="inc-card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg></div><h3>Design Renders</h3><p>Clear renders of the finished design so you can present it to your customer before production.</p></div>
-<div class="inc-card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg></div><h3>Spec Sheet</h3><p>Key production details including estimated metal weight and sizing for accurate manufacturing.</p></div>
-<div class="inc-card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Production License</h3><p>Make and sell physical jewellery from the design. The digital files themselves may not be resold or shared.</p></div>
-</div>
+<section class="exact-flow included-only">
+<div class="exact-included"><div class="exact-inc-intro"><div class="exact-kicker">Every Purchase Includes</div><h2>What&rsquo;s Included</h2><p>Every design is professionally modelled, checked and prepared for manufacturing &mdash; so you can focus on creating beautiful jewellery.</p></div>
+<div class="exact-inc-grid"><div class="exact-inc"><div class="exact-inc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></div><h3>3DM + STL Files</h3><p>Editable 3DM source file plus a print-ready STL, ready for resin or wax printing and casting.</p></div><div class="exact-inc"><div class="exact-inc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-3 3 3"/></svg></div><h3>Design Renders</h3><p>Clear renders of the finished design so you can present it to your customer before production.</p></div><div class="exact-inc"><div class="exact-inc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div><h3>Spec Sheet</h3><p>Key production details including estimated metal weight and sizing for accurate manufacturing.</p></div><div class="exact-inc"><div class="exact-inc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Production License</h3><p>Make and sell physical jewellery from the design. The digital files themselves may not be resold or shared.</p></div></div></div>
 </section>
-
 <section class="section">
 <h2>Related Designs</h2>
 <p class="sub">More production-ready designs from the MA TechnoCam CAD Library.</p>
@@ -494,6 +487,44 @@ html[data-sb-theme="emerald"] #find-wrap,html[data-sb-theme="emerald"] #cad-libr
 html[data-sb-theme="emerald"] #find-panel{background:#06231b!important;border-color:rgba(212,175,55,.5)!important}
 html[data-sb-theme="emerald"] #cad-library .lib-card{background:#0a2e23!important;border-color:rgba(212,175,55,.35)!important}
 html[data-sb-theme="emerald"] #cad-library .lib-body h3,html[data-sb-theme="emerald"] #find-panel h2,html[data-sb-theme="emerald"] #cad-library h2{color:#f7e7c3!important}
+</style>
+
+<style id="exact-how-included">
+/* How It Works + What's Included — screenshot layout, shared site-wide */
+.exact-flow{position:relative;padding:54px 0 8px;margin-top:18px}
+.exact-flow.included-only{padding-top:0;margin-top:26px}.exact-flow.included-only:before,.exact-flow.included-only:after{display:none}
+.exact-flow:before,.exact-included:before{content:"";position:absolute;left:50%;top:0;width:100vw;height:1px;background:var(--line);transform:translateX(-50%)}
+.exact-flow:after{content:"";position:absolute;left:50%;top:-5px;width:9px;height:9px;background:var(--bg);border:1px solid var(--gold);transform:translateX(-50%) rotate(45deg)}
+.exact-how{text-align:center;padding:0 12px 48px}
+.exact-how h2,.exact-inc-intro h2{font-family:var(--sb-headfont,'Italiana',serif);font-weight:400;color:var(--cream)}
+.exact-how h2{font-size:calc(clamp(38px,3.4vw,48px)*var(--sb-scale,1));line-height:1.08;margin:0 0 10px;text-align:center}
+.exact-how .exact-sub{color:var(--muted);font-size:calc(16px*var(--sb-scale,1));line-height:1.55;margin:0}
+.exact-ornament{position:relative;width:190px;height:16px;margin:10px auto 24px}
+.exact-ornament:before,.exact-ornament:after{content:"";position:absolute;top:7px;width:82px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.exact-ornament:before{left:0}.exact-ornament:after{right:0;transform:scaleX(-1)}
+.exact-ornament i{position:absolute;left:50%;top:4px;width:7px;height:7px;border:1px solid var(--gold);transform:translateX(-50%) rotate(45deg)}
+.exact-steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;max-width:1240px;margin:0 auto}
+.exact-steps:before{content:"";position:absolute;left:calc(16.666% + 48px);right:calc(16.666% + 48px);top:37px;border-top:2px dotted color-mix(in srgb,var(--gold) 62%,transparent)}
+.exact-step{position:relative;text-align:center;padding:0 22px;background:transparent;border:0}
+.exact-step-icon{position:relative;z-index:1;width:74px;height:74px;margin:0 auto 12px;border:1px solid color-mix(in srgb,var(--gold) 72%,transparent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold2);background:var(--bg)}
+.exact-step-icon svg{width:34px;height:34px}
+.exact-num{display:block;color:var(--gold2);font-family:var(--sb-headfont,'Italiana',serif);font-size:calc(19px*var(--sb-scale,1));line-height:1;margin-bottom:7px}
+.exact-step h3{font-family:var(--sb-headfont,'Italiana',serif);font-weight:400;font-size:calc(26px*var(--sb-scale,1));line-height:1.15;color:var(--cream);margin:0 0 8px}
+.exact-step p{color:var(--muted);font-size:calc(14.5px*var(--sb-scale,1));line-height:1.55;margin:0 auto;max-width:300px}
+.exact-included{position:relative;display:grid;grid-template-columns:minmax(250px,320px) 1fr;gap:26px;align-items:stretch;padding:30px 0 48px}
+.exact-inc-intro{align-self:center;padding-right:8px}
+.exact-kicker{color:var(--gold2);font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;margin-bottom:8px}
+.exact-inc-intro h2{font-size:calc(clamp(36px,3vw,44px)*var(--sb-scale,1));line-height:1.08;text-align:left;margin:0 0 14px}
+.exact-inc-intro p{color:var(--muted);font-size:calc(14.5px*var(--sb-scale,1));line-height:1.65;margin:0;max-width:310px}
+.exact-inc-intro p:after{content:"";display:block;width:28px;height:2px;background:var(--gold);margin-top:18px}
+.exact-inc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.exact-inc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px 20px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:168px}
+.exact-inc-icon{color:var(--gold2);margin-bottom:14px;line-height:0}
+.exact-inc-icon svg{width:38px;height:38px}
+.exact-inc h3{font-family:var(--sb-headfont,'Italiana',serif);font-weight:400;font-size:calc(23px*var(--sb-scale,1));line-height:1.15;color:var(--cream);margin:0 0 9px}
+.exact-inc p{color:var(--muted);font-size:calc(13.5px*var(--sb-scale,1));line-height:1.55;margin:0}
+@media(max-width:1100px){.exact-included{grid-template-columns:1fr}.exact-inc-intro{max-width:620px}.exact-inc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.exact-flow{padding-top:42px}.exact-how{padding-bottom:38px}.exact-steps{grid-template-columns:1fr;gap:34px}.exact-steps:before{left:50%;right:auto;top:74px;bottom:120px;border-top:0;border-left:2px dotted color-mix(in srgb,var(--gold) 55%,transparent)}.exact-step{background:transparent}.exact-step p{max-width:340px}.exact-included{padding:28px 0 40px}.exact-inc-grid{grid-template-columns:1fr}.exact-inc{min-height:0;padding:24px 20px}}
 </style>
 </body>
 </html>
