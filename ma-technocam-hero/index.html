@@ -2199,7 +2199,10 @@ cards.forEach(function(card){
     showToast(on?name+' saved to favourites':name+' removed from favourites');
   });
   card.querySelector('.lib-expand').addEventListener('click',function(){openDetails(card);});
-  card.querySelector('.lib-details').addEventListener('click',function(){openDetails(card);});
+  card.querySelector('.lib-details').addEventListener('click',function(){
+    var slug=name.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+    location.href='product.html?id='+slug;
+  });
   var cartBtn=card.querySelector('.lib-cart');
   if(cartBtn)cartBtn.addEventListener('click',function(){addToCart(name,this);});
 });
