@@ -192,14 +192,17 @@ setTimeout(ready,1500);})();</script>
 .thumb-wrap .thumb{width:100%}
 .thumb-wrap.active{color:var(--gold2)}
 .thumb-wrap.active .thumb{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-.demo-360{margin-top:26px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#77816f,#596452 58%,#454f40);position:relative}
-.demo-360-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;color:#f7efdd;background:rgba(20,13,7,.72);border-bottom:1px solid rgba(201,166,107,.4)}
-.demo-360-head h2{font-family:'Italiana',serif;font-weight:400;font-size:28px}
-.demo-360-head span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#e8d5ae;white-space:nowrap}
-#demo-360-stage{aspect-ratio:1/.82;cursor:grab;touch-action:pan-y;position:relative}
+.gallery-main.mode-360 #main-img{visibility:hidden}
+.gallery-main.mode-360 .gallery-view-label{display:none}
+#demo-360-stage{position:absolute;inset:0;cursor:grab;touch-action:pan-y;background:radial-gradient(ellipse 90% 62% at 50% 34%,#3d2c17 0%,#211508 46%,#0d0805 100%)}
+#demo-360-stage[hidden]{display:none}
 #demo-360-stage:active{cursor:grabbing}
 #demo-360-stage canvas{display:block;width:100%;height:100%}
-.demo-360-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(11,7,5,.78);border:1px solid rgba(201,166,107,.6);color:#f5e3ba;border-radius:999px;padding:8px 16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;pointer-events:none;white-space:nowrap}
+.demo-360-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(11,7,5,.78);border:1px solid rgba(201,166,107,.6);color:#f5e3ba;border-radius:999px;padding:8px 16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;pointer-events:none;white-space:nowrap;z-index:3}
+.thumb-360-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;aspect-ratio:1/1;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle at 50% 38%,#3a2a15,#140d07 72%);color:var(--gold2);transition:.25s}
+.thumb-360-box svg{width:42%;height:auto}
+.thumb-360-box b{font:600 15px 'Outfit',sans-serif;letter-spacing:.08em}
+.thumb-wrap.active .thumb-360-box{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .demo-files{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--panel);margin:26px 0}
 .demo-files h2{font-family:'Italiana',serif;font-weight:400;font-size:30px;margin-bottom:6px}
 .demo-files>p{color:var(--muted);font-size:14.5px;line-height:1.65;margin-bottom:16px}
@@ -207,7 +210,7 @@ setTimeout(ready,1500);})();</script>
 .demo-file-ext{flex:none;width:58px;height:46px;border:1px solid var(--gold);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--gold2);font-weight:600;letter-spacing:.08em}
 .demo-file div{min-width:0}.demo-file b{display:block;font-weight:600;overflow-wrap:anywhere}.demo-file span{color:var(--muted);font-size:13.5px}
 .demo-download{width:100%;margin-top:4px}
-@media(max-width:820px){.thumbs.demo-thumbs{grid-template-columns:repeat(4,1fr);gap:10px}.thumb-wrap{font-size:9.5px}.demo-360-head h2{font-size:24px}.demo-360-head span{display:none}#demo-360-stage{aspect-ratio:1/1}}
+@media(max-width:820px){.thumbs.demo-thumbs{grid-template-columns:repeat(4,1fr);gap:10px}.thumb-wrap{font-size:9.5px}.thumb-360-box b{font-size:12px}.demo-360-hint{font-size:10.5px;bottom:12px;padding:7px 12px}}
 </style>
 </head>
 <body>
@@ -227,10 +230,9 @@ setTimeout(ready,1500);})();</script>
 <div>
 <div class="gallery-main" id="gallery-main">
 <div class="badges"><span>3DM</span><span>STL</span></div>
-<img id="main-img" src="" alt=""><div class="gallery-view-label" id="gallery-view-label" hidden>Render</div>
+<img id="main-img" src="" alt=""><div id="demo-360-stage" hidden aria-label="360 degree model view. Drag to rotate."><div class="demo-360-hint">Drag to rotate &middot; <span id="demo-angle">0&deg;</span></div></div><div class="gallery-view-label" id="gallery-view-label" hidden>Render</div>
 </div>
 <div class="thumbs" id="thumbs"></div>
-<section class="demo-360" id="demo-360" hidden aria-label="360 degree model view"><div class="demo-360-head"><h2>360&deg; Model View</h2><span>MatrixGold Style</span></div><div id="demo-360-stage"><div class="demo-360-hint">Drag to rotate &middot; <span id="demo-angle">0&deg;</span></div></div></section>
 </div>
 
 <div>
@@ -328,6 +330,7 @@ galleryViews.forEach(function(view,i){
   if(!isDemo&&i)im.style.cssText='transform:scale('+(i===1?1.45:i===2?1.7:1.25)+');object-position:'+(i===1?'50% 35%':i===2?'35% 60%':'65% 45%');
   b.lastElementChild.textContent=view.label;
   b.addEventListener('click',function(){
+    showImageMode();
     mainImg.src=view.img;mainImg.alt=p.name+' \u2014 '+view.label;
     main.className='gallery-main';
     var lab=document.getElementById('gallery-view-label');if(lab)lab.textContent=view.label;
@@ -336,38 +339,137 @@ galleryViews.forEach(function(view,i){
   });
   thumbs.appendChild(b);
 });
+
+var demo360Stage=document.getElementById('demo-360-stage');
+var demo360Ready=false,demo360Loading=false;
+function showImageMode(){if(demo360Stage)demo360Stage.hidden=true;main.classList.remove('mode-360');}
+function show360Mode(){
+  if(!demo360Stage)return;
+  demo360Stage.hidden=false;main.classList.add('mode-360');
+  var lab=document.getElementById('gallery-view-label');if(lab)lab.textContent='360\u00b0 View';
+  if(demo360Ready){window.dispatchEvent(new Event('resize'));}
+  else if(!demo360Loading){
+    demo360Loading=true;
+    var threeScript=document.createElement('script');threeScript.src='../velmara/three.min.js';
+    threeScript.onload=function(){demo360Ready=true;initDemo360();};
+    threeScript.onerror=function(){var h=document.querySelector('.demo-360-hint');if(h)h.textContent='360 view unavailable';};
+    document.body.appendChild(threeScript);
+  }
+}
+if(isDemo){
+  var b360=document.createElement('button');b360.type='button';b360.className='thumb-wrap thumb-360';
+  b360.setAttribute('aria-label','360 degree view of '+p.name);
+  b360.innerHTML='<span class="thumb-360-box"><svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="25" r="11"/><path d="M25 16 32 7l7 9M25 16h14M32 7v9"/><path d="M8 34a27 10 0 0 0 48 0"/><path d="M56 34l-1-6M56 34l-6 1"/></svg><b>360&deg;</b></span><span>360&deg; View</span>';
+  b360.addEventListener('click',function(){
+    thumbs.querySelectorAll('.thumb-wrap').forEach(function(t){t.classList.remove('active');});
+    b360.classList.add('active');
+    show360Mode();
+  });
+  thumbs.appendChild(b360);
+}
 var cart=parseInt(localStorage.getItem('ma-cart-count')||'0',10)||0;
 var cartEl=document.getElementById('cart-count');cartEl.textContent=cart;
 var toast=document.getElementById('toast'),toastT;
 function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toast.classList.remove('show');},2600);}
 var demoBtn=document.getElementById('demo-download');
 if(demoBtn)demoBtn.addEventListener('click',function(){showToast('Demo mode: actual CAD files are delivered securely after purchase.');});
-if(isDemo){
- var threeScript=document.createElement('script');threeScript.src='../velmara/three.min.js';
- threeScript.onload=function(){initDemo360();};
- threeScript.onerror=function(){document.querySelector('.demo-360-hint').textContent='360 view unavailable';};
- document.body.appendChild(threeScript);
-}
 function initDemo360(){
  var stage=document.getElementById('demo-360-stage');if(!stage||!window.THREE)return;
  var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));stage.insertBefore(renderer.domElement,stage.firstChild);
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ if(THREE.ACESFilmicToneMapping!==undefined)renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.12;
+ if('outputColorSpace' in renderer&&THREE.SRGBColorSpace)renderer.outputColorSpace=THREE.SRGBColorSpace;
+ stage.insertBefore(renderer.domElement,stage.firstChild);
  var scene=new THREE.Scene();
- var camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,.55,6.4);camera.lookAt(0,.15,0);
- scene.add(new THREE.AmbientLight(0xffffff,.75));
- [[3,4,5,1.4],[-4,2,3,.8],[0,-2,4,.45]].forEach(function(l){var d=new THREE.DirectionalLight(0xffe2ae,l[3]);d.position.set(l[0],l[1],l[2]);scene.add(d);});
- var gold=new THREE.MeshStandardMaterial({color:0xd8a94e,metalness:1,roughness:.24});
- var goldDark=new THREE.MeshStandardMaterial({color:0xb9822e,metalness:1,roughness:.32});
- var gem=new THREE.MeshStandardMaterial({color:0xffffff,metalness:.1,roughness:.05,transparent:true,opacity:.92,flatShading:true});
+ var camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(0,.72,6.7);camera.lookAt(0,.18,0);
+ // Procedural studio environment: warm room with bright soft-box strips for metal reflections
+ var envCanvas=document.createElement('canvas');envCanvas.width=1024;envCanvas.height=512;
+ var ec=envCanvas.getContext('2d');
+ var grad=ec.createLinearGradient(0,0,0,512);grad.addColorStop(0,'#fff6e0');grad.addColorStop(.34,'#8a6a3c');grad.addColorStop(.58,'#241708');grad.addColorStop(1,'#090503');
+ ec.fillStyle=grad;ec.fillRect(0,0,1024,512);
+ function strip(x,y,w,h,a){var g=ec.createRadialGradient(x+w/2,y+h/2,4,x+w/2,y+h/2,w*.72);g.addColorStop(0,'rgba(255,252,240,'+a+')');g.addColorStop(1,'rgba(255,252,240,0)');ec.fillStyle=g;ec.fillRect(x-w*.4,y-h,w*1.8,h*3);}
+ strip(120,52,240,54,.98);strip(650,38,300,64,.92);strip(420,120,130,34,.75);strip(30,190,90,28,.55);strip(900,180,90,28,.55);
+ var envTex=new THREE.CanvasTexture(envCanvas);
+ if(THREE.EquirectangularReflectionMapping)envTex.mapping=THREE.EquirectangularReflectionMapping;
+ if(THREE.SRGBColorSpace)envTex.colorSpace=THREE.SRGBColorSpace;
+ try{var pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromEquirectangular(envTex).texture;}catch(e){scene.environment=envTex;}
+ scene.add(new THREE.AmbientLight(0xffe9c4,.34));
+ var key=new THREE.DirectionalLight(0xfff1d6,2.5);key.position.set(3.2,5,4.5);key.castShadow=true;
+ key.shadow.mapSize.set(1024,1024);key.shadow.radius=7;key.shadow.bias=-0.0004;scene.add(key);
+ [[-4.5,2.4,3,1.05,0xdfe9ff],[0,-2.4,4.2,.5,0xffd9a0],[3.8,.6,-3.6,1.25,0xffe6b8]].forEach(function(l){var d=new THREE.DirectionalLight(l[4],l[3]);d.position.set(l[0],l[1],l[2]);scene.add(d);});
+ var sparkle=new THREE.PointLight(0xffffff,14,9,1.8);sparkle.position.set(1.4,3.1,2.6);scene.add(sparkle);
+ var gold=new THREE.MeshPhysicalMaterial({color:0xe8b45a,metalness:1,roughness:.13,clearcoat:.55,clearcoatRoughness:.18,envMapIntensity:1.65});
+ var goldDark=new THREE.MeshPhysicalMaterial({color:0xc58f36,metalness:1,roughness:.2,clearcoat:.4,clearcoatRoughness:.24,envMapIntensity:1.45});
+ var gem=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.015,transparent:true,opacity:.58,flatShading:true,envMapIntensity:2.6,clearcoat:1,clearcoatRoughness:.02,specularIntensity:1.4});
+ if('ior' in gem)gem.ior=2.33;
+ if('dispersion' in gem)gem.dispersion=5;
  var ring=new THREE.Group();
- var band=new THREE.Mesh(new THREE.TorusGeometry(1.25,.105,28,140),gold);ring.add(band);
- var gallery=new THREE.Mesh(new THREE.TorusGeometry(.43,.045,16,64),goldDark);gallery.rotation.x=Math.PI/2;gallery.position.y=1.34;ring.add(gallery);
- var crown=new THREE.Mesh(new THREE.CylinderGeometry(.52,.34,.28,16),gem);crown.position.y=1.72;ring.add(crown);
- var pavilion=new THREE.Mesh(new THREE.ConeGeometry(.34,.62,16),gem);pavilion.rotation.x=Math.PI;pavilion.position.y=1.28;ring.add(pavilion);
- for(var i=0;i<4;i++){var a=Math.PI/4+i*Math.PI/2;var prong=new THREE.Mesh(new THREE.CylinderGeometry(.045,.055,.62,12),gold);prong.position.set(Math.cos(a)*.47,1.55,Math.sin(a)*.47);ring.add(prong);var tip=new THREE.Mesh(new THREE.SphereGeometry(.07,16,12),gold);tip.position.set(Math.cos(a)*.47,1.88,Math.sin(a)*.47);ring.add(tip);}
- [-1,1].forEach(function(side){var shoulder=new THREE.Mesh(new THREE.CylinderGeometry(.07,.1,.72,14),gold);shoulder.position.set(side*.62,1.08,0);shoulder.rotation.z=side*-.62;ring.add(shoulder);});
- ring.rotation.x=-.18;ring.position.y=-.42;scene.add(ring);
- var targetY=.45,targetX=-.18,dragging=false,lastX=0,lastY=0,lastInteract=0;
+ function shadowed(mesh){mesh.castShadow=true;mesh.receiveShadow=true;return mesh;}
+ // Tapered band: custom rounded-rectangle cross-section, wider/taller at shoulders
+ (function buildBand(){
+   var around=180,cross=24,pos=[],idx=[];
+   for(var i=0;i<=around;i++){
+     var th=i/around*Math.PI*2;
+     var topness=Math.pow(Math.max(0,Math.sin(th)),3); // 1 at top of band
+     var width=.105+topness*.045;      // half width (z)
+     var thick=.085+topness*.035;      // half radial thickness
+     var R=1.24;
+     for(var j=0;j<=cross;j++){
+       var ph=j/cross*Math.PI*2;
+       var c=Math.cos(ph),sn=Math.sin(ph);
+       var rr=Math.sign(c)*Math.pow(Math.abs(c),.62)*thick;
+       var zz=Math.sign(sn)*Math.pow(Math.abs(sn),.62)*width;
+       var rad=R+rr;
+       pos.push(Math.cos(th)*rad,Math.sin(th)*rad,zz);
+     }
+   }
+   for(var a=0;a<around;a++)for(var b=0;b<cross;b++){
+     var p0=a*(cross+1)+b,p1=p0+cross+1;
+     idx.push(p0,p1,p0+1,p1,p1+1,p0+1);
+   }
+   var geo=new THREE.BufferGeometry();
+   geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+   geo.setIndex(idx);geo.computeVertexNormals();
+   ring.add(shadowed(new THREE.Mesh(geo,gold)));
+ })();
+ // Cathedral shoulders sweeping up to the head
+ [-1,1].forEach(function(side){
+   var curve=new THREE.CatmullRomCurve3([
+     new THREE.Vector3(side*.98,.72,0),new THREE.Vector3(side*.76,1.02,0),
+     new THREE.Vector3(side*.55,1.28,0),new THREE.Vector3(side*.4,1.46,0)]);
+   ring.add(shadowed(new THREE.Mesh(new THREE.TubeGeometry(curve,32,.072,14),gold)));
+ });
+ // Gallery rails + struts under the stone
+ [1.3,1.47].forEach(function(y,r){var rail=shadowed(new THREE.Mesh(new THREE.TorusGeometry(r===0?.4:.45,.032,14,72),goldDark));rail.rotation.x=Math.PI/2;rail.position.y=y;ring.add(rail);});
+ for(var gi=0;gi<8;gi++){var ga=gi/8*Math.PI*2;var strut=shadowed(new THREE.Mesh(new THREE.CylinderGeometry(.024,.024,.19,10),goldDark));strut.position.set(Math.cos(ga)*.425,1.385,Math.sin(ga)*.425);ring.add(strut);}
+ var basket=shadowed(new THREE.Mesh(new THREE.CylinderGeometry(.34,.2,.22,32,1,true),goldDark));basket.position.y=1.36;ring.add(basket);
+ // Faceted round-brilliant stone: table, crown facets, girdle, pavilion
+ var stone=new THREE.Group();
+ var table=new THREE.Mesh(new THREE.CylinderGeometry(.315,.315,.018,16),gem);table.position.y=.245;stone.add(table);
+ var crown=new THREE.Mesh(new THREE.CylinderGeometry(.315,.5,.24,16,1),gem);crown.position.y=.12;stone.add(crown);
+ var girdle=new THREE.Mesh(new THREE.CylinderGeometry(.505,.505,.035,32),gem);girdle.position.y=0;stone.add(girdle);
+ var pavilion=new THREE.Mesh(new THREE.ConeGeometry(.5,.58,16),gem);pavilion.rotation.x=Math.PI;pavilion.position.y=-.3;stone.add(pavilion);
+ var culet=new THREE.Mesh(new THREE.SphereGeometry(.035,12,8),gem);culet.position.y=-.59;stone.add(culet);
+ // Bright facet edges for sparkle definition
+ var edgeMat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.38});
+ [crown,pavilion].forEach(function(m){var e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,18),edgeMat);e.position.copy(m.position);e.rotation.copy(m.rotation);stone.add(e);});
+ stone.position.y=1.66;ring.add(stone);
+ // Four tapered claw prongs hugging the girdle, rounded tips over the crown
+ for(var i=0;i<4;i++){
+   var a=Math.PI/4+i*Math.PI/2;
+   var prong=shadowed(new THREE.Mesh(new THREE.CylinderGeometry(.034,.052,.56,14),gold));
+   prong.position.set(Math.cos(a)*.5,1.66,Math.sin(a)*.5);
+   prong.rotation.z=Math.cos(a)*-.1;prong.rotation.x=Math.sin(a)*.1;ring.add(prong);
+   var tip=shadowed(new THREE.Mesh(new THREE.SphereGeometry(.058,18,14),gold));
+   tip.scale.set(1,.82,1);tip.position.set(Math.cos(a)*.47,1.94,Math.sin(a)*.47);ring.add(tip);
+ }
+ ring.rotation.x=-.16;ring.position.y=-.48;scene.add(ring);
+ // Soft contact shadow catcher
+ var floor=new THREE.Mesh(new THREE.PlaneGeometry(9,9),new THREE.ShadowMaterial({opacity:.34}));
+ floor.rotation.x=-Math.PI/2;floor.position.y=-1.86;floor.receiveShadow=true;scene.add(floor);
+ var targetY=.45,targetX=-.16,dragging=false,lastX=0,lastY=0,lastInteract=0;
  var angleEl=document.getElementById('demo-angle');
  function resize(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
  if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);window.addEventListener('resize',resize);resize();
@@ -375,10 +477,15 @@ function initDemo360(){
  stage.addEventListener('pointermove',function(e){if(!dragging)return;targetY+=(e.clientX-lastX)*.012;targetX+=(e.clientY-lastY)*.006;targetX=Math.max(-.85,Math.min(.45,targetX));lastX=e.clientX;lastY=e.clientY;lastInteract=Date.now();});
  function endDrag(){dragging=false;lastInteract=Date.now();}
  stage.addEventListener('pointerup',endDrag);stage.addEventListener('pointercancel',endDrag);
+ var clockStart=Date.now();
  (function animate(){requestAnimationFrame(animate);
-   if(!dragging&&Date.now()-lastInteract>2500)targetY+=.006;
+   if(stage.hidden)return;
+   if(!dragging&&Date.now()-lastInteract>2500)targetY+=.0055;
    ring.rotation.y+=(targetY-ring.rotation.y)*.09;
    ring.rotation.x+=(targetX-ring.rotation.x)*.09;
+   var t=(Date.now()-clockStart)/1000;
+   sparkle.position.x=Math.sin(t*.9)*2.1;sparkle.position.y=2.7+Math.cos(t*.7)*.7;
+   sparkle.intensity=11+Math.sin(t*2.3)*5;
    var deg=Math.round(((ring.rotation.y*180/Math.PI)%360+360)%360);
    if(angleEl)angleEl.textContent=deg+'\u00b0';
    renderer.render(scene,camera);
