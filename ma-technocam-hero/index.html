@@ -803,6 +803,7 @@ body.past-hero input,body.past-hero textarea{cursor:text}
         bgMesh.frustumCulled = false;
         bgScene.add(bgMesh);
 
+        if (window.innerWidth <= 720) { bgRenderer = null; return; }
         try {
             bgRenderer = new THREE.WebGLRenderer({
                 canvas: bgCanvas,
@@ -1126,7 +1127,16 @@ body.past-hero input,body.past-hero textarea{cursor:text}
     ];
 
     function updateSlides(scroll) {
+        var mobile2 = window.innerWidth <= 720;
         for (var i = 1; i <= 3; i++) {
+            if (mobile2) {
+                var act2 = (i === 1 && scroll < 0.5) || (i === 3 && scroll >= 0.5);
+                if (slideEls[i - 1]) slideEls[i - 1].classList.toggle('active', act2);
+                if (titleEls[i - 1]) titleEls[i - 1].classList.toggle('active', act2);
+                var f2 = dashFills[i - 1];
+                if (f2) f2.style.height = (i === 1 ? clamp01(scroll * 2) : i === 3 ? clamp01((scroll - 0.5) * 2) : 0) * 100 + '%';
+                continue;
+            }
             var fill = dashFills[i - 1];
             if (fill) {
                 var progress = (scroll - (i - 1) / 3) * 3;
@@ -1293,8 +1303,8 @@ body.past-hero input,body.past-hero textarea{cursor:text}
         mouseY += (targetMouseY - mouseY) * mouseK;
 
         if (modelPivot) {
-            modelPivot.rotation.y = mouseX * 0.08;
-            modelPivot.rotation.x = mouseY * 0.05;
+            modelPivot.rotation.y = mouseX * (window.innerWidth <= 720 ? 0.03 : 0.08);
+            modelPivot.rotation.x = mouseY * (window.innerWidth <= 720 ? 0.02 : 0.05);
         }
 
         /* ---- Stage: camera arc, framing offset, light, marble ---- */
@@ -1303,12 +1313,13 @@ body.past-hero input,body.past-hero textarea{cursor:text}
         var aspect = sizes.width / Math.max(1, sizes.height);
         /* Portrait screens pull back so the profile still fits, and the
            side offset shrinks so the horse never leaves the frame. */
-        var frameScale = aspect >= 1.25 ? 1.0 :
-            Math.min(1.95, 1.0 + (1.25 - aspect) * 1.05);
-        var offScale = clamp(aspect / 1.5, 0.22, 1.0);
+        var isMobile = sizes.width <= 720;
+        var frameScale = isMobile ? 1.32 : (aspect >= 1.25 ? 1.0 :
+            Math.min(1.95, 1.0 + (1.25 - aspect) * 1.05));
+        var offScale = isMobile ? 0.12 : clamp(aspect / 1.5, 0.22, 1.0);
         var off = stage.off * offScale;
 
-        var phi = currentScroll * Math.PI * 2.0;
+        var phi = isMobile ? currentScroll * 0.35 : currentScroll * Math.PI * 2.0; /* mobile: slight movement only, same start angle */
         var radius = stage.r * frameScale;
         var camDirX = Math.sin(phi), camDirZ = Math.cos(phi);
         var rightX = Math.cos(phi), rightZ = -Math.sin(phi);
@@ -1322,7 +1333,7 @@ body.past-hero input,body.past-hero textarea{cursor:text}
            side of the frame — right at the start, left at half turn.
            Portrait screens aim lower so the horse rides higher and the
            copy below stays clear of the bright pedestal. */
-        var lookAdjust = aspect < 0.75 ? -0.62 : (aspect < 1.1 ? -0.34 : 0);
+        var lookAdjust = isMobile ? -0.28 : (aspect < 0.75 ? -0.62 : (aspect < 1.1 ? -0.34 : 0));
         camera.lookAt(
             -rightX * off,
             stage.lookY + lookAdjust,
@@ -1581,8 +1592,8 @@ html[data-sb-theme="cream"] body.hero-off{background:#f3ead9}
 </div>
 </section>
 <script>
-(function(){var p=document.getElementById('find-panel'),wrap=document.getElementById('find-wrap'),wasDocked=false;
-function upd(){var vh=innerHeight,pr=scrollY/(vh*8);
+(function(){var p=document.getElementById('find-panel'),wrap=document.getElementById('find-wrap'),wasDocked=false,stableVh=innerHeight;
+function upd(){if(Math.abs(innerHeight-stableVh)>140)stableVh=innerHeight;var vh=stableVh,pr=scrollY/(vh*8);
 p.classList.toggle('show',pr>0.93);document.body.classList.toggle('find-in',pr>0.90);document.body.classList.toggle('past-hero',pr>1.02);
 /* Dock into flow when the rising section catches the fixed panel:
    natural in-flow top reaches the fixed bottom:6vh top (4vh mobile). */
@@ -1592,7 +1603,7 @@ var wrapTop=wrap.getBoundingClientRect().top;
 document.body.classList.toggle('hero-off',wrapTop<=1);
 var naturalTop=wrapTop+pad;
 var fixedTop=vh*bottomFrac-p.offsetHeight;
-var dock=pr>0.93&&naturalTop<=fixedTop;
+var dock=wasDocked?(pr>0.90&&naturalTop<=fixedTop+36):(pr>0.93&&naturalTop<=fixedTop-8);
 if(dock!==wasDocked){p.style.transition='none';p.classList.toggle('docked',dock);void p.offsetHeight;p.style.transition='';wasDocked=dock;}}
 addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('load',upd);addEventListener('pageshow',upd);upd();
 document.getElementById('find-form').addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('find-input').value.trim();
@@ -2660,11 +2671,21 @@ img{max-width:100%}
   window.addEventListener('resize',function(){if(window.innerWidth>720)setOpen(false);});
 })();
 </script>
-<style id="lib-toolbar-final">
-/* FINAL CAD Library toolbar (<=900px): one horizontal scrollable filter
-   row. Placed last in the document so it wins the cascade over the base
-   wrap rules, the responsive-polish block and the earlier <=720 block.
-   Desktop (>900px) untouched. */
+<script>
+(function(){var i=document.getElementById('find-input');if(!i)return;
+var mq=window.matchMedia('(max-width:720px)');
+function set(){i.placeholder=mq.matches?'Search designs\u2026':'Search CAD designs...';}
+set();if(mq.addEventListener)mq.addEventListener('change',set);else if(mq.addListener)mq.addListener(set);
+window.addEventListener('resize',set);})();
+</script>
+
+<style id="clean-audit-final">
+/* CLEAN AUDIT consolidated final rules. Replaces lib-toolbar-final +
+   find-search-mobile-final + find-search-mobile-final2. One source of
+   truth for mobile hero/menu/search/toolbar; desktop preserved. */
+html{background:#140d07!important}
+body{background-color:#140d07}
+body.hero-off,html[data-sb-theme="cream"] body.hero-off,html[data-sb-theme="black"] body.hero-off{background:#140d07!important}
 @media(max-width:900px){
   #cad-library .lib-toolbar{flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:12px!important;margin:24px 0 18px!important}
   #cad-library .lib-filters{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:8px!important;width:100%;max-width:100%;margin:0;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
@@ -2677,39 +2698,37 @@ img{max-width:100%}
   #cad-library .lib-sort{flex:1 1 auto!important;height:42px!important;min-width:0;font-size:13.5px;padding:0 34px 0 14px;background-position:right 14px center}
   #cad-library .lib-gridbtn{flex:0 0 auto!important;height:42px!important;min-width:52px;padding:0 12px;justify-content:center;font-size:13.5px}
 }
-</style>
-<style id="find-search-mobile-final">
-/* FINAL mobile search card sizing (<=720px): full placeholder
-   "Search CAD designs..." must fit beside a compact Search button at
-   360-390px. Last in document so it wins the cascade. Desktop untouched. */
 @media(max-width:720px){
-  #find-panel{padding:24px 16px!important}
-  #find-panel form{gap:6px!important;padding:5px 5px 5px 14px!important}
-  #find-panel input{flex:1 1 auto!important;min-width:0!important;font-size:14px!important}
-  #find-panel button{flex:none!important;min-height:42px!important;padding:10px 16px!important;font-size:14px!important}
-}
-@media(max-width:380px){
-  #find-panel{width:calc(100vw - 24px)!important;padding:22px 14px!important}
-  #find-panel form{padding-left:12px!important}
-  #find-panel button{padding:10px 14px!important}
-}
-</style>
-<style id="find-search-mobile-final2">
-/* FINAL2 mobile search (<=720px): short placeholder via JS below, compact
-   button/input. Appended last + !important so it wins every cascade. */
-@media(max-width:720px){
-  #find-panel{width:calc(100vw - 24px)!important;padding:22px 14px!important}
+  /* 2 slides only: Designed in CAD + Crafted in Gold */
+  #slide-2,#t-slide-2{display:none!important}
+  .story-dash:nth-child(2){display:none!important}
+  .slide{visibility:hidden}
+  .slide.active{visibility:visible}
+  .slide-title .word{transition:opacity .3s ease,transform .3s ease!important;filter:none!important}
+  .slide-desc{transition:opacity .3s ease!important;transition-delay:0s!important}
+  .pos-1 .col-2{display:none!important}
+  .pos-1 .col-1,.pos-4 .slide-desc{width:100%!important;max-width:88vw!important}
+  .title-layer{z-index:6}
+  #webgl{z-index:3}
+  /* menu: fixed, solid, above everything except board */
+  #mobile-menu{position:fixed!important;top:74px!important;left:16px!important;right:16px!important;z-index:60!important;background:#140d07!important;opacity:0;visibility:hidden;pointer-events:none}
+  #mobile-menu.open{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+  html[data-sb-theme="cream"] #mobile-menu{background:#fbf5e8!important}
+  #selection-board{z-index:70!important}
+  /* search: one instance, no ghost transition */
+  #find-panel{width:calc(100vw - 24px)!important;padding:22px 14px!important;transition:opacity .25s ease!important;will-change:opacity}
+  #find-panel:not(.show):not(.docked){visibility:hidden}
+  #find-panel.docked{transition:none!important}
   #find-panel form{gap:6px!important;padding:4px 4px 4px 12px!important}
   #find-panel input{flex:1 1 auto!important;min-width:0!important;width:100%!important;font-size:13.5px!important}
   #find-panel button{flex:none!important;min-height:40px!important;padding:9px 14px!important;font-size:13.5px!important}
 }
 </style>
 <script>
-(function(){var i=document.getElementById('find-input');if(!i)return;
-var mq=window.matchMedia('(max-width:720px)');
-function set(){i.placeholder=mq.matches?'Search designs\u2026':'Search CAD designs...';}
-set();if(mq.addEventListener)mq.addEventListener('change',set);else if(mq.addListener)mq.addListener(set);
-window.addEventListener('resize',set);})();
+(function(){var menu=document.getElementById('mobile-menu'),toggle=document.getElementById('menu-toggle');
+if(!menu)return;
+addEventListener('scroll',function(){if(menu.classList.contains('open')){menu.classList.remove('open');if(toggle){toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false');}menu.setAttribute('aria-hidden','true');}},{passive:true});
+})();
 </script>
 </body>
 </html>
