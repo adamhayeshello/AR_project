@@ -660,5 +660,22 @@ html[data-sb-theme="cream"] #site-footer .foot-insta,html[data-sb-theme="cream"]
 .faq-section .conf p{color:var(--muted,rgba(233,220,192,.7));font-size:13.5px;line-height:1.6;margin:0}
 @media(max-width:1100px){.faq-section .conf-grid{grid-template-columns:1fr 1fr}#site-footer .foot-grid{grid-template-columns:1fr 1fr;gap:44px}}
 @media(max-width:900px){.faq-section{width:calc(100% - 36px);padding:52px 0 64px}.faq-section .faq-grid{grid-template-columns:1fr}.faq-section .confidence{margin-top:0}#site-footer{padding:64px 18px 0}#site-footer .foot-grid{grid-template-columns:1fr;gap:40px;padding-bottom:48px}#site-footer .foot-bottom{flex-direction:column;text-align:center}#site-footer .foot-logo{width:60px;height:60px}#site-footer .foot-name{font-size:min(calc(34px*var(--sb-scale,1)),8.4vw)}}
-</style></body>
+</style>
+<style id="footer-alignment-final">
+#site-footer{text-align:left!important}
+#site-footer .foot-wrap{width:min(1360px,100%)!important;margin:0 auto!important;text-align:left!important}
+#site-footer .foot-grid{display:grid!important;grid-template-columns:minmax(300px,1.65fr) repeat(3,minmax(130px,.72fr))!important;gap:52px!important;align-items:start!important;justify-items:stretch!important;text-align:left!important}
+#site-footer .foot-grid>*{min-width:0;text-align:left!important;justify-self:stretch!important}
+#site-footer .foot-brand{justify-content:flex-start!important;text-align:left!important}
+#site-footer .foot-name,#site-footer .foot-tag,#site-footer .foot-line,#site-footer h3{text-align:left!important}
+#site-footer h3{font:600 12px 'Outfit',sans-serif!important;letter-spacing:.32em!important;text-transform:uppercase!important;color:#c9a66b;margin:12px 0 22px!important}
+html[data-sb-theme="cream"] #site-footer h3{color:#7a4d1c!important}
+#site-footer .foot-links{display:grid!important;gap:13px!important;justify-items:start!important;text-align:left!important;margin:0!important;padding:0!important}
+#site-footer .foot-links li{text-align:left!important}
+#site-footer .foot-links a,#site-footer .foot-links button{display:inline-block!important;width:auto!important;text-align:left!important;justify-self:start!important}
+#site-footer .foot-bottom{text-align:left!important}
+@media(max-width:1100px){#site-footer .foot-grid{grid-template-columns:1fr 1fr!important;gap:42px!important}}
+@media(max-width:900px){#site-footer .foot-grid{grid-template-columns:1fr!important;gap:36px!important}#site-footer .foot-bottom{flex-direction:column!important;align-items:flex-start!important;text-align:left!important}#site-footer .foot-phrase{text-align:left!important}}
+</style>
+</body>
 </html>
