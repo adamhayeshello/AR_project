@@ -1970,17 +1970,32 @@ document.getElementById('find-status').textContent=q?('Catalogue coming soon \u2
 <p class="lib-empty" id="lib-empty">No designs match your search yet — try another name or category.</p>
 <div class="lib-viewall"><button id="lib-viewall" type="button">View All Designs &nbsp;&rarr;</button></div>
 </div>
-<div class="lib-modal" id="lib-modal" role="dialog" aria-modal="true" aria-label="Design details">
+<div class="lib-modal" id="lib-modal" role="dialog" aria-modal="true" aria-label="Design details" aria-hidden="true">
 <div class="lib-modal-box">
 <button class="lib-modal-close" id="lib-modal-close" type="button" aria-label="Close details">&times;</button>
-<div class="lib-modal-img"><img id="lib-modal-img" src="" alt=""></div>
+<div class="lib-modal-img"><img id="lib-modal-img" src="" alt=""><span class="lib-modal-badges"><span>3DM</span><span>STL</span></span><span class="lib-modal-delivery">Instant Download</span></div>
 <div class="lib-modal-body">
+<div class="lib-modal-kicker">Premium Jewellery CAD Design</div>
 <h3 id="lib-modal-name"></h3>
 <div class="lib-cat" id="lib-modal-cat"></div>
-<div class="lib-meta" id="lib-modal-meta"></div>
 <div class="lib-price-row"><span class="lib-price" id="lib-modal-price"></span><span class="lib-instant" id="lib-modal-instant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>Instant</span></div>
-<p class="lib-modal-note" id="lib-modal-note">Digital CAD file only — 3DM &amp; STL included for instant download after purchase. No physical jewellery is supplied.</p>
-<div class="lib-actions"><button class="lib-cart" id="lib-modal-cart" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.8H8a1.8 1.8 0 0 1-1.8-1.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>Add to Cart</button></div>
+<div class="lib-modal-specs">
+<div><span>Files Included</span><strong>3DM + STL</strong></div>
+<div><span>Estimated Weight</span><strong id="lib-modal-weight">—</strong></div>
+<div><span id="lib-modal-detail-label">Size / Detail</span><strong id="lib-modal-detail">—</strong></div>
+<div><span>Delivery</span><strong>Instant Download</strong></div>
+</div>
+<div class="lib-modal-included">
+<h4>What&rsquo;s Included</h4>
+<ul>
+<li>Production-ready 3DM &amp; STL CAD files</li>
+<li>Design renders for reference</li>
+<li>Technical specification sheet</li>
+<li>Production license for physical jewellery</li>
+</ul>
+</div>
+<p class="lib-modal-note" id="lib-modal-note">Digital CAD file only — no physical jewellery is supplied. You may make and sell physical jewellery from this design; digital resale or redistribution of the files is not permitted.</p>
+<div class="lib-actions lib-modal-actions"><button class="lib-cart" id="lib-modal-cart" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.8H8a1.8 1.8 0 0 1-1.8-1.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>Add to Cart</button><a class="lib-details lib-modal-open" id="lib-modal-open" href="product.html">Open Full Product Page</a></div>
 </div>
 </div>
 </div>
@@ -2197,18 +2212,33 @@ function addToCart(name,btn){
   showToast(name+' added to cart ('+cartCount+' item'+(cartCount>1?'s':'')+')');
   if(btn){var old=btn.innerHTML;btn.classList.add('added');btn.innerHTML='Added \u2713';setTimeout(function(){btn.innerHTML=old;btn.classList.remove('added');},1600);}
 }
-var modal=document.getElementById('lib-modal'),modalCard=null;
+var modal=document.getElementById('lib-modal'),modalCard=null,modalReturnFocus=null;
+function productSlug(name){return name.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function productUrl(card){return 'product.html?id='+productSlug(card.querySelector('h3').textContent);}
 function openDetails(card){
-  modalCard=card;
+  modalCard=card;modalReturnFocus=document.activeElement;
+  var name=card.querySelector('h3').textContent;
+  var meta=card.querySelector('.lib-meta').textContent.split('|').map(function(x){return x.trim();});
+  var cat=card.getAttribute('data-cat');
   document.getElementById('lib-modal-img').src=card.querySelector('.lib-img img').src;
-  document.getElementById('lib-modal-img').alt=card.querySelector('h3').textContent+' CAD design';
-  document.getElementById('lib-modal-name').textContent=card.querySelector('h3').textContent;
+  document.getElementById('lib-modal-img').alt=name+' CAD design';
+  document.getElementById('lib-modal-name').textContent=name;
   document.getElementById('lib-modal-cat').textContent=card.querySelector('.lib-cat').textContent;
-  document.getElementById('lib-modal-meta').textContent=card.querySelector('.lib-meta').textContent;
+  document.getElementById('lib-modal-weight').textContent=meta[1]||'—';
+  document.getElementById('lib-modal-detail').textContent=meta[2]||'—';
+  document.getElementById('lib-modal-detail-label').textContent=cat==='rings'?'Ring Size':cat==='bangles'?'Bangle Size':cat==='pendants'?'Chain Length':cat==='sets'?'Set Includes':'Detail';
   document.getElementById('lib-modal-price').textContent=card.querySelector('.lib-price').textContent;
-  modal.classList.add('open');
+  document.getElementById('lib-modal-open').href=productUrl(card);
+  modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  document.getElementById('lib-modal-close').focus();
 }
-function closeDetails(){modal.classList.remove('open');}
+function closeDetails(){
+  if(!modal.classList.contains('open'))return;
+  modal.classList.remove('open');modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+  if(modalReturnFocus&&modalReturnFocus.focus)modalReturnFocus.focus();
+}
 document.getElementById('lib-modal-close').addEventListener('click',closeDetails);
 modal.addEventListener('click',function(e){if(e.target===modal)closeDetails();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDetails();});
@@ -2218,17 +2248,26 @@ document.getElementById('lib-modal-cart').addEventListener('click',function(){
 });
 cards.forEach(function(card){
   var name=card.querySelector('h3').textContent;
-  card.querySelector('.lib-heart').addEventListener('click',function(){
+  card.setAttribute('tabindex','0');
+  card.setAttribute('role','link');
+  card.setAttribute('aria-label','Open '+name+' product page');
+  card.addEventListener('click',function(e){
+    if(e.target.closest('button,a,input,select,textarea,label'))return;
+    location.href=productUrl(card);
+  });
+  card.addEventListener('keydown',function(e){
+    if(e.target!==card)return;
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();location.href=productUrl(card);}
+  });
+  card.querySelector('.lib-heart').addEventListener('click',function(e){
+    e.stopPropagation();
     var on=this.classList.toggle('on');this.setAttribute('aria-pressed',on?'true':'false');
     showToast(on?name+' saved to favourites':name+' removed from favourites');
   });
-  card.querySelector('.lib-expand').addEventListener('click',function(){openDetails(card);});
-  card.querySelector('.lib-details').addEventListener('click',function(){
-    var slug=name.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
-    location.href='product.html?id='+slug;
-  });
+  card.querySelector('.lib-expand').addEventListener('click',function(e){e.stopPropagation();openDetails(card);});
+  card.querySelector('.lib-details').addEventListener('click',function(e){e.stopPropagation();openDetails(card);});
   var cartBtn=card.querySelector('.lib-cart');
-  if(cartBtn)cartBtn.addEventListener('click',function(){addToCart(name,this);});
+  if(cartBtn)cartBtn.addEventListener('click',function(e){e.stopPropagation();addToCart(name,this);});
 });
 document.getElementById('lib-viewall').addEventListener('click',function(){
   activeFilter='all';search.value='';
@@ -2763,6 +2802,68 @@ addEventListener('scroll',function(){if(menu.classList.contains('open')){menu.cl
   #find-wrap{margin-top:100dvh!important;padding:40px 18px 8px!important}
   #find-panel{position:relative!important;width:100%!important;max-width:860px!important;left:auto!important;bottom:auto!important;transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;margin:0 auto!important;transition:none!important}
 }
+</style>
+
+<style id="card-click-advanced-popup">
+/* Cards: whole-card click opens product page; View Details/expand open
+   the advanced popup. Buttons inside stopPropagation in JS. */
+#cad-library .lib-card{cursor:pointer}
+#cad-library .lib-card:hover{transform:translateY(-6px);border-color:rgba(216,184,120,.75);box-shadow:0 22px 44px rgba(0,0,0,.38)}
+#cad-library .lib-card:focus-visible{outline:2px solid #d8b878;outline-offset:3px}
+#cad-library .lib-card button{cursor:pointer}
+#cad-library .lib-toast{z-index:95}
+/* Advanced popup */
+#cad-library .lib-modal{display:flex;visibility:hidden;opacity:0;pointer-events:none;z-index:90;background:rgba(5,3,2,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .32s ease,visibility .32s}
+#cad-library .lib-modal.open{visibility:visible;opacity:1;pointer-events:auto}
+#cad-library .lib-modal-box{width:min(940px,100%);max-height:calc(100dvh - 44px);grid-template-columns:1.05fr .95fr;transform:translateY(22px) scale(.975);opacity:0;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .32s ease;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+#cad-library .lib-modal.open .lib-modal-box{transform:none;opacity:1}
+#cad-library .lib-modal-img{position:relative;min-height:520px}
+#cad-library .lib-modal-badges{position:absolute;top:16px;left:16px;display:flex;gap:7px}
+#cad-library .lib-modal-badges span{font-size:11px;letter-spacing:.1em;font-weight:600;color:#f5e3ba;background:rgba(11,7,5,.74);border:1px solid rgba(201,166,107,.6);padding:6px 11px;border-radius:999px}
+#cad-library .lib-modal-delivery{position:absolute;left:16px;bottom:16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#1c1108;background:#d8b878;padding:8px 13px;border-radius:999px}
+#cad-library .lib-modal-body{padding:38px 36px;max-height:calc(100dvh - 44px)}
+#cad-library .lib-modal-kicker{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#c9a66b;margin-bottom:12px}
+#cad-library .lib-modal-body h3{font-size:calc(40px * var(--sb-scale));padding-left:.08em;margin-left:-.08em}
+#cad-library .lib-modal-body .lib-price{font-size:28px}
+#cad-library .lib-modal-specs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(201,166,107,.28);border:1px solid rgba(201,166,107,.35);border-radius:14px;overflow:hidden;margin:4px 0 20px}
+#cad-library .lib-modal-specs>div{background:rgba(201,166,107,.06);padding:13px 15px;min-width:0}
+#cad-library .lib-modal-specs span{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(230,211,174,.68);margin-bottom:5px}
+#cad-library .lib-modal-specs strong{display:block;font-size:15px;font-weight:600;color:#f7efdd;overflow-wrap:anywhere}
+#cad-library .lib-modal-included h4{font:600 11px 'Outfit',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#c9a66b;margin:0 0 11px}
+#cad-library .lib-modal-included ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#cad-library .lib-modal-included li{position:relative;padding-left:24px;font-size:14px;line-height:1.45;color:rgba(240,226,196,.92)}
+#cad-library .lib-modal-included li:before{content:"\2713";position:absolute;left:0;top:0;color:#d8b878;font-weight:700}
+#cad-library .lib-modal-actions{flex-wrap:wrap;margin-top:4px}
+#cad-library .lib-modal-actions>*{flex:1 1 180px}
+#cad-library .lib-modal-open{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:999px;font:500 14px 'Outfit',sans-serif;padding:12px 10px;transition:.25s;min-height:48px;box-sizing:border-box}
+#cad-library .lib-modal-cart,#cad-library .lib-modal-actions .lib-cart{min-height:48px}
+html[data-sb-theme="black"] #cad-library .lib-modal-box{background:#0d0d0d}
+html[data-sb-theme="black"] #cad-library .lib-modal-specs>div{background:rgba(212,175,55,.06)}
+html[data-sb-theme="cream"] #cad-library .lib-modal-kicker,html[data-sb-theme="cream"] #cad-library .lib-modal-included h4{color:#7a4d1c}
+html[data-sb-theme="cream"] #cad-library .lib-modal-body .lib-cat{color:#7a4d1c}
+html[data-sb-theme="cream"] #cad-library .lib-modal-body .lib-price{color:#8a5a1f}
+html[data-sb-theme="cream"] #cad-library .lib-modal-body .lib-instant{color:#4a331e}
+html[data-sb-theme="cream"] #cad-library .lib-modal-specs{background:rgba(122,77,28,.3);border-color:rgba(122,77,28,.4)}
+html[data-sb-theme="cream"] #cad-library .lib-modal-specs>div{background:#fffaf0}
+html[data-sb-theme="cream"] #cad-library .lib-modal-specs span{color:rgba(74,51,30,.78)}
+html[data-sb-theme="cream"] #cad-library .lib-modal-specs strong{color:#2e1c0c}
+html[data-sb-theme="cream"] #cad-library .lib-modal-included li{color:#4a331e}
+html[data-sb-theme="cream"] #cad-library .lib-modal-included li:before{color:#7a4d1c}
+html[data-sb-theme="cream"] #cad-library .lib-modal-open{color:#2e1c0c;border:1px solid rgba(122,77,28,.75)}
+html[data-sb-theme="cream"] #cad-library .lib-modal-open:hover{background:rgba(154,107,47,.16)}
+@media(max-width:720px){
+  #cad-library .lib-modal{padding:12px;align-items:flex-start}
+  #cad-library .lib-modal-box{grid-template-columns:1fr;max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+  #cad-library .lib-modal-img{min-height:0;aspect-ratio:16/10}
+  #cad-library .lib-modal-body{padding:26px 20px 30px;max-height:none;overflow:visible}
+  #cad-library .lib-modal-body h3{font-size:calc(34px * var(--sb-scale))}
+  #cad-library .lib-modal-specs{grid-template-columns:1fr 1fr}
+  #cad-library .lib-modal-actions{flex-direction:column}
+  #cad-library .lib-modal-actions>*{flex:none;width:100%}
+  #cad-library .lib-card:hover{transform:none;box-shadow:none}
+}
+@media(max-width:380px){#cad-library .lib-modal-specs{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#cad-library .lib-modal,#cad-library .lib-modal-box,#cad-library .lib-card{transition:none!important}}
 </style>
 </body>
 </html>
