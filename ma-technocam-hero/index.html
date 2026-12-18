@@ -24,7 +24,7 @@
     var saved = NaN;
     try { saved = parseFloat(sessionStorage.getItem(KEY)); } catch (e) {}
     var restoring = (navType === 'reload' || navType === 'back_forward') && isFinite(saved) && saved > 2;
-    var target = (restoring && saved > window.innerHeight * 8.2) ? saved : 0;
+    var target = (restoring && (window.innerWidth <= 720 || saved > window.innerHeight * 8.2)) ? saved : 0;
     if (!restoring) { try { sessionStorage.removeItem(KEY); } catch (e) {} }
     var userMoved = false;
     ['wheel', 'touchmove', 'pointerdown', 'keydown'].forEach(function (type) {
@@ -394,7 +394,8 @@ body.past-hero input,body.past-hero textarea{cursor:text}
 <!-- Titles live BEHIND the 3D canvas so the horse passes in front of them. -->
 <div class="title-layer" id="title-layer">
     <div class="slide title-slide pos-1" id="t-slide-1">
-        <h2 class="slide-title">Designed <br>in CAD</h2>
+        <h2 class="slide-title desktop-hero-title">Designed <br>in CAD</h2>
+        <h2 class="slide-title mobile-hero-title">Designed in CAD,<br>Crafted in Gold</h2>
         <div class="desc-row ghost" aria-hidden="true">
             <p class="slide-desc col-1">A premium library of ready-made jewellery CAD designs, modelled with precision for jewellers, manufacturers and independent designers worldwide.</p>
             <p class="slide-desc col-2">Every design is prepared for real production — clean geometry, considered proportions and files ready for the workshop.</p>
@@ -461,7 +462,8 @@ body.past-hero input,body.past-hero textarea{cursor:text}
 
     <!-- Ghost titles hold the space; the real titles render behind the horse. -->
     <div class="slide pos-1" id="slide-1">
-        <div class="slide-title ghost" aria-hidden="true">Designed <br>in CAD</div>
+        <div class="slide-title ghost desktop-hero-title" aria-hidden="true">Designed <br>in CAD</div>
+        <div class="slide-title ghost mobile-hero-title" aria-hidden="true">Designed in CAD,<br>Crafted in Gold</div>
         <div class="desc-row">
             <p class="slide-desc col-1">A premium library of ready-made jewellery CAD designs, modelled with precision for jewellers, manufacturers and independent designers worldwide.</p>
             <p class="slide-desc col-2">Every design is prepared for real production — clean geometry, considered proportions and files ready for the workshop.</p>
@@ -1127,14 +1129,12 @@ body.past-hero input,body.past-hero textarea{cursor:text}
     ];
 
     function updateSlides(scroll) {
-        var mobile2 = window.innerWidth <= 720;
+        var mobile1 = window.innerWidth <= 720;
         for (var i = 1; i <= 3; i++) {
-            if (mobile2) {
-                var act2 = (i === 1 && scroll < 0.5) || (i === 3 && scroll >= 0.5);
-                if (slideEls[i - 1]) slideEls[i - 1].classList.toggle('active', act2);
-                if (titleEls[i - 1]) titleEls[i - 1].classList.toggle('active', act2);
-                var f2 = dashFills[i - 1];
-                if (f2) f2.style.height = (i === 1 ? clamp01(scroll * 2) : i === 3 ? clamp01((scroll - 0.5) * 2) : 0) * 100 + '%';
+            if (mobile1) {
+                /* Mobile: ONE slide only, no scroll effect. */
+                if (slideEls[i - 1]) slideEls[i - 1].classList.toggle('active', i === 1);
+                if (titleEls[i - 1]) titleEls[i - 1].classList.toggle('active', i === 1);
                 continue;
             }
             var fill = dashFills[i - 1];
@@ -1151,6 +1151,15 @@ body.past-hero input,body.past-hero textarea{cursor:text}
 
     /* ---------------- Keyboard jump (Home / End) ---------------- */
     function goToScroll(fraction) {
+        if (window.innerWidth <= 720) {
+            userGestured = true;
+            if (fraction < 0.5) window.scrollTo({ top: 0, behavior: 'smooth' });
+            else {
+                var fw = document.getElementById('find-wrap');
+                if (fw) fw.scrollIntoView({ behavior: 'smooth' });
+            }
+            return;
+        }
         userGestured = true;
         virtualScroll = fraction;
         gestureAccum += 100;
@@ -1174,7 +1183,7 @@ body.past-hero input,body.past-hero textarea{cursor:text}
        restoring position, not the user). */
     function snapToScroll() {
         var rs = readScroll();
-        var f = rs.max > 0 ? clamp01(rs.top / rs.max) : 0;
+        var f = window.innerWidth <= 720 ? 0 : (rs.max > 0 ? clamp01(rs.top / rs.max) : 0);
         currentScroll = f;
         virtualScroll = f;
         nativeScrollSeen = rs.top > 2;
@@ -1229,6 +1238,7 @@ body.past-hero input,body.past-hero textarea{cursor:text}
     });
 
     window.addEventListener('wheel', function (event) {
+        if (window.innerWidth <= 720) { userGestured = true; return; }
         userGestured = true;
         gestureAccum += Math.abs(event.deltaY);
         virtualScroll = clamp01(virtualScroll + event.deltaY / (window.innerHeight * 8));
@@ -1242,7 +1252,7 @@ body.past-hero input,body.past-hero textarea{cursor:text}
         if (event.touches && event.touches[0]) {
             targetMouseX = (event.touches[0].clientX / window.innerWidth) * 2 - 1;
             targetMouseY = (event.touches[0].clientY / window.innerHeight) * 2 - 1;
-            if (lastTouchY !== null) {
+            if (lastTouchY !== null && window.innerWidth > 720) {
                 userGestured = true;
                 var dy = lastTouchY - event.touches[0].clientY;
                 gestureAccum += Math.abs(dy);
@@ -1253,6 +1263,7 @@ body.past-hero input,body.past-hero textarea{cursor:text}
     }, { passive: true });
 
     window.addEventListener('keydown', function (event) {
+        if (window.innerWidth <= 720) { userGestured = true; return; }
         userGestured = true;
         var step = 0;
         if (event.key === 'ArrowDown' || event.key === 'PageDown' || event.key === ' ') step = 0.08;
@@ -1287,8 +1298,9 @@ body.past-hero input,body.past-hero textarea{cursor:text}
         }
         if (nativeScrollSeen && rs.max > 0) virtualScroll = clamp01(rs.top / rs.max);
         var useVirtualScroll = !nativeScrollSeen && (rs.max <= 0 || gestureAccum > 60);
-        var targetScroll = useVirtualScroll ? virtualScroll
-            : (rs.max > 0 ? clamp01(rs.top / rs.max) : 0);
+        var targetScroll = window.innerWidth <= 720 ? 0
+            : (useVirtualScroll ? virtualScroll
+            : (rs.max > 0 ? clamp01(rs.top / rs.max) : 0));
 
         /* Cinematic glide: the orbit eases toward the scroll target with
            frame-rate-independent damping and settles gently on stop.
@@ -1319,7 +1331,7 @@ body.past-hero input,body.past-hero textarea{cursor:text}
         var offScale = isMobile ? 0.12 : clamp(aspect / 1.5, 0.22, 1.0);
         var off = stage.off * offScale;
 
-        var phi = isMobile ? currentScroll * 0.35 : currentScroll * Math.PI * 2.0; /* mobile: slight movement only, same start angle */
+        var phi = isMobile ? Math.sin(elapsed * 0.25) * 0.04 + mouseX * 0.03 : currentScroll * Math.PI * 2.0; /* mobile: no scroll orbit, slight idle/cursor movement, same angle */
         var radius = stage.r * frameScale;
         var camDirX = Math.sin(phi), camDirZ = Math.cos(phi);
         var rightX = Math.cos(phi), rightZ = -Math.sin(phi);
@@ -1434,7 +1446,7 @@ body.past-hero input,body.past-hero textarea{cursor:text}
         /* Start at the restored scroll position (refresh mid-page must
            not replay the orbit from the beginning). */
         var rs0 = readScroll();
-        var startFrac = rs0.max > 0 ? clamp01(rs0.top / rs0.max) : 0;
+        var startFrac = sizes.width <= 720 ? 0 : (rs0.max > 0 ? clamp01(rs0.top / rs0.max) : 0);
         currentScroll = startFrac;
         virtualScroll = startFrac;
         nativeScrollSeen = rs0.top > 2;
@@ -1593,7 +1605,8 @@ html[data-sb-theme="cream"] body.hero-off{background:#f3ead9}
 </section>
 <script>
 (function(){var p=document.getElementById('find-panel'),wrap=document.getElementById('find-wrap'),wasDocked=false,stableVh=innerHeight;
-function upd(){if(Math.abs(innerHeight-stableVh)>140)stableVh=innerHeight;var vh=stableVh,pr=scrollY/(vh*8);
+function upd(){if(innerWidth<=720){p.classList.remove('show','docked');document.body.classList.remove('find-in');document.body.classList.toggle('past-hero',scrollY>innerHeight*0.6);document.body.classList.toggle('hero-off',wrap.getBoundingClientRect().top<=1);wrap.style.minHeight='';return;}
+if(Math.abs(innerHeight-stableVh)>140)stableVh=innerHeight;var vh=stableVh,pr=scrollY/(vh*8);
 p.classList.toggle('show',pr>0.93);document.body.classList.toggle('find-in',pr>0.90);document.body.classList.toggle('past-hero',pr>1.02);
 /* Dock into flow when the rising section catches the fixed panel:
    natural in-flow top reaches the fixed bottom:6vh top (4vh mobile). */
@@ -2730,5 +2743,26 @@ if(!menu)return;
 addEventListener('scroll',function(){if(menu.classList.contains('open')){menu.classList.remove('open');if(toggle){toggle.classList.remove('open');toggle.setAttribute('aria-expanded','false');}menu.setAttribute('aria-hidden','true');}},{passive:true});
 })();
 </script>
+
+<style id="mobile-single-hero">
+/* Mobile (<=720px): ONE hero slide, NO scroll effect. Hero layers are
+   absolute in a normal 100dvh hero, search card static in flow below,
+   then CAD Library. Ordinary page scroll. Desktop unchanged. */
+.mobile-hero-title{display:none}
+@media(max-width:720px){
+  #bg-canvas,#webgl{position:absolute!important;top:0;left:0;height:100dvh!important}
+  .title-layer{position:absolute!important;height:100dvh!important}
+  .cinematic-container{position:absolute!important;height:100dvh!important}
+  .grid-lines,.grid-horizontal-line{position:absolute!important}
+  .grid-lines{height:100dvh!important}
+  .story-dashes{display:none!important}
+  #slide-2,#t-slide-2,#slide-3,#t-slide-3{display:none!important}
+  .desktop-hero-title{display:none!important}
+  .mobile-hero-title{display:block!important;font-size:calc(clamp(38px,10.8vw,56px) * var(--sb-scale))!important;line-height:1.04!important;margin:0 0 14px!important;text-align:left!important}
+  .slide{bottom:max(56px,7dvh)!important}
+  #find-wrap{margin-top:100dvh!important;padding:40px 18px 8px!important}
+  #find-panel{position:relative!important;width:100%!important;max-width:860px!important;left:auto!important;bottom:auto!important;transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;margin:0 auto!important;transition:none!important}
+}
+</style>
 </body>
 </html>
