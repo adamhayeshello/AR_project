@@ -584,4 +584,37 @@ html[data-sb-theme="emerald"] #cad-library .lib-body h3,html[data-sb-theme="emer
 @media(max-width:1100px){.exact-included{grid-template-columns:1fr}.exact-inc-intro{max-width:620px}.exact-inc-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.exact-flow{padding-top:42px}.exact-how{padding-bottom:38px}.exact-steps{grid-template-columns:1fr;gap:34px}.exact-steps:before{left:50%;right:auto;top:74px;bottom:120px;border-top:0;border-left:2px dotted color-mix(in srgb,var(--gold) 55%,transparent)}.exact-step{background:transparent}.exact-step p{max-width:340px}.exact-included{padding:28px 0 40px}.exact-inc-grid{grid-template-columns:1fr}.exact-inc{min-height:0;padding:24px 20px}}
 </style>
+<style id="site-alignment-final">
+/* One site alignment: 1440 container, 40px side padding, 1360 content edges */
+:root{--max:1440px;--site-pad:40px;--site-content:1360px}
+.wrap{width:min(1440px,100%)!important;margin-left:auto!important;margin-right:auto!important;padding-left:40px!important;padding-right:40px!important;box-sizing:border-box!important}
+.unified-header,.cinematic-container>.unified-header{width:min(1360px,calc(100% - 80px))!important}
+#selection-board{width:min(1360px,calc(100vw - 80px))!important}
+.exact-steps{max-width:none!important;width:100%!important}
+#cad-library{padding-left:40px!important;padding-right:40px!important}
+#cad-library .lib-wrap{width:min(1360px,100%)!important;margin-left:auto!important;margin-right:auto!important}
+#find-wrap{padding-left:40px!important;padding-right:40px!important}
+#craft-journey .craft-wrap{width:min(1440px,100%)!important;padding-left:40px!important;padding-right:40px!important;box-sizing:border-box!important}
+#site-footer{padding-left:40px!important;padding-right:40px!important}
+#site-footer .foot-wrap{width:min(1360px,100%)!important;margin-left:auto!important;margin-right:auto!important}
+.cinematic-container,.title-layer{width:min(1440px,100%)!important}
+.cinematic-container{padding-left:40px!important;padding-right:40px!important;box-sizing:border-box!important}
+.grid-lines{width:min(1360px,calc(100% - 80px))!important}
+.foot-in{width:min(1440px,100%)!important;padding-left:40px!important;padding-right:40px!important;box-sizing:border-box!important}
+@media(max-width:900px){
+:root{--site-pad:18px}
+.wrap{padding-left:18px!important;padding-right:18px!important}
+.unified-header,.cinematic-container>.unified-header{width:calc(100% - 36px)!important}
+#selection-board{width:calc(100vw - 36px)!important}
+#mobile-menu{left:18px!important;right:18px!important}
+#cad-library{padding-left:18px!important;padding-right:18px!important}
+#find-wrap{padding-left:18px!important;padding-right:18px!important}
+#craft-journey .craft-wrap{padding-left:18px!important;padding-right:18px!important}
+#site-footer{padding-left:18px!important;padding-right:18px!important}
+.cinematic-container{padding-left:18px!important;padding-right:18px!important}
+.grid-lines{width:calc(100% - 36px)!important}
+.slide{left:18px!important;right:18px!important}
+.foot-in{padding-left:18px!important;padding-right:18px!important}
+}
+</style>
 </body></html>
