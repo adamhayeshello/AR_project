@@ -116,6 +116,10 @@ else document.addEventListener('DOMContentLoaded',ready);
 setTimeout(ready,1500);})();</script>
 <style id="unified-header-final">
 /* Site header — identical on index/product/bespoke (screenshot design). */
+/* Normal cursor in header/menu/board; gold ring cursor stays in hero only. */
+.unified-header,.unified-header #mobile-menu,#selection-board{cursor:auto}
+.unified-header a,.unified-header button,.unified-header select,.unified-header label,#selection-board a,#selection-board button,#selection-board select,#selection-board label{cursor:pointer}
+.unified-header input,.unified-header textarea,#selection-board input,#selection-board textarea{cursor:text}
 .unified-header{position:sticky;top:-8px;z-index:80;width:auto;height:78px;margin:-8px 14px 0;background:#17100a;border:1px solid rgba(201,166,107,.45);border-radius:0 0 20px 20px;transition:transform .38s cubic-bezier(.22,1,.36,1);will-change:transform;box-shadow:0 18px 44px rgba(0,0,0,.38);color:#f7efdd;font-family:'Outfit',sans-serif;pointer-events:auto;box-sizing:border-box}
 .cinematic-container>.unified-header{position:fixed;top:-8px;left:14px;right:14px;margin:0;border-radius:0 0 20px 20px}
 .unified-header.header-hidden{transform:translateY(calc(-100% - 4px))}
