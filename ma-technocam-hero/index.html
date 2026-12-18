@@ -1215,10 +1215,30 @@ body.past-hero input,body.past-hero textarea{cursor:text}
         applyPixelRatios();
     }
 
+    /* Mobile hero parallax: touch drag / pointer over the hero moves
+       background + horse; release returns gently to centre (lerp in
+       animate). Passive listeners + touch-action:pan-y keep normal
+       vertical page scroll unblocked. */
+    function setParallaxTarget(clientX, clientY) {
+        if (window.innerWidth <= 720 && window.scrollY > window.innerHeight * 0.9) {
+            targetMouseX = 0; targetMouseY = 0; return;
+        }
+        targetMouseX = clamp((clientX / window.innerWidth) * 2 - 1, -1, 1);
+        targetMouseY = clamp((clientY / window.innerHeight) * 2 - 1, -1, 1);
+    }
+    function releaseParallax() {
+        if (window.innerWidth <= 720) { targetMouseX = 0; targetMouseY = 0; }
+    }
     window.addEventListener('mousemove', function (event) {
-        targetMouseX = (event.clientX / window.innerWidth) * 2 - 1;
-        targetMouseY = (event.clientY / window.innerHeight) * 2 - 1;
+        setParallaxTarget(event.clientX, event.clientY);
     });
+    window.addEventListener('pointermove', function (event) {
+        if (event.pointerType === 'touch' || event.pointerType === 'pen')
+            setParallaxTarget(event.clientX, event.clientY);
+    }, { passive: true });
+    window.addEventListener('pointerup', releaseParallax, { passive: true });
+    window.addEventListener('pointercancel', releaseParallax, { passive: true });
+    document.addEventListener('mouseleave', releaseParallax);
 
     window.addEventListener('wheel', function (event) {
         if (window.innerWidth <= 720) { userGestured = true; return; }
@@ -1228,13 +1248,17 @@ body.past-hero input,body.past-hero textarea{cursor:text}
     }, { passive: true });
 
     window.addEventListener('touchstart', function (event) {
-        if (event.touches && event.touches[0]) lastTouchY = event.touches[0].clientY;
+        if (event.touches && event.touches[0]) {
+            lastTouchY = event.touches[0].clientY;
+            setParallaxTarget(event.touches[0].clientX, event.touches[0].clientY);
+        }
     }, { passive: true });
+    window.addEventListener('touchend', releaseParallax, { passive: true });
+    window.addEventListener('touchcancel', releaseParallax, { passive: true });
 
     window.addEventListener('touchmove', function (event) {
         if (event.touches && event.touches[0]) {
-            targetMouseX = (event.touches[0].clientX / window.innerWidth) * 2 - 1;
-            targetMouseY = (event.touches[0].clientY / window.innerHeight) * 2 - 1;
+            setParallaxTarget(event.touches[0].clientX, event.touches[0].clientY);
             if (lastTouchY !== null && window.innerWidth > 720) {
                 userGestured = true;
                 var dy = lastTouchY - event.touches[0].clientY;
@@ -1293,13 +1317,13 @@ body.past-hero input,body.past-hero textarea{cursor:text}
             (1 - Math.exp(-smoothDelta * scrollRate));
         if (Math.abs(targetScroll - currentScroll) < 0.0004) currentScroll = targetScroll;
 
-        var mouseK = 1 - Math.exp(-smoothDelta * 3.0);
+        var mouseK = 1 - Math.exp(-smoothDelta * (window.innerWidth <= 720 ? 4.2 : 3.0));
         mouseX += (targetMouseX - mouseX) * mouseK;
         mouseY += (targetMouseY - mouseY) * mouseK;
 
         if (modelPivot) {
-            modelPivot.rotation.y = mouseX * (window.innerWidth <= 720 ? 0.03 : 0.08);
-            modelPivot.rotation.x = mouseY * (window.innerWidth <= 720 ? 0.02 : 0.05);
+            modelPivot.rotation.y = mouseX * (window.innerWidth <= 720 ? 0.16 : 0.08);
+            modelPivot.rotation.x = mouseY * (window.innerWidth <= 720 ? 0.08 : 0.05);
         }
 
         /* ---- Stage: camera arc, framing offset, light, marble ---- */
@@ -1314,16 +1338,24 @@ body.past-hero input,body.past-hero textarea{cursor:text}
         var offScale = isMobile ? 0.12 : clamp(aspect / 1.5, 0.22, 1.0);
         var off = stage.off * offScale;
 
-        var phi = isMobile ? Math.sin(elapsed * 0.25) * 0.04 + mouseX * 0.03 : currentScroll * Math.PI * 2.0; /* mobile: no scroll orbit, slight idle/cursor movement, same angle */
+        var phi = isMobile ? Math.sin(elapsed * 0.25) * 0.04 + mouseX * 0.14 : currentScroll * Math.PI * 2.0; /* mobile: no scroll orbit, slight idle/cursor movement, same angle */
         var radius = stage.r * frameScale;
         var camDirX = Math.sin(phi), camDirZ = Math.cos(phi);
         var rightX = Math.cos(phi), rightZ = -Math.sin(phi);
 
+        var camPar = isMobile ? 0.20 : 0.06;
         camera.position.set(
-            radius * camDirX + rightX * mouseX * 0.06,
-            stage.y - mouseY * 0.06,
-            radius * camDirZ + rightZ * mouseX * 0.06
+            radius * camDirX + rightX * mouseX * camPar,
+            stage.y - mouseY * (isMobile ? 0.14 : 0.06),
+            radius * camDirZ + rightZ * mouseX * camPar
         );
+        /* Mobile background/grid/horse-canvas parallax via CSS vars:
+           background shifts opposite the pointer, horse canvas with it. */
+        if (isMobile && !reducedMotion) {
+            var rootStyle = document.documentElement.style;
+            rootStyle.setProperty('--par-x', (mouseX * 14).toFixed(2) + 'px');
+            rootStyle.setProperty('--par-y', (mouseY * 10).toFixed(2) + 'px');
+        }
         /* Looking slightly away from the horse pushes it to the opposite
            side of the frame — right at the start, left at half turn.
            Portrait screens aim lower so the horse rides higher and the
@@ -1336,11 +1368,12 @@ body.past-hero input,body.past-hero textarea{cursor:text}
         );
 
         /* Titles drift a few pixels against the horse's travel. */
-        var parallax = -off * 16;
-        if (titleLayer && Math.abs(parallax - lastParallax) > 0.1) {
+        var parallax = isMobile ? -mouseX * 12 : -off * 16;
+        if (titleLayer && (isMobile || Math.abs(parallax - lastParallax) > 0.1)) {
             lastParallax = parallax;
             titleLayer.style.transform =
-                'translate3d(calc(-50% + ' + parallax.toFixed(1) + 'px), 0, 0)';
+                'translate3d(calc(-50% + ' + parallax.toFixed(1) + 'px), ' +
+                (isMobile ? (-mouseY * 7).toFixed(1) : '0') + 'px, 0)';
         }
 
         if (keyLight) keyLight.intensity = stage.keyI;
@@ -2936,5 +2969,30 @@ html[data-sb-theme="cream"] #cad-library .lib-modal-open:hover{background:rgba(1
 })();
 </script>
 
+
+<style id="mobile-hero-parallax">
+/* Mobile hero parallax: background lining/glow + grid shift opposite
+   the touch/pointer, horse canvas shifts with it (model also rotates
+   in JS). 1 slide, no scroll effect, vertical scroll unblocked. */
+@media(max-width:720px){
+  html{--par-x:0px;--par-y:0px}
+  body{touch-action:pan-y}
+  #bg-canvas{
+    transform:translate3d(calc(var(--par-x) * -1),calc(var(--par-y) * -1),0) scale(1.08);
+    will-change:transform;
+    background:
+      radial-gradient(ellipse 70% 46% at 68% 40%,rgba(216,184,120,.20),rgba(0,0,0,0) 62%),
+      radial-gradient(ellipse 55% 38% at 18% 78%,rgba(201,166,107,.10),rgba(0,0,0,0) 65%),
+      repeating-linear-gradient(115deg,rgba(0,0,0,0) 0 44px,rgba(201,166,107,.055) 44px 45px),
+      linear-gradient(180deg,#1a1109 0%,#140d07 55%,#0d0805 100%);
+  }
+  .grid-lines{transform:translate3d(calc(var(--par-x) * -.55),calc(var(--par-y) * -.55),0)!important;will-change:transform}
+  .grid-horizontal-line{transform:translate3d(calc(var(--par-x) * -.55),calc(var(--par-y) * -.55),0);will-change:transform}
+  #webgl{transform:translate3d(calc(var(--par-x) * .45),calc(var(--par-y) * .35),0);will-change:transform}
+}
+@media(max-width:720px) and (prefers-reduced-motion:reduce){
+  #bg-canvas,.grid-lines,.grid-horizontal-line,#webgl{transform:none!important}
+}
+</style>
 </body>
 </html>
