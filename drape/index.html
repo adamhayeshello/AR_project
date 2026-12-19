@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drape — Your closet, styled by AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF9F7;--card:#fff;--ink:#17141F;--mut:#7A7488;--vio:#6D28D9;--vio2:#7C3AED;--lav:#EDE9FE;--line:#ECE8F5;--red:#E11D48}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(900px 600px at 20% 0%,#EDE9FE,transparent),radial-gradient(800px 600px at 90% 100%,#F5E8D8,transparent),#EFECE7;color:var(--ink);min-height:100dvh;display:flex;align-items:center;justify-content:center}
+.phone{position:relative;width:min(400px,100vw);height:min(880px,100dvh);background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:520px){.phone{border-radius:46px;border:10px solid #17141F;box-shadow:0 40px 90px rgba(40,20,90,.35)}}
+#screen{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+#screen::-webkit-scrollbar{display:none}
+.pad{padding:22px 20px 110px}
+.logo{font-family:Fraunces,serif;font-style:italic;font-weight:600;color:var(--vio);font-size:34px;letter-spacing:-.5px}
+h1{font-size:30px;line-height:1.12;margin:8px 0;letter-spacing:-.6px}
+h2{font-size:21px;margin:0 0 4px;letter-spacing:-.4px}
+.sub{color:var(--mut);font-size:14.5px;line-height:1.55}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;cursor:pointer;background:var(--vio);color:#fff;font:600 16px Inter;padding:16px;border-radius:18px;box-shadow:0 12px 26px rgba(109,40,217,.32);transition:.2s}
+.btn:active{transform:scale(.98)} .btn:disabled{opacity:.4;box-shadow:none;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.soft{background:var(--lav);color:var(--vio);box-shadow:none}
+.link{color:var(--vio);font-weight:700;cursor:pointer}
+.hero{height:52%;min-height:360px;position:relative}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 35%,transparent 62%,var(--bg))}
+.hero .logo{position:absolute;top:22px;left:22px;z-index:2;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font:600 14px Inter;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.chip.on{background:var(--lav);border-color:#C4B5FD;color:var(--vio)}
+.photochips{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pchip{position:relative;border-radius:20px;overflow:hidden;height:104px;cursor:pointer;border:3px solid transparent}
+.pchip img{width:100%;height:100%;object-fit:cover;display:block}
+.pchip span{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);padding:6px 12px;border-radius:999px;font:700 13px Inter}
+.pchip.on{border-color:var(--vio)}
+.pchip.on:after{content:"✓";position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:var(--vio);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center}
+.swatch{width:74px;height:74px;border-radius:50%;margin:0 auto 8px;cursor:pointer;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.14);position:relative}
+.swatch.on{outline:3px solid var(--vio);outline-offset:3px}
+.progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--vio);border-radius:99px;transition:.35s}
+.topbar{display:flex;align-items:center;gap:12px;padding:18px 20px 6px}
+.iconbtn{width:42px;height:42px;border-radius:14px;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none}
+.iconbtn svg{width:20px;height:20px}
+.field{margin:14px 0}
+.field label{font:600 13px Inter;color:var(--mut);display:block;margin-bottom:7px}
+.field input{width:100%;padding:15px 16px;border:1.5px solid var(--line);border-radius:16px;font:500 15px Inter;background:#fff;outline:none}
+.field input:focus{border-color:var(--vio)}
+.passwrap{position:relative}.passwrap button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;cursor:pointer;color:var(--mut);display:grid;place-items:center}
+.seg{display:flex;background:#F0EDF7;border-radius:16px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;padding:11px;border-radius:12px;font:600 14px Inter;cursor:pointer;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--vio);box-shadow:0 3px 10px rgba(60,30,120,.12)}
+.railwrap{background:linear-gradient(180deg,#fff,#FBFAF8);border:1px solid var(--line);border-radius:26px;padding:18px 0 14px;box-shadow:0 14px 34px rgba(60,40,110,.07);overflow:hidden}
+.rod{height:8px;margin:6px 18px 0;border-radius:99px;background:linear-gradient(180deg,#D8D3E4,#9B94B3);position:relative}
+.rail{display:flex;overflow-x:auto;padding:0 26px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.garment{flex:none;width:150px;margin-left:-38px;scroll-snap-align:center;cursor:pointer;text-align:center}
+.garment:first-child{margin-left:0}
+.hanger{width:54px;height:34px;margin:0 auto;color:#8B84A3}
+.garment img{width:150px;height:218px;object-fit:cover;border-radius:20px;border:4px solid #fff;box-shadow:0 16px 30px rgba(40,25,80,.20);display:block;background:#eee}
+.garment b{display:block;font-size:12.5px;margin-top:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.garment small{color:var(--mut);font-size:11.5px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.dots i{width:7px;height:7px;border-radius:99px;background:#DDD6F3;transition:.25s}
+.dots i.on{width:22px;background:var(--vio)}
+.shelf{margin-top:18px}
+.shelf h3{margin:0 0 10px;font-size:16px}
+.shelfitems{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.shelfitems::-webkit-scrollbar{display:none}
+.shelfitem{flex:none;width:112px;cursor:pointer;text-align:center}
+.shelfitem img{width:112px;height:112px;object-fit:cover;border-radius:20px;display:block;box-shadow:0 10px 22px rgba(40,25,80,.14)}
+.shelfitem b{font-size:12px;display:block;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plank{height:10px;border-radius:99px;background:linear-gradient(180deg,#E7DCCB,#C9B696);box-shadow:0 8px 14px rgba(120,90,40,.18);margin-top:-4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 26px rgba(60,40,110,.06);cursor:pointer;position:relative}
+.card img{width:100%;height:168px;object-fit:cover;display:block}
+.card .meta{padding:11px 12px 13px}
+.card b{font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card small{color:var(--mut);font-size:12px}
+.heart,.plusbtn{position:absolute;top:9px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.94);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15);color:#554E6B;z-index:2}
+.heart{right:9px}.plusbtn{right:49px}
+.heart svg,.plusbtn svg{width:17px;height:17px}
+.heart.on{color:var(--red)}.heart.on svg path{fill:var(--red)}
+.plusbtn.on{background:var(--vio);color:#fff}
+.search{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:0 14px}
+.search input{flex:1;border:0;outline:none;padding:14px 0;font:500 15px Inter;background:none}
+.search svg{width:19px;height:19px;color:var(--mut)}
+.filterrow{display:flex;gap:8px;overflow-x:auto;padding:14px 0;scrollbar-width:none}
+.filterrow::-webkit-scrollbar{display:none}
+.filterrow .chip{flex:none;padding:9px 15px;font-size:13px}
+#tabbar{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:26px;display:flex;padding:8px;box-shadow:0 18px 40px rgba(50,30,100,.16);z-index:30}
+#tabbar button{flex:1;border:0;background:transparent;border-radius:19px;padding:9px 2px 7px;cursor:pointer;color:#8B84A3;font:600 11.5px Inter;display:flex;flex-direction:column;align-items:center;gap:3px}
+#tabbar button svg{width:22px;height:22px}
+#tabbar button.on{background:var(--lav);color:var(--vio)}
+.overlay{position:absolute;inset:0;background:rgba(23,16,40,.48);z-index:50;display:flex;align-items:flex-end;animation:fade .2s}
+.sheet{background:var(--bg);width:100%;max-height:92%;overflow-y:auto;border-radius:30px 30px 0 0;padding:14px 20px 30px;animation:up .28s cubic-bezier(.2,.9,.3,1);scrollbar-width:none}
+.sheet::-webkit-scrollbar{display:none}
+.grab{width:44px;height:5px;border-radius:99px;background:#D9D3EA;margin:2px auto 16px}
+@keyframes up{from{transform:translateY(50px);opacity:.4}}@keyframes fade{from{opacity:0}}
+.optrow{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin:10px 0;cursor:pointer;width:100%;text-align:left;font:600 15px Inter;color:var(--ink)}
+.optrow .ic{width:46px;height:46px;border-radius:15px;background:var(--lav);color:var(--vio);display:grid;place-items:center;flex:none}
+.optrow small{display:block;color:var(--mut);font-weight:500;margin-top:2px}
+.detailimg{width:100%;height:380px;object-fit:cover;border-radius:26px;display:block;transition:.3s}
+.detailimg.side{transform:scaleX(-1);filter:saturate(.88) brightness(1.03)}
+.scanbox{position:relative;border-radius:26px;overflow:hidden}
+.scanbox img{width:100%;height:340px;object-fit:cover;display:block}
+.scanline{position:absolute;left:0;right:0;height:54px;background:linear-gradient(180deg,transparent,rgba(124,58,237,.45),rgba(255,255,255,.85),rgba(124,58,237,.45),transparent);animation:scan 1.5s ease-in-out infinite alternate}
+@keyframes scan{from{top:-8%}to{top:88%}}
+.spinner{width:46px;height:46px;border-radius:50%;border:5px solid var(--lav);border-top-color:var(--vio);animation:spin .8s linear infinite;margin:18px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.stripitem{position:relative;flex:none}
+.stripitem img{width:72px;height:88px;object-fit:cover;border-radius:16px;display:block}
+.stripitem button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:#17141F;color:#fff;cursor:pointer;font-size:12px;line-height:1}
+.lookcard{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 14px 32px rgba(60,40,110,.09);margin:16px 0;animation:up .4s}
+.lookphoto{position:relative;height:330px}
+.lookphoto>img{width:100%;height:100%;object-fit:cover;display:block}
+.lookitems{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px}
+.lookitems img{width:56px;height:68px;object-fit:cover;border-radius:14px;border:3px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.collage{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:118px 118px;gap:5px;position:relative}
+.collage img{width:100%;height:100%;object-fit:cover;display:block}
+.collage img:first-child{grid-row:span 2}
+.outfitcard{border:3px solid transparent;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 12px 28px rgba(60,40,110,.08);margin:14px 0;cursor:pointer;position:relative}
+.outfitcard.on{border-color:var(--vio)}
+.outfitcard .tick{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;color:transparent;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:2;font-weight:800}
+.outfitcard.on .tick{background:var(--vio);color:#fff}
+.occgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.occ{position:relative;height:118px;border-radius:22px;overflow:hidden;cursor:pointer;border:0;padding:0;text-align:left}
+.occ img{width:100%;height:100%;object-fit:cover;display:block}
+.occ span{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.93);padding:7px 13px;border-radius:999px;font:700 13.5px Inter;color:var(--ink)}
+.avatar{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--vio),#A855F7);color:#fff;display:grid;place-items:center;font:700 30px Fraunces,serif}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 4px;text-align:center}
+.stat b{font-size:19px;display:block}.stat small{color:var(--mut);font-size:11px}
+.rowline{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 16px;margin:9px 0;cursor:pointer;font:600 14.5px Inter;width:100%;text-align:left;color:var(--ink)}
+.rowline svg{width:20px;height:20px;color:var(--vio)}
+.rowline .chev{margin-left:auto;color:#B9B2CC}
+#toast{position:absolute;left:50%;bottom:104px;transform:translate(-50%,16px);background:#17141F;color:#fff;padding:12px 19px;border-radius:999px;font:600 13.5px Inter;opacity:0;pointer-events:none;transition:.3s;z-index:90;white-space:nowrap;max-width:92%}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.empty{text-align:center;padding:44px 24px;color:var(--mut)}
+.countbtns{display:flex;gap:10px}.countbtns button{flex:1;padding:13px;border-radius:15px;border:1.5px solid var(--line);background:#fff;font:700 15px Inter;cursor:pointer}
+.countbtns button.on{background:var(--lav);color:var(--vio);border-color:#C4B5FD}
+.uploadbox{border:2px dashed #C4B5FD;background:#FBFAFF;border-radius:26px;padding:26px 18px;text-align:center;cursor:pointer}
+.fineprint{text-align:center;color:#A79FC0;font-size:11.5px;padding:18px 30px 4px;line-height:1.5}
+</style>
+</head>
+<body>
+<a href="../" aria-label="Back to AR" style="position:fixed;top:14px;left:14px;z-index:9999;font:600 13px Inter,system-ui,sans-serif;color:#6D28D9;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);padding:7px 13px;border-radius:999px;text-decoration:none;box-shadow:0 4px 16px rgba(40,20,90,.15)">← AR</a>
+<div class="phone">
+  <div id="screen"></div>
+  <div id="tabbar" style="display:none"></div>
+  <div id="modal"></div>
+  <div id="toast"></div>
+</div>
+<input type="file" id="fileGallery" accept="image/*" hidden>
+<input type="file" id="fileCamera" accept="image/*" capture="environment" hidden>
+<input type="file" id="fileModel" accept="image/*" hidden>
+<script>
+const U=(id,w=700)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const I={
+home:'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/>',
+shirt:'<path d="M20.4 5.6 16 3a4 4 0 0 1-8 0L3.6 5.6a2 2 0 0 0-1.2 2.5L4 12l3-1v9h10v-9l3 1 1.6-3.9a2 2 0 0 0-1.2-2.5z"/>',
+spark:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+heart:'<path d="M19.8 5.1a5 5 0 0 0-7.1 0L12 5.8l-.7-.7a5 5 0 1 0-7.1 7.1L12 20.2l7.8-8a5 5 0 0 0 0-7.1z"/>',
+back:'<path d="m15 18-6-6 6-6"/>',chev:'<path d="m9 18 6-6-6-6"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 6c.5-.1.9-.1 1.4-.1 6.5 0 10 6.1 10 6.1a17.6 17.6 0 0 1-3.2 3.7M6.6 6.9A16.8 16.8 0 0 0 2 12s3.5 6.1 10 6.1c1.5 0 2.9-.3 4.1-.9"/>',
+cam:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+img:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/>',
+trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6"/>',
+share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+bookmark:'<path d="M6 3h12v18l-6-4.5L6 21z"/>',
+bell:'<path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M10.3 21a2 2 0 0 0 3.4 0"/>',
+lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+shield:'<path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/>',
+edit:'<path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>',
+out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+check:'<path d="M20 6 9 17l-5-5"/>',
+wand:'<path d="m15 4 5 5L8.5 20.5a2.1 2.1 0 0 1-3-3z"/><path d="m14 6 4 4M5 3v2M3 5h2M19 3v2M21 5h-2"/>'};
+const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const hanger=`<svg class="hanger" viewBox="0 0 60 38" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M30 4a4 4 0 1 1 4 4c-2.5.6-4 2-4 4.5"/><path d="M30 12 4 30a2.5 2.5 0 0 0 1.6 4.6h48.8A2.5 2.5 0 0 0 56 30z"/></svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SEED=[
+['p1','Ivory Wrap Dress','Dresses','Ivory','1509631179647-0177331693ae'],
+['p2','White Cotton Tee','Tops','White','1521572163474-6864f9cf17ab'],
+['p3','Straight Blue Jeans','Bottoms','Blue','1542272604-787c3835535d'],
+['p4','Brown Leather Jacket','Tops','Brown','1551028719-00167b16eac5'],
+['p5','Floral Midi Dress','Dresses','Blush','1595777457583-95e059d581b8'],
+['p6','Classic White Shirt','Tops','White','1596755094514-f87e34085b2c'],
+['p7','Beige Trench Coat','Tops','Beige','1544022613-e87ca75a784a'],
+['p8','Tailored Wide Trousers','Bottoms','Black','1594633312681-425c7b97ccd1'],
+['p9','Scarlet Evening Dress','Dresses','Red','1572804013309-59a88b7e92f1'],
+['p10','Sage Graphic Tee','Tops','Sage','1576566588028-4147f3842f27'],
+['p11','White Court Sneakers','Shoes','White','1549298916-b41d501d3772'],
+['p12','Nude Strappy Heels','Shoes','Nude','1543163521-1bf539c55dd2'],
+['p13','Tan Leather Handbag','Accessories','Tan','1584917865442-de89df76afd3','Bags & hats'],
+['p14','Structured City Tote','Accessories','Brown','1548036328-c9fa89d128fa','Bags & hats'],
+['p15','Everyday Baseball Cap','Accessories','Blue','1521369909029-2afed882baee','Bags & hats'],
+['p16','Canvas Backpack','Accessories','Brown','1553062407-98eeb64c6a62','Bags & hats'],
+['p17','Aviator Sunglasses','Accessories','Gold','1572635196237-14b3f281503f','Extras'],
+['p18','Minimal Steel Watch','Accessories','Silver','1524805444758-089113d48a6d','Extras']
+].map(a=>({id:a[0],name:a[1],cat:a[2],color:a[3],img:U(a[4]),shelf:a[5]||''}));
+const POOL=[
+['x1','Sage Summer Dress','Dresses','Sage','1496747611176-843222e1e57c'],
+['x2','Chic Street Blazer','Tops','Black','1539109136881-3be0616acf4b'],
+['x3','Relaxed Denim Shorts','Bottoms','Blue','1591195853828-11db59a44f6b'],
+['x4','Runner Sneakers','Shoes','White','1600185365483-26d7a4cc7519'],
+['x5','Editorial Silk Look','Dresses','Ivory','1581044777550-4cfa60707c03'],
+['x6','Classic Crew Tee','Tops','White','1620799140408-edc6dcb6d633'],
+['x7','Smart Casual Shirt','Tops','Blue','1591047139829-d91aecb6caea'],
+['x8','Weekend Trainers','Shoes','Grey','1595950653106-6c9ebd614d3a']
+].map(a=>({id:a[0],name:a[1],cat:a[2],color:a[3],img:U(a[4]),shelf:''}));
+const SAMPLE_MODEL=U('1529139574466-a303027c1d8b',800);
+let S;
+try{S=JSON.parse(localStorage.getItem('drape_v1'))}catch(e){}
+if(!S||!S.pieces)S={user:null,prefs:{styles:[],occasions:[],colors:[]},pieces:SEED,favs:['p1','p13'],tryon:['p1','p12'],saved:[],history:[],tryCount:0};
+let view='welcome',tab='home',obStep=0,authMode='create',homeSeg='clothing',closetFilter='All',closetQ='',trySeg='virtual',modelPhoto=null,lookCount=2,genResults=[],vibe='Chic',styleOcc=null,styleOutfits=[],styleSel=[],detailSide=false,extractIdx=0;
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem('drape_v1',JSON.stringify(S))}catch(e){try{const c={...S,history:S.history.map(h=>({...h,photo:''}))};localStorage.setItem('drape_v1',JSON.stringify(c))}catch(_){}}}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('show'),2400)}
+function piece(id){return S.pieces.find(p=>p.id===id)}
+function toggleFav(id){S.favs=S.favs.includes(id)?S.favs.filter(x=>x!==id):[...S.favs,id];save();render(false)}
+function toggleTry(id){const on=S.tryon.includes(id);S.tryon=on?S.tryon.filter(x=>x!==id):[...S.tryon,id];save();toast(on?'Removed from try-on':'Added to try-on');render(false)}
+function closeModal(){$('modal').innerHTML=''}
+function sheet(html){$('modal').innerHTML=`<div class="overlay" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="grab"></div>${html}</div></div>`}
+function confirmSheet(title,msg,btn,fn){sheet(`<h2>${title}</h2><p class="sub">${msg}</p><div style="height:14px"></div><button class="btn" style="background:var(--red);box-shadow:none" onclick="${fn}">${btn}</button><div style="height:10px"></div><button class="btn ghost" onclick="closeModal()">Cancel</button>`)}
+function render(scroll=true){
+  const sc=$('screen'),top=sc.scrollTop;
+  $('tabbar').style.display=view==='app'?'flex':'none';
+  if(view==='welcome')sc.innerHTML=vWelcome();
+  else if(view==='onboard')sc.innerHTML=vOnboard();
+  else if(view==='auth')sc.innerHTML=vAuth();
+  else sc.innerHTML=tab==='home'?vHome():tab==='closet'?vCloset():tab==='tryon'?vTryon():vProfile();
+  if(view==='app')renderTabs();
+  sc.scrollTop=scroll?0:top;
+  const rail=$('rail');if(rail)rail.onscroll=()=>{const i=Math.round(rail.scrollLeft/112);document.querySelectorAll('.dots i').forEach((d,j)=>d.classList.toggle('on',j===Math.min(i,document.querySelectorAll('.dots i').length-1)))};
+}
+function renderTabs(){
+  const tabs=[['home','Home','home'],['closet','Closet','shirt'],['tryon','Try on','spark'],['profile','Profile','user']];
+  $('tabbar').innerHTML=tabs.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="tab='${t[0]}';render()">${ic(t[2])}${t[1]}</button>`).join('');
+}
+function vWelcome(){return `
+<div class="hero"><div class="logo">Drape</div><img src="${U('1490481651871-ab68de25d43d',900)}" alt="Fashion editorial"></div>
+<div style="padding:4px 24px 34px">
+<h1>Your closet,<br>styled by AI</h1>
+<p class="sub">Digitise your wardrobe, try pieces on virtually, and get outfit ideas for every occasion — from what you already own.</p>
+<div style="height:18px"></div>
+<button class="btn" onclick="view='onboard';obStep=0;render()">Get started</button>
+<p style="text-align:center" class="sub">Already a member? <span class="link" onclick="authMode='login';view='auth';render()">Log in</span></p>
+</div>`}
+const OB=[
+{title:"What's your style?",sub:'Pick a few you love. We will style around them.',key:'styles',type:'photo',opts:[['Casual','1523381210434-271e8be1f52b'],['Minimal','1434389677669-e08b4cac3105'],['Classic','1445205170230-053b83016050'],['Chic','1515886657613-9f3515b0c78f'],['Streetwear','1552374196-c4e7ffc6e126'],['Elegant','1509631179647-0177331693ae']]},
+{title:'Where do you dress for?',sub:'Choose the moments that fill your week.',key:'occasions',type:'chip',opts:['Everyday','Work','Travel','Active','Date night','Brunch']},
+{title:'Pick your colors',sub:'Your palette helps Drape match pieces beautifully.',key:'colors',type:'swatch',opts:[['Ivory','#F3EDE2'],['Brown','#7A4A2B'],['Blue','#3B5BDB'],['Sage','#9CAF88'],['Black','#1C1A22'],['White','#FFFFFF']]}];
+function obToggle(key,val){const a=S.prefs[key];S.prefs[key]=a.includes(val)?a.filter(x=>x!==val):[...a,val];save();render(false)}
+function vOnboard(){
+  const o=OB[obStep],sel=S.prefs[o.key];
+  let body='';
+  if(o.type==='photo')body=`<div class="photochips">${o.opts.map(x=>`<div class="pchip ${sel.includes(x[0])?'on':''}" onclick="obToggle('${o.key}','${x[0]}')"><img src="${U(x[1],500)}" alt="${x[0]} style"><span>${x[0]}</span></div>`).join('')}</div>`;
+  else if(o.type==='chip')body=`<div class="chips">${o.opts.map(x=>`<button class="chip ${sel.includes(x)?'on':''}" onclick="obToggle('${o.key}','${x}')">${x}</button>`).join('')}</div>`;
+  else body=`<div class="swatches">${o.opts.map(x=>`<div><div class="swatch ${sel.includes(x[0])?'on':''}" style="background:${x[1]}" onclick="obToggle('${o.key}','${x[0]}')"></div><b style="font-size:13px">${x[0]}</b></div>`).join('')}</div>`;
+  return `<div class="topbar"><button class="iconbtn" onclick="${obStep===0?"view='welcome';render()":'obStep--;render()'}">${ic('back')}</button><div class="logo" style="font-size:27px">Drape</div></div>
+  <div class="pad"><div class="progress"><i style="width:${(obStep+1)/3*100}%"></i></div>
+  <p class="sub" style="margin:16px 0 2px;font-weight:700;color:var(--vio)">Step ${obStep+1} of 3</p>
+  <h1>${o.title}</h1><p class="sub">${o.sub}</p><div style="height:16px"></div>${body}
+  <div style="height:28px"></div>
+  <button class="btn" ${sel.length?'':'disabled'} onclick="${obStep<2?'obStep++;render()':"authMode='create';view='auth';render()"}">${obStep<2?'Continue':'Build my wardrobe'}</button>
+  ${sel.length?'':'<p class="sub" style="text-align:center">Select at least one to continue</p>'}</div>`;
+}
+function vAuth(){
+  const create=authMode==='create';
+  return `<div class="topbar"><button class="iconbtn" onclick="view='${create?'onboard':'welcome'}';render()">${ic('back')}</button><div class="logo" style="font-size:27px">Drape</div></div>
+  <div class="pad"><h1>${create?'Create account':'Welcome back'}</h1>
+  <p class="sub">${create?'Your wardrobe is almost ready. Save it to your account.':'Log in to your wardrobe and saved looks.'}</p>
+  ${create?`<div class="field"><label>Full name</label><input id="aName" placeholder="Your name" autocomplete="name"></div>`:''}
+  <div class="field"><label>Email</label><input id="aEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>
+  <div class="field"><label>Password</label><div class="passwrap"><input id="aPass" type="password" placeholder="••••••••"><button type="button" onclick="const p=$('aPass');p.type=p.type==='password'?'text':'password';this.innerHTML=ic(p.type==='password'?'eye':'eyeoff',20)">${ic('eye',20)}</button></div></div>
+  <div style="height:8px"></div>
+  <button class="btn" onclick="doAuth()">${create?'Create account':'Log in'}</button>
+  <div style="display:flex;align-items:center;gap:12px;margin:20px 0"><hr style="flex:1;border:0;border-top:1px solid var(--line)"><span class="sub">or</span><hr style="flex:1;border:0;border-top:1px solid var(--line)"></div>
+  <button class="btn ghost" onclick="doGoogle()"><b style="font-size:19px;color:#4285F4">G</b> Continue with Google</button>
+  <p style="text-align:center" class="sub">${create?'Already a member?':'New to Drape?'} <span class="link" onclick="authMode='${create?'login':'create'}';render()">${create?'Log in':'Create account'}</span></p>
+  <p class="fineprint">Demo sign-in: your details stay on this device only.</p></div>`;
+}
+function enterApp(name,email){S.user={name:name||'Drape Member',email:email||'member@drape.app'};save();view='app';tab='home';render();toast('Welcome to Drape, '+S.user.name.split(' ')[0])}
+function doAuth(){
+  const email=$('aEmail').value.trim(),pass=$('aPass').value;
+  const name=authMode==='create'?$('aName').value.trim():(email.split('@')[0]||'Member').replace(/[._-]/g,' ');
+  if(authMode==='create'&&!name)return toast('Please enter your name');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast('Please enter a valid email');
+  if(pass.length<4)return toast('Password needs at least 4 characters');
+  enterApp(name.replace(/\b\w/g,c=>c.toUpperCase()),email);
+}
+function doGoogle(){enterApp(S.user?.name||'Ahmad Raza',S.user?.email||'adamhayes.hello@gmail.com')}
+function headerRow(title,sub){return `<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+<div><div class="logo" style="font-size:26px">Drape</div><h2 style="font-size:26px;margin-top:2px">${title}</h2><p class="sub" style="margin:2px 0 0">${sub}</p></div>
+<button class="iconbtn" style="background:var(--vio);color:#fff;border-color:var(--vio);width:48px;height:48px;border-radius:17px;box-shadow:0 10px 22px rgba(109,40,217,.35)" onclick="addSheet()" aria-label="Add outfit">${ic('plus',24)}</button></div>`}
+function vHome(){
+  const clothing=S.pieces.filter(p=>p.cat!=='Accessories'),acc=S.pieces.filter(p=>p.cat==='Accessories');
+  let body='';
+  if(homeSeg==='clothing'){
+    body=clothing.length?`<div class="railwrap"><div class="rod"></div><div class="rail" id="rail">
+      ${clothing.map(p=>`<div class="garment" onclick="openDetail('${p.id}')">${hanger}<img src="${p.img}" alt="${esc(p.name)}"><b>${esc(p.name)}</b><small>${p.cat} · ${esc(p.color)}</small></div>`).join('')}
+      </div><div class="dots">${clothing.map((_,i)=>`<i class="${i===0?'on':''}"></i>`).join('')}</div>
+      <p class="sub" style="text-align:center;margin:10px 0 2px;font-size:12.5px">Swipe the rail · Tap a piece to view</p></div>`
+      :`<div class="empty"><h2>Your rail is empty</h2><p>Add your first outfit to get started.</p></div>`;
+  }else{
+    const shelves=['Bags & hats','Extras'];
+    body=shelves.map(sh=>{const items=acc.filter(p=>(p.shelf||'Extras')===sh);return `<div class="shelf"><h3>${sh}</h3>
+      ${items.length?`<div class="shelfitems">${items.map(p=>`<div class="shelfitem" onclick="openDetail('${p.id}')"><img src="${p.img}" alt="${esc(p.name)}"><b>${esc(p.name)}</b></div>`).join('')}</div><div class="plank"></div>`:'<p class="sub">Nothing here yet.</p>'}</div>`}).join('');
+  }
+  return `<div class="pad">${headerRow('My wardrobe',S.pieces.length+' pieces in your closet')}
+  <div style="height:18px"></div>
+  <div class="seg"><button class="${homeSeg==='clothing'?'on':''}" onclick="homeSeg='clothing';render(false)">Clothing</button><button class="${homeSeg==='acc'?'on':''}" onclick="homeSeg='acc';render(false)">Accessories</button></div>
+  <div style="height:16px"></div>${body}
+  <div style="height:22px"></div>
+  <button class="btn" style="padding:19px;font-size:17px" onclick="tab='tryon';trySeg='style';render()">${ic('wand',21)} Style me</button>
+  <p class="fineprint">Drape demo — AI extraction and try-on are simulated in your browser.</p></div>`;
+}
+function cardHTML(p){return `<div class="card" onclick="openDetail('${p.id}')">
+<button class="plusbtn ${S.tryon.includes(p.id)?'on':''}" onclick="event.stopPropagation();toggleTry('${p.id}')" aria-label="Add to try-on">${ic(S.tryon.includes(p.id)?'check':'plus',16)}</button>
+<button class="heart ${S.favs.includes(p.id)?'on':''}" onclick="event.stopPropagation();toggleFav('${p.id}')" aria-label="Favorite">${ic('heart',16)}</button>
+<img src="${p.img}" alt="${esc(p.name)}" loading="lazy"><div class="meta"><b>${esc(p.name)}</b><small>${p.cat} · ${esc(p.color)}</small></div></div>`}
+function vCloset(){
+  const filters=['All','Tops','Bottoms','Dresses','Shoes','Accessories','Favorites'];
+  let list=S.pieces.filter(p=>{
+    if(closetFilter==='Favorites'&&!S.favs.includes(p.id))return false;
+    if(closetFilter!=='All'&&closetFilter!=='Favorites'&&p.cat!==closetFilter)return false;
+    return (p.name+' '+p.cat+' '+p.color).toLowerCase().includes(closetQ.toLowerCase());
+  });
+  return `<div class="pad">${headerRow('Closet',S.pieces.length+' pieces · '+S.tryon.length+' selected for try-on')}
+  <div style="height:16px"></div>
+  <div class="search">${ic('search')}<input placeholder="Search your closet…" value="${esc(closetQ)}" oninput="closetQ=this.value;render(false);const i=document.querySelector('.search input');i.focus();i.setSelectionRange(i.value.length,i.value.length)"></div>
+  <div class="filterrow">${filters.map(f=>`<button class="chip ${closetFilter===f?'on':''}" onclick="closetFilter='${f}';render(false)">${f}</button>`).join('')}</div>
+  ${list.length?`<div class="grid">${list.map(cardHTML).join('')}</div>`:`<div class="empty"><h2>Nothing found</h2><p>Try another search or filter, or add a new outfit.</p><button class="btn soft" onclick="addSheet()">Add outfit</button></div>`}
+  </div>`;
+}
+function openDetail(id){
+  const p=piece(id);if(!p)return;detailSide=false;
+  const draw=()=>sheet(`
+  <div style="position:relative"><img class="detailimg ${detailSide?'side':''}" src="${p.img}" alt="${esc(p.name)}">
+  <button class="heart ${S.favs.includes(p.id)?'on':''}" style="top:14px;right:14px;width:42px;height:42px" onclick="toggleFav('${p.id}');openDetailKeep('${p.id}')">${ic('heart',19)}</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-top:16px"><div><h2>${esc(p.name)}</h2><p class="sub" style="margin:2px 0">${p.cat} · ${esc(p.color)}</p></div>
+  <div class="seg" style="width:150px"><button class="${!detailSide?'on':''}" onclick="detailSide=false;openDetailKeep('${p.id}')">Front</button><button class="${detailSide?'on':''}" onclick="detailSide=true;openDetailKeep('${p.id}')">Side</button></div></div>
+  <div style="height:16px"></div>
+  <button class="btn ${S.tryon.includes(p.id)?'soft':''}" onclick="toggleTry('${p.id}');openDetailKeep('${p.id}')">${S.tryon.includes(p.id)?ic('check',19)+' In try-on selection':ic('plus',19)+' Add to try-on'}</button>
+  <div style="height:10px"></div>
+  <button class="btn ghost" style="color:var(--red)" onclick="confirmSheet('Delete this piece?','${esc(p.name)} will be removed from your wardrobe.','Delete piece',&quot;deletePiece('${p.id}')&quot;)">${ic('trash',18)} Delete piece</button>`);
+  window._drawDetail=draw;draw();
+}
+function openDetailKeep(id){const p=piece(id);if(p&&window._drawDetail)window._drawDetail()}
+function deletePiece(id){S.pieces=S.pieces.filter(p=>p.id!==id);S.favs=S.favs.filter(x=>x!==id);S.tryon=S.tryon.filter(x=>x!==id);save();closeModal();render(false);toast('Piece deleted')}
+function addSheet(){sheet(`<h2>Add outfit</h2><p class="sub">Add a photo and Drape will extract the pieces into your closet.</p>
+<button class="optrow" onclick="$('fileGallery').click()"><span class="ic">${ic('img')}</span><span>Choose from gallery<small>Pick an outfit photo from your device</small></span></button>
+<button class="optrow" onclick="$('fileCamera').click()"><span class="ic">${ic('cam')}</span><span>Take a photo<small>Use your camera</small></span></button>
+<button class="optrow" onclick="extractFlow('${U('1483985988355-763728e1935b',800)}')"><span class="ic">${ic('spark')}</span><span>Use sample outfit<small>Try it with a sample photo</small></span></button>`)}
+function readFile(input,cb){const f=input.files&&input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f);input.value=''}
+function extractFlow(photo){
+  sheet(`<h2>Add outfit to closet</h2><p class="sub">Scanning your outfit and extracting each piece…</p>
+  <div class="scanbox"><img src="${photo}" alt="Outfit being scanned"><div class="scanline"></div></div>
+  <div class="spinner"></div><p class="sub" style="text-align:center">Detecting garments, colors and categories</p>`);
+  setTimeout(()=>{
+    const fresh=POOL.filter(p=>!piece(p.id));
+    const add=fresh.slice(0,Math.min(4,Math.max(3,fresh.length)));
+    if(!add.length){sheet(`<h2>All caught up</h2><p class="sub">Every sample piece is already in your closet. Add a photo of a new outfit to keep building it.</p><button class="btn" onclick="closeModal()">Done</button>`);return}
+    add.forEach(p=>S.pieces.unshift({...p}));save();
+    sheet(`<div style="text-align:center"><div style="width:58px;height:58px;border-radius:50%;background:var(--lav);color:var(--vio);display:grid;place-items:center;margin:4px auto 10px">${ic('check',28)}</div>
+    <h2>AI extracted ${add.length} pieces</h2><p class="sub">These were added to your wardrobe.</p></div>
+    <div class="grid" style="margin:16px 0">${add.map(cardHTML).join('')}</div>
+    <button class="btn" onclick="closeModal();tab='closet';render()">View in closet</button>`);
+    render(false);
+  },2200);
+}
+function vTryon(){
+  return `<div class="pad">${headerRow('Try on','See pieces on you, or let AI style you')}
+  <div style="height:16px"></div>
+  <div class="seg"><button class="${trySeg==='virtual'?'on':''}" onclick="trySeg='virtual';render(false)">Virtual try-on</button><button class="${trySeg==='style'?'on':''}" onclick="trySeg='style';render(false)">Style me</button></div>
+  ${trySeg==='virtual'?vVirtual():vStyleMe()}</div>`;
+}
+function vVirtual(){
+  const items=S.tryon.map(piece).filter(Boolean);
+  const ready=modelPhoto&&items.length;
+  return `<div style="height:18px"></div>
+  ${modelPhoto?`<div class="scanbox"><img src="${modelPhoto}" alt="Your full photo" style="height:300px">
+    <button class="iconbtn" style="position:absolute;top:12px;right:12px" onclick="modelPhoto=null;genResults=[];render(false)">${ic('trash',17)}</button></div>`
+  :`<div class="uploadbox" onclick="$('fileModel').click()"><div style="color:var(--vio);display:grid;place-items:center">${ic('cam',34)}</div>
+    <h3 style="margin:10px 0 4px">Upload a full photo</h3><p class="sub" style="margin:0">A clear, full-length photo works best.</p></div>
+    <div style="height:10px"></div><button class="btn soft" onclick="modelPhoto='${SAMPLE_MODEL}';render(false)">Use sample model photo</button>`}
+  <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 6px"><h3 style="margin:0">Selected pieces (${items.length})</h3>
+  ${items.length?`<span class="link" style="font-size:13px" onclick="S.tryon=[];save();render(false)">Clear all</span>`:''}</div>
+  ${items.length?`<div class="strip">${items.map(p=>`<div class="stripitem"><img src="${p.img}" alt="${esc(p.name)}"><button onclick="toggleTry('${p.id}')" aria-label="Remove">×</button></div>`).join('')}</div>`
+  :`<p class="sub">No pieces selected. Tap + on any piece in your closet.</p><button class="btn ghost" onclick="tab='closet';render()">Browse closet</button>`}
+  <h3 style="margin:18px 0 10px">How many looks?</h3>
+  <div class="countbtns">${[1,2,3].map(n=>`<button class="${lookCount===n?'on':''}" onclick="lookCount=${n};render(false)">${n}</button>`).join('')}</div>
+  <div style="height:18px"></div>
+  <button class="btn" ${ready?'':'disabled'} onclick="generateLooks()">${ic('spark',20)} Generate looks</button>
+  ${ready?'':'<p class="sub" style="text-align:center">Add a photo and at least one piece to generate.</p>'}
+  <div id="genArea">${genResults.map(lookHTML).join('')}</div>
+  ${S.history.length?`<h3 style="margin:24px 0 8px">Try-on history</h3>${S.history.slice(0,6).map(h=>`<div class="rowline" style="cursor:default"><span style="color:var(--vio)">${ic('spark',19)}</span><span>${h.items.length} pieces · ${h.date}<small style="display:block;color:var(--mut);font-weight:500">${h.names}</small></span></div>`).join('')}`:''}`;
+}
+function lookHTML(l){
+  const saved=S.saved.some(s=>s.id===l.id);
+  return `<div class="lookcard"><div class="lookphoto"><img src="${l.photo}" alt="Generated look">
+  <div class="lookitems">${l.items.map(id=>{const p=piece(id);return p?`<img src="${p.img}" alt="${esc(p.name)}">`:''}).join('')}</div></div>
+  <div style="padding:14px 16px"><b>${l.title}</b><p class="sub" style="margin:3px 0 12px">${l.items.map(id=>piece(id)?.name).filter(Boolean).join(' · ')}</p>
+  <div style="display:flex;gap:10px"><button class="btn ${saved?'soft':'ghost'}" style="flex:1;padding:12px" onclick="saveLook('${l.id}')">${ic('bookmark',17)} ${saved?'Saved':'Save look'}</button>
+  <button class="btn ghost" style="flex:1;padding:12px" onclick="shareLook('${l.id}')">${ic('share',17)} Share</button></div></div></div>`;
+}
+function generateLooks(){
+  const area=$('genArea');
+  area.innerHTML=`<div class="scanbox" style="margin-top:18px"><img src="${modelPhoto}" alt="Generating" style="height:300px"><div class="scanline"></div></div><div class="spinner"></div><p class="sub" style="text-align:center">Draping your pieces…</p>`;
+  genResults=[];
+  const titles=['Look one — polished','Look two — effortless','Look three — statement'];
+  let i=0;
+  const step=()=>{
+    if(i>=lookCount){render(false);return}
+    const items=[...S.tryon];
+    const look={id:'look'+Date.now()+'_'+i,title:titles[i],photo:modelPhoto,items,date:new Date().toLocaleDateString()};
+    genResults.push(look);S.tryCount++;
+    S.history.unshift({id:look.id,date:look.date,items,names:items.map(id=>piece(id)?.name).filter(Boolean).join(', '),photo:modelPhoto===SAMPLE_MODEL?modelPhoto:''});
+    save();i++;
+    area.innerHTML=genResults.map(lookHTML).join('')+(i<lookCount?'<div class="spinner"></div><p class="sub" style="text-align:center">Creating the next look…</p>':'');
+    setTimeout(step,1100);
+  };
+  setTimeout(step,1600);
+}
+function findLook(id){return genResults.find(l=>l.id===id)||S.saved.find(l=>l.id===id)}
+function saveLook(id){
+  if(S.saved.some(s=>s.id===id)){S.saved=S.saved.filter(s=>s.id!==id);toast('Removed from saved looks')}
+  else{const l=findLook(id);if(l)S.saved.unshift({...l});toast('Look saved')}
+  save();render(false);
+}
+async function shareLook(id){
+  const l=findLook(id);const text='My Drape look: '+(l?l.items.map(x=>piece(x)?.name).filter(Boolean).join(', '):'');
+  try{if(navigator.share){await navigator.share({title:'Drape look',text})}else{await navigator.clipboard.writeText(text);toast('Look copied to clipboard')}}
+  catch(e){if(e.name!=='AbortError')toast('Sharing is not available here')}
+}
+const OCC=[['Work','1497366216548-37526070297c'],['Date night','1414235077428-338989a2e8c0'],['Travel','1488646953014-85cb44e25828'],['Wedding','1519741497674-611481863552'],['Brunch','1504754524776-8f4f37790ca0'],['Party','1530103862676-de8c9debad1d'],['Workout','1517836357463-d25dfeac3438'],['Everyday','1529156069898-49953e39b3ac']];
+function vStyleMe(){
+  if(styleOcc&&styleOutfits==='loading')return `<div style="text-align:center;padding:70px 10px"><div class="spinner"></div><h2>${styleOcc} · ${vibe}</h2><p class="sub">Styling pieces from your closet…</p></div>`;
+  if(styleOcc&&Array.isArray(styleOutfits)&&styleOutfits.length){
+    return `<div style="height:16px"></div><button class="chip" onclick="styleOcc=null;styleOutfits=[];styleSel=[];render(false)">${ic('back',15)} All occasions</button>
+    <h2 style="margin-top:16px">${styleOcc} · ${vibe}</h2><p class="sub">Pick up to 2 outfits to try on. ${styleSel.length} selected.</p>
+    ${styleOutfits.map((o,i)=>`<div class="outfitcard ${styleSel.includes(i)?'on':''}" onclick="toggleOutfit(${i})"><span class="tick">✓</span>
+      <div class="collage">${o.map(id=>{const p=piece(id);return p?`<img src="${p.img}" alt="${esc(p.name)}">`:''}).join('')}</div>
+      <div style="padding:13px 15px"><b>Outfit ${i+1}</b><p class="sub" style="margin:3px 0 0">${o.map(id=>piece(id)?.name).filter(Boolean).join(' · ')}</p></div></div>`).join('')}
+    <button class="btn" ${styleSel.length?'':'disabled'} onclick="confirmOutfits()">Confirm and try on</button>`;
+  }
+  return `<div style="height:18px"></div><h3 style="margin:0 0 10px">Choose a vibe</h3>
+  <div class="chips">${['Chic','Casual','Minimal','Bold'].map(v=>`<button class="chip ${vibe===v?'on':''}" onclick="vibe='${v}';render(false)">${v}</button>`).join('')}</div>
+  <h3 style="margin:22px 0 12px">Where are you headed?</h3>
+  <div class="occgrid">${OCC.map(o=>`<button class="occ" onclick="styleFor('${o[0]}')"><img src="${U(o[1],500)}" alt="${o[0]}"><span>${o[0]}</span></button>`).join('')}</div>`;
+}
+function pick(cat,seed){const a=S.pieces.filter(p=>p.cat===cat);return a.length?a[seed%a.length].id:null}
+function styleFor(occ){
+  styleOcc=occ;styleOutfits='loading';styleSel=[];render(false);
+  setTimeout(()=>{
+    const outfits=[];
+    for(let i=0;i<3;i++){
+      const dress=pick('Dresses',i+occ.length),top=pick('Tops',i*2+1),bottom=pick('Bottoms',i),shoes=pick('Shoes',i+1),acc=pick('Accessories',i+2);
+      const combo=(i===1&&dress)?[dress,shoes,acc]:[top,bottom,shoes,acc];
+      const clean=[...new Set(combo.filter(Boolean))];
+      if(clean.length>=2)outfits.push(clean);
+    }
+    if(!outfits.length){styleOcc=null;styleOutfits=[];render(false);toast('Add tops, bottoms or dresses to your closet first');return}
+    styleOutfits=outfits;render(false);
+  },1500);
+}
+function toggleOutfit(i){
+  if(styleSel.includes(i))styleSel=styleSel.filter(x=>x!==i);
+  else if(styleSel.length>=2)return toast('You can pick up to 2 outfits');
+  else styleSel.push(i);
+  render(false);
+}
+function confirmOutfits(){
+  const ids=[...new Set(styleSel.flatMap(i=>styleOutfits[i]))];
+  S.tryon=ids;save();trySeg='virtual';styleOcc=null;styleOutfits=[];styleSel=[];genResults=[];render();
+  toast(ids.length+' pieces ready to try on');
+}
+function vProfile(){
+  const u=S.user||{name:'Drape Member',email:'member@drape.app'};
+  const favs=S.favs.map(piece).filter(Boolean);
+  const pref=[...S.prefs.styles,...S.prefs.occasions,...S.prefs.colors];
+  return `<div class="pad"><div class="logo" style="font-size:26px">Drape</div>
+  <div style="display:flex;gap:16px;align-items:center;margin:18px 0"><div class="avatar">${esc(u.name.trim()[0]||'D').toUpperCase()}</div>
+  <div><h2>${esc(u.name)}</h2><p class="sub" style="margin:2px 0 8px">${esc(u.email)}</p>
+  <button class="chip on" style="padding:8px 14px" onclick="editProfile()">${ic('edit',14)} Edit profile</button></div></div>
+  <div class="stats">
+    <div class="stat"><b>${S.pieces.length}</b><small>Pieces</small></div>
+    <div class="stat"><b>${S.saved.length}</b><small>Saved looks</small></div>
+    <div class="stat"><b>${favs.length}</b><small>Favorites</small></div>
+    <div class="stat"><b>${S.tryCount}</b><small>Try-ons</small></div></div>
+  ${S.saved.length?`<h3 style="margin:24px 0 8px">Saved looks</h3><div class="strip">${S.saved.map(l=>`<div class="stripitem"><img src="${l.photo||SAMPLE_MODEL}" alt="Saved look" style="width:96px;height:120px"><button onclick="saveLook('${l.id}')" aria-label="Remove saved look">×</button></div>`).join('')}</div>`:''}
+  ${favs.length?`<h3 style="margin:22px 0 8px">Favorites</h3><div class="strip">${favs.map(p=>`<div class="stripitem" onclick="openDetail('${p.id}')"><img src="${p.img}" alt="${esc(p.name)}"></div>`).join('')}</div>`:''}
+  ${S.history.length?`<h3 style="margin:22px 0 8px">Try-on history</h3>${S.history.slice(0,4).map(h=>`<div class="rowline" style="cursor:default"><span style="color:var(--vio)">${ic('spark',19)}</span><span>${h.items.length} pieces · ${h.date}<small style="display:block;color:var(--mut);font-weight:500">${esc(h.names)}</small></span></div>`).join('')}`:''}
+  <h3 style="margin:24px 0 10px">Style preferences</h3>
+  ${pref.length?`<div class="chips">${pref.map(p=>`<span class="chip on">${esc(p)}</span>`).join('')}</div>`:'<p class="sub">No preferences saved yet.</p>'}
+  <h3 style="margin:24px 0 10px">Settings</h3>
+  <button class="rowline" onclick="toast('Notifications are on for outfit ideas')">${ic('bell')} Notifications<span class="chev">${ic('chev',18)}</span></button>
+  <button class="rowline" onclick="toast('Your wardrobe stays on this device')">${ic('shield')} Privacy<span class="chev">${ic('chev',18)}</span></button>
+  <button class="rowline" onclick="toast('Demo account — no password is stored')">${ic('lock')} Security<span class="chev">${ic('chev',18)}</span></button>
+  <button class="rowline" style="color:var(--red)" onclick="confirmSheet('Delete account?','Your wardrobe, favorites and saved looks on this device will be removed.','Delete account','deleteAccount()')">${ic('trash')} Delete account<span class="chev">${ic('chev',18)}</span></button>
+  <div style="height:14px"></div>
+  <button class="btn ghost" onclick="S.user=null;save();view='welcome';render()">${ic('out',18)} Sign out</button>
+  <p class="fineprint">Drape demo — AI extraction and virtual try-on are simulated in your browser; no photos leave this device.</p></div>`;
+}
+function editProfile(){
+  const u=S.user||{name:'',email:''};
+  sheet(`<h2>Edit profile</h2>
+  <div class="field"><label>Name</label><input id="eName" value="${esc(u.name)}"></div>
+  <div class="field"><label>Email</label><input id="eEmail" value="${esc(u.email)}"></div>
+  <h3 style="margin:18px 0 10px">Style preferences</h3>
+  <div class="chips">${['Casual','Minimal','Classic','Chic','Streetwear','Elegant'].map(s=>`<button class="chip ${S.prefs.styles.includes(s)?'on':''}" onclick="obToggle('styles','${s}');editProfile()">${s}</button>`).join('')}</div>
+  <div style="height:20px"></div>
+  <button class="btn" onclick="saveProfile()">Save changes</button>`);
+}
+function saveProfile(){
+  const name=$('eName').value.trim(),email=$('eEmail').value.trim();
+  if(!name)return toast('Please enter your name');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast('Please enter a valid email');
+  S.user={name,email};save();closeModal();render(false);toast('Profile updated');
+}
+function deleteAccount(){localStorage.removeItem('drape_v1');S={user:null,prefs:{styles:[],occasions:[],colors:[]},pieces:SEED,favs:[],tryon:[],saved:[],history:[],tryCount:0};closeModal();view='welcome';render();toast('Account deleted from this device')}
+$('fileGallery').addEventListener('change',e=>readFile(e.target,src=>extractFlow(src)));
+$('fileCamera').addEventListener('change',e=>readFile(e.target,src=>extractFlow(src)));
+$('fileModel').addEventListener('change',e=>readFile(e.target,src=>{modelPhoto=src;genResults=[];render(false);toast('Photo added')}));
+if(S.user)view='app';
+render();
+</script>
+</body>
+</html>
