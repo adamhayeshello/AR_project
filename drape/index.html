@@ -8,7 +8,7 @@
 :root{--vio:#5B2EE5;--lav:#EDE9FF;--lav2:#F1EDFF;--bg:#FBFAFF;--ink:#111827;--grey:#6B7280;--line:#E5E7EB;--red:#E11D48}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;user-select:none;-webkit-user-select:none;font-family:Inter,system-ui,sans-serif;background:radial-gradient(900px 600px at 15% 0%,#EDE9FF,transparent),radial-gradient(800px 600px at 90% 100%,#F5E8D8,transparent),#EFEAFB;color:var(--ink);min-height:100dvh;display:flex;align-items:center;justify-content:center}
-.phone{position:relative;width:min(400px,100vw);height:100dvh;max-height:100dvh;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
+.phone{color:var(--ink);position:relative;width:min(400px,100vw);height:100dvh;max-height:100dvh;background:var(--bg);overflow:hidden;display:flex;flex-direction:column}
 @media(min-width:520px){.phone{height:min(880px,calc(100dvh - 28px));border-radius:46px;border:10px solid #17141F;box-shadow:0 40px 90px rgba(40,20,90,.35)}}
 #screen{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;position:relative}
 #screen::-webkit-scrollbar{display:none}
@@ -133,7 +133,7 @@ label.f{display:block;font:600 13.5px Inter;margin:16px 0 7px}
 .thumbs{display:flex;gap:10px;margin-top:12px}
 .thumbs button{border:0;padding:0;background:none;cursor:pointer}
 .thumbs img{width:64px;height:80px;object-fit:cover;border-radius:14px;display:block}
-.thumbs button.on img{outline:3px solid var(--vio);outline-offset:-3px}
+.thumbs button.on img,.thumbs button.on .composite{outline:3px solid var(--vio);outline-offset:-3px}
 .toast{position:absolute;left:50%;transform:translateX(-50%);bottom:176px;max-width:88%;text-align:center;pointer-events:none;box-shadow:0 12px 30px rgba(0,0,0,.28);background:#111827;color:#fff;padding:11px 18px;border-radius:999px;font:600 13.5px Inter;z-index:80;white-space:nowrap}
 .statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}
 .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
@@ -156,6 +156,32 @@ label.f{display:block;font:600 13.5px Inter;margin:16px 0 7px}
 .dialog h3{margin:0 0 8px;font-size:19px}
 .spin{width:54px;height:54px;border-radius:50%;border:5px solid var(--lav);border-top-color:var(--vio);animation:sp .9s linear infinite;margin:0 auto}
 @keyframes sp{to{transform:rotate(360deg)}}
+button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.chips{mask-image:linear-gradient(90deg,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);padding-right:28px}
+.pcard img{background:linear-gradient(160deg,#E9E2FA,#DCD1F5);border:1px solid #D8CDF2;filter:drop-shadow(0 6px 8px rgba(80,60,140,.18))}
+.tile{background:#E7DFF8}.collage img{background:#E7DFF8}
+.shelfrow button{background:#EFE9FB;border:1px solid #E0D5F5;min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.shelfrow img{height:84px}
+.addb.on{background:#16A34A}
+.a-back{clip-path:inset(0 0 3% 0)}
+.occ-tile b{max-width:74%;font-size:16px;line-height:1.25;overflow-wrap:break-word}
+.occ-tile img{width:72px;height:72px}
+.composite{position:relative;overflow:hidden;background:#E7DFF8}
+.composite>img.model{width:100%;height:100%;object-fit:cover;display:block}
+.composite img.garm{position:absolute;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35));pointer-events:none}
+.composite .g-top{left:19%;top:20%;width:62%;height:42%}
+.composite .g-dress{left:22%;top:18%;width:56%;height:62%}
+.composite .g-bot{left:24%;top:52%;width:52%;height:40%}
+.composite .g-shoe{left:34%;bottom:2%;width:32%;height:16%}
+.composite .g-acc{right:4%;top:6%;width:26%;height:20%}
+.comp-label{position:absolute;left:12px;top:12px;background:rgba(17,24,39,.82);color:#fff;padding:6px 12px;border-radius:999px;font:600 12px Inter;z-index:3}
+.phone.dark{--bg:#14101F;--ink:#F3F0FF;--grey:#B8B2CC;--line:#3A3157;--lav:#2A2145;--lav2:#241C3E}
+.phone.dark .tabbar,.phone.dark .dialog,.phone.dark .btn.out,.phone.dark .chip,.phone.dark .inp,.phone.dark .search input,.phone.dark .lookcard,.phone.dark .shelfrow,.phone.dark .stat,.phone.dark .editpill,.phone.dark .heart,.phone.dark .tile.dash,.phone.dark .selring{background:#211A36;color:var(--ink)}
+.phone.dark .pcard img{background:linear-gradient(160deg,#33265C,#2A2145);border-color:#463A70}
+.phone.dark .tile,.phone.dark .collage img,.phone.dark .composite{background:#2A2145}
+.phone.dark .shelfrow button{background:#2A2145;border-color:#3A3157}
+.phone.dark .occ-tile b{color:#111827}
+textarea.inp{height:auto;padding:14px 16px;resize:vertical}
 </style></head>
 <body><a href="../" style="position:fixed;bottom:96px;left:14px;z-index:99;background:rgba(17,24,39,.72);color:#fff;text-decoration:none;font:600 13px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;backdrop-filter:blur(6px)">&#8592; AR</a><div class="phone"><div id="screen"></div><div id="overlay"></div></div>
 <script>
@@ -243,7 +269,7 @@ if(S.user&&(new RegExp('adam'+'hayes').test(S.user.email||'')))S.user={...S.user
 if(!S.settings)S.settings={notifications:true,saveAuto:true,appearance:'System'};
 if(S.user&&!S.user.vibePref)S.user.vibePref='Chic';
 const save=()=>{try{localStorage.setItem('drape3',JSON.stringify(S))}catch(e){}};
-let view=S.user?'home':'welcome',tab='home',obStep=0,authMode='create',homeSeg='clothing',railSel=0,closetQ='',closetF='All',trySeg='virtual',vibe='Chic',styleOcc=null,styleSel=[],styleLooks=[],resultIdx=0,addPhoto=null,addSel=0,lastAdded=[],generating=false,genResults=null,pieceId=null,pieceView='front',showPw=false,editPrefs=false,savedTab='looks',savedQ='',epVibe=null,detected=[];
+let view=S.user?'home':'welcome',tab='home',obStep=0,authMode='create',homeSeg='clothing',railSel=0,closetQ='',closetF='All',trySeg='virtual',vibe='Chic',styleOcc=null,styleSel=[],styleLooks=[],resultIdx=0,addPhoto=null,addSel=0,lastAdded=[],generating=false,genResults=null,pieceId=null,pieceView='front',showPw=false,editPrefs=false,savedTab='looks',savedQ='',epVibe=null,detected=[],closetSort='recent',savedSort='recent';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const piece=id=>S.pieces.find(p=>p.id===id);
@@ -273,7 +299,9 @@ function render(){
  else if(tab==='tryon')h=vTryon();
  else if(tab==='profile')h=vProfile();
  $('#screen').innerHTML=h;
- const main=['home','closet','tryon','profile'].includes(view);
+ const main=['home','closet','tryon','profile','styleresults','history'].includes(view);
+ const dark=S.settings&&(S.settings.appearance==='Dark'||(S.settings.appearance==='System'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches));
+ $('.phone').classList.toggle('dark',!!dark);
  document.querySelectorAll('.tabbar,.tray').forEach(e=>e.remove());
  if(main&&S.user){$('.phone').insertAdjacentHTML('beforeend',tabbar());
   if(tab==='closet'&&S.tryList.length)$('.phone').insertAdjacentHTML('beforeend',`<div class="tray">${S.tryList.slice(0,4).map(id=>`<img src="${SRC(piece(id))}">`).join('')}<div class="grow"><b>Try-on list (${S.tryList.length})</b><div style="font-size:12px;opacity:.75">Ready when you are</div></div><button class="btn" style="width:auto;height:42px;padding:0 18px" data-act="tab" data-v="tryon">Try on</button></div>`);}
@@ -358,7 +386,9 @@ function vHome(){
  </div>`}
 function vCloset(){
  const cats=['All','Tops','Bottoms','Dresses','Shoes','Accessories','Favorites'];
- let items=S.pieces.filter(p=>(closetF==='All'||(closetF==='Favorites'?p.fav:p.cat===closetF))&&p.name.toLowerCase().includes(closetQ.toLowerCase()));
+ let items=S.pieces.filter(p=>(closetF==='All'||(closetF==='Favorites'?p.fav:p.cat===closetF))&&p.name.toLowerCase().includes(closetQ.trim().toLowerCase()));
+ if(closetSort==='name')items=[...items].sort((a,b)=>a.name.localeCompare(b.name));
+ else if(closetSort==='fav')items=[...items].sort((a,b)=>(b.fav?1:0)-(a.fav?1:0));
  return `<div class="padtab">${header()}
  <div class="row" style="justify-content:space-between;margin-top:18px"><h2>My closet</h2>
  <div class="row"><button class="iconbtn vio" data-act="add">${ic('plus')}</button>
@@ -369,7 +399,7 @@ function vCloset(){
   <div class="pcard" data-act="piece" data-v="${p.id}"><img src="${SRC(p)}">
   <button class="heart ${p.fav?'on':''}" data-act="fav" data-v="${p.id}">${ic('heart','width:17px;height:17px')}</button>
   <div class="nm">${esc(p.name)}</div><div class="ct">${esc(p.color)} · ${esc(p.cat)}</div>
-  <button class="addb" data-act="togglettry" data-v="${p.id}">${ic(S.tryList.includes(p.id)?'check':'plus','width:17px;height:17px')}</button></div>`).join('')}</div>`
+  <button class="addb ${S.tryList.includes(p.id)?'on':''}" data-act="togglettry" data-v="${p.id}">${ic(S.tryList.includes(p.id)?'check':'plus','width:17px;height:17px')}</button></div>`).join('')}</div>`
  :`<p class="sub" style="text-align:center;margin-top:40px">${closetQ?'No pieces match your search.':'No pieces here yet.'}</p>`}
  </div>`}
 const RECENTS=['1529139574466-a303027c1d8b','1515886657613-9f3515b0c78f','1496747611176-843222e1e57c','1483985988355-763728e1935b','1509631179647-0177331693ae','1539109136881-3be0616acf4b','1490481651871-ab68de25d43d','1524504388940-b1c1722653e1'];
@@ -443,10 +473,10 @@ function vTryon(){
   const r=genResults[resultIdx];
   return `<div class="padtab">${header()}${seg}
   <h2 style="margin-top:20px">${esc(r.occ||'Your look')} · ${esc(r.vibe||vibe)}</h2>
-  <div class="resultimg" style="margin-top:14px"><img src="${S.photo||U('1524504388940-b1c1722653e1',800)}">
+  <div class="resultimg" style="margin-top:14px">${compositeHTML(r,'height:420px',true)}
    <span class="pillcount">${resultIdx+1} / ${genResults.length}</span>
    ${genResults.length>1?`<button class="arrowb" data-act="resultnext">${ic('chevR')}</button>`:''}</div>
-  <div class="thumbs">${genResults.map((g,i)=>`<button class="${i===resultIdx?'on':''}" data-act="resultsel" data-v="${i}"><img src="${SRC(piece(g.items[0]))}"></button>`).join('')}</div>
+  <div class="thumbs">${genResults.map((g,i)=>`<button class="${i===resultIdx?'on':''}" data-act="resultsel" data-v="${i}" aria-label="Look ${i+1}">${compositeHTML(g,'width:64px;height:80px;border-radius:14px')}</button>`).join('')}</div>
   <h3 style="margin:20px 0 8px;font-size:15px">In this look</h3>
   <div class="tiles">${r.items.map(id=>piece(id)?`<button class="tile" data-act="piece" data-v="${id}"><img src="${SRC(piece(id))}"></button>`:'').join('')}</div>
   <div class="row" style="margin-top:16px"><button class="btn grow" data-act="savelook">${r.saved?ic('check')+' Saved':'Save look'}</button>
@@ -473,16 +503,16 @@ function vTryon(){
  ${(!S.photo||!lookRows.length)?`<p class="sub" style="text-align:center;margin-top:10px">${!S.photo?'Add your photo above to enable try-on.':'Choose pieces from your closet to enable try-on.'}</p>`:''}
  ${!S.photo?`<div style="text-align:center"><button class="txtbtn" data-act="tpsample">Use sample model photo</button></div>`:''}
  ${S.history.length?`<h3 style="margin:26px 0 10px;font-size:15px">History</h3>
-  <div class="tiles">${S.history.slice(0,8).map(h=>`<button class="tile" data-act="historylook"><img src="${SRC(piece(h.items[0]))}"></button>`).join('')}</div>`:''}
+  <div class="tiles">${S.history.slice(0,8).map(h=>`<button class="tile" data-act="historylook" style="padding:0;overflow:hidden">${compositeHTML(h,'width:100%;height:100%')}</button>`).join('')}</div>`:''}
  </div>`}
 function vStyleMe(){
- return `<div class="chips" style="margin-top:20px">${['Relaxed','Chic','Minimal','Bold','Elegant'].map(v=>`<button class="chip ${vibe===v?'on':''}" data-act="vibe" data-v="${v}">${v}</button>`).join('')}</div>
+ return `<div class="chips" style="margin-top:20px;flex-wrap:wrap;overflow:visible;mask-image:none;-webkit-mask-image:none">${['Relaxed','Chic','Minimal','Bold','Elegant'].map(v=>`<button class="chip ${vibe===v?'on':''}" data-act="vibe" data-v="${v}">${v}</button>`).join('')}</div>
  <h2 style="margin-top:22px">What's the occasion?</h2>
  <div class="grid2" style="margin-top:16px">${OCC_TILES.map(([n,c,img])=>`
   <button class="occ-tile" style="background:${c}" data-act="occasion" data-v="${n}"><b>${n}</b><img src="${U(img,400)}"></button>`).join('')}</div>
  <p class="sub" style="text-align:center;margin-top:18px">Tap an occasion to see outfits from your closet.</p>`}
 function vStyleResults(){
- return `<div class="pad">
+ return `<div class="padtab">
  <div class="row"><button class="iconbtn" style="background:#fff;border:1.5px solid var(--line);color:var(--ink)" data-act="styleback">${ic('chevL')}</button>
  <h2 class="grow">${esc(styleOcc)} · ${esc(vibe)}</h2>
  <button class="iconbtn" data-act="stylerefresh">${ic('refresh')}</button></div>
@@ -495,9 +525,23 @@ function vStyleResults(){
  :`<div style="text-align:center;margin-top:40px"><p class="sub">Add dresses, accessories or a top and bottom to create the look.</p>
   <button class="btn" style="margin-top:16px" data-act="add">Add pieces to closet</button></div>`}
  </div>
- <div class="pinned"><button class="btn" data-act="styleconfirm" ${!styleSel.length?'disabled':''}>Confirm &amp; add to try-on</button></div>`}
+ <div class="pinned" style="bottom:84px"><button class="btn" data-act="styleconfirm" ${!styleSel.length?'disabled':''}>Confirm &amp; add to try-on</button></div>`}
 function backHead(title){return `<div class="row"><button class="iconbtn" style="background:#fff;border:1.5px solid var(--line);color:var(--ink)" data-act="backprofile">${ic('chevL')}</button><h2>${title}</h2></div>`}
 function lookImg(h){const it=h.items&&piece(h.items[0]);return SRC(it)}
+function defaultVibe(){if(S.user&&S.user.vibePref)return S.user.vibePref;const m={Casual:'Relaxed',Minimal:'Minimal',Streetwear:'Bold',Classic:'Elegant',Sporty:'Relaxed',Boho:'Relaxed'};return m[(S.prefs.style||[])[0]]||'Chic'}
+function garmentOverlays(items){const ps=(items||[]).map(id=>piece(id)).filter(Boolean);let h='';
+ const dress=ps.find(p=>p.cat==='Dresses'),top=ps.find(p=>p.cat==='Tops'),bot=ps.find(p=>p.cat==='Bottoms'),shoe=ps.find(p=>p.cat==='Shoes'),acc=ps.find(p=>p.cat==='Accessories');
+ if(dress)h+=`<img class="garm g-dress" src="${SRC(dress)}" alt="">`;
+ else if(top)h+=`<img class="garm g-top" src="${SRC(top)}" alt="">`;
+ if(bot&&!dress)h+=`<img class="garm g-bot" src="${SRC(bot)}" alt="">`;
+ if(shoe)h+=`<img class="garm g-shoe" src="${SRC(shoe)}" alt="">`;
+ if(acc)h+=`<img class="garm g-acc" src="${SRC(acc)}" alt="">`;
+ return h}
+function compositeHTML(h,style,label){return `<div class="composite" style="${style||''}"><img class="model" src="${S.photo||U('1524504388940-b1c1722653e1',800)}" alt="">${garmentOverlays(h.items)}${label?'<span class="comp-label">Demo composite</span>':''}</div>`}
+function confirmDialog(title,body,label,actName,v){$('#overlay').innerHTML=`<div class="dialogwrap"><div class="dialog" role="alertdialog" aria-label="${esc(title)}">
+ <h3>${esc(title)}</h3><p class="sub">${esc(body)}</p>
+ <div class="row" style="margin-top:22px"><button class="btn out grow" data-act="cancelreplace">Cancel</button>
+ <button class="btn grow" style="background:var(--red)" data-act="${actName}" data-v="${esc(v||'')}">${esc(label)}</button></div></div></div>`;bindOverlay()}
 function lookName(h,i){return h.occ?`${h.occ}${h.vibe?' · '+h.vibe:''}`:'Look '+(i+1)}
 function vProfile(){
  const favs=S.pieces.filter(p=>p.fav);
@@ -506,7 +550,7 @@ function vProfile(){
  <div class="row" style="justify-content:space-between"><div class="logo">Drape</div>
  <button class="iconbtn" style="background:#fff;color:var(--ink)" data-act="settingsview">${ic('kebab')}</button></div>
  <div style="text-align:center;margin-top:20px">
- ${S.user&&S.user.avatar?`<img src="${S.user.avatar}" style="width:88px;height:88px;border-radius:50%;object-fit:cover">`:`<div class="avatar" style="width:88px;height:88px;font-size:36px;margin:0 auto">${initial()}</div>`}
+ ${S.user&&S.user.avatar?`<img src="${S.user.avatar}" style="width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;margin:0 auto">`:`<div class="avatar" style="width:88px;height:88px;font-size:36px;margin:0 auto">${initial()}</div>`}
  <h2 style="margin-top:14px">${esc(S.user?S.user.name:'Guest')}</h2>
  <div class="mut" style="font-size:14px;margin-top:3px">${esc(S.user?S.user.email:'')}</div>
  <button class="editpill" data-act="editprofile">${ic('pencil','width:15px;height:15px')} Edit profile</button></div>
@@ -518,7 +562,7 @@ function vProfile(){
   <h3 style="margin:0;font-size:16px;display:flex;align-items:center;gap:8px"><span style="color:var(--vio)">${ic('bookmark','width:19px;height:19px')}</span>Saved looks</h3>
   <button class="txtbtn" style="padding:0" data-act="savedall">See all ›</button></div>
  ${S.saved.length?`<div class="tiles" style="margin-top:14px">${S.saved.map((h,i)=>`
-  <button class="savedcard" data-act="opensaved" data-v="${i}"><img src="${lookImg(h)}">
+  <button class="savedcard" data-act="opensaved" data-v="${i}">${compositeHTML(h,'width:148px;height:184px;border-radius:20px')}
   <span class="bmbadge">${ic('bookmark','width:16px;height:16px')}</span>
   <div style="font:600 13.5px Inter;margin-top:8px">${esc(lookName(h,i))}</div></button>`).join('')}</div>`
  :`<p class="sub" style="margin-top:12px">No saved looks yet. Generate a look and save it here.</p>`}
@@ -531,12 +575,12 @@ function vEditProfile(){
  return `<div class="pad">${backHead('Edit profile')}
  <div style="text-align:center;margin-top:26px">
   <div style="position:relative;width:104px;margin:0 auto">
-  ${u.avatar?`<img src="${u.avatar}" style="width:104px;height:104px;border-radius:50%;object-fit:cover">`:`<div class="avatar" style="width:104px;height:104px;font-size:42px">${initial()}</div>`}
+  ${u.avatar?`<img src="${u.avatar}" style="width:104px;height:104px;border-radius:50%;object-fit:cover;display:block">`:`<div class="avatar" style="width:104px;height:104px;font-size:42px">${initial()}</div>`}
   <button class="iconbtn vio" style="position:absolute;right:0;bottom:0;width:36px;height:36px;border:3px solid var(--bg)" data-act="epavatar">${ic('camera','width:16px;height:16px')}</button></div>
   <button class="txtbtn" data-act="epavatar">Change photo</button>
   <input type="file" id="file-epavatar" accept="image/*" hidden></div>
  <label class="f">Full name</label><input class="inp" id="ep-name" value="${esc(u.name)}" placeholder="Your name">
- <label class="f">Email</label><div class="pwrap"><input class="inp" id="ep-email" value="${esc(u.email)}" placeholder="you@example.com">
+ <label class="f">Email</label><div class="pwrap"><input class="inp" id="ep-email" value="${esc(u.email)}" placeholder="you@example.com" readonly aria-readonly="true" style="background:var(--lav2);color:var(--grey)">
   <span style="position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--grey)">${ic('lock','width:18px;height:18px')}</span></div>
  <label class="f">Location</label><div class="pwrap"><input class="inp" id="ep-loc" value="${esc(u.location||'')}" placeholder="Add your city" style="padding-left:46px">
   <span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--grey)">${ic('pin','width:18px;height:18px')}</span></div>
@@ -546,10 +590,12 @@ function vEditProfile(){
   <div class="row"><b class="grow">Try-on photo</b><button class="txtbtn" style="padding:0" data-act="epphoto">Change</button></div>
   ${S.photo?`<img src="${S.photo}" style="width:84px;height:104px;object-fit:cover;border-radius:16px;margin-top:12px">`:`<p class="sub" style="margin:10px 0 0">No try-on photo yet.</p>`}
   <input type="file" id="file-epphoto" accept="image/*" hidden></div>
- <button class="btn" style="margin-top:26px" data-act="epsave">Save changes</button></div>`}
+ <p class="err" id="ep-err"></p>
+ <button class="btn" style="margin-top:14px" data-act="epsave">Save changes</button></div>`}
 function vSaved(){
  const favs=S.pieces.filter(p=>p.fav);
- const looks=S.saved.map((h,i)=>({h,i})).filter(({h})=>lookName(h,0).toLowerCase().includes(savedQ.toLowerCase()));
+ let looks=S.saved.map((h,i)=>({h,i})).filter(({h})=>lookName(h,0).toLowerCase().includes(savedQ.trim().toLowerCase()));
+ if(savedSort==='name')looks=[...looks].sort((a,b)=>lookName(a.h,0).localeCompare(lookName(b.h,0)));
  return `<div class="pad">${backHead('Saved')}
  <div class="seg" style="margin-top:20px">
   <button class="${savedTab==='looks'?'on':''}" data-act="savedtab" data-v="looks">Looks (${S.saved.length})</button>
@@ -557,7 +603,7 @@ function vSaved(){
  <div class="row" style="margin-top:16px"><div class="search grow">${ic('search')}<input id="sq" placeholder="Search saved looks" value="${esc(savedQ)}"></div>
  <button class="iconbtn" data-act="filterbtn">${ic('sliders')}</button></div>
  ${savedTab==='looks'?(looks.length?`<div class="grid2" style="margin-top:18px">${looks.map(({h,i})=>`
-  <div><button class="savedcard" style="width:100%" data-act="opensaved" data-v="${i}"><img src="${lookImg(h)}" style="width:100%;height:210px">
+  <div><button class="savedcard" style="width:100%" data-act="opensaved" data-v="${i}">${compositeHTML(h,'width:100%;height:210px;border-radius:20px')}
    <span class="bmbadge">${ic('bookmark','width:16px;height:16px')}</span></button>
    <div class="row" style="justify-content:space-between;margin-top:8px"><b style="font-size:13.5px">${esc(lookName(h,i))}</b>
    <button class="iconbtn" style="width:30px;height:30px;background:#fff;color:var(--ink)" data-act="savedmenu" data-v="${i}">${ic('dots','width:16px;height:16px')}</button></div></div>`).join('')}</div>`
@@ -575,12 +621,12 @@ function vFavorites(){
   <div class="pcard" data-act="piece" data-v="${p.id}"><img src="${SRC(p)}">
   <button class="heart on" data-act="fav" data-v="${p.id}">${ic('heart','width:17px;height:17px')}</button>
   <div class="nm">${esc(p.name)}</div><div class="ct">${esc(p.color)} · ${esc(p.cat)}</div>
-  <button class="addb" data-act="togglettry" data-v="${p.id}">${ic(S.tryList.includes(p.id)?'check':'plus','width:17px;height:17px')}</button></div>`).join('')}</div>`
+  <button class="addb ${S.tryList.includes(p.id)?'on':''}" data-act="togglettry" data-v="${p.id}">${ic(S.tryList.includes(p.id)?'check':'plus','width:17px;height:17px')}</button></div>`).join('')}</div>`
  :`<p class="sub" style="text-align:center;margin-top:44px">Tap the heart on any piece to favorite it.</p>`}</div>`}
 function vHistory(){
- return `<div class="pad">${backHead('Try-on history')}
+ return `<div class="padtab">${backHead('Try-on history')}
  ${S.history.length?S.history.map((h,i)=>`<button class="lookrow" style="width:100%;border:0;cursor:pointer;text-align:left" data-act="openhistory" data-v="${i}">
-  <img src="${lookImg(h)}" style="width:54px;height:64px">
+  <span style="flex:none">${compositeHTML(h,'width:54px;height:64px;border-radius:11px')}</span>
   <span class="grow"><b style="font-size:14.5px;display:block">${esc(lookName(h,i))}</b>
   <span class="mut" style="font-size:12.5px">${h.items.map(id=>piece(id)&&piece(id).name).filter(Boolean).join(', ')}</span></span>
   ${ic('chevR','width:18px;height:18px')}</button>`).join('')
@@ -606,6 +652,7 @@ function vSettings(){
  ${setRow('shield','Account & security','settingrow')}
  ${setRow('image','Photo permissions','settingrow')}
  ${setRow('database','Privacy & data','settingrow')}
+ ${setRow('doc','Export my data','exportdata')}
  <div class="seclabel">PREFERENCES</div>
  ${setRow('bell','Notifications','toggle',tog('notifications'))}
  ${setRow('bookmark','Save try-ons automatically','toggle',tog('saveAuto'))}
@@ -624,20 +671,31 @@ function pieceModal(){
   <button class="iconbtn" style="background:#fff;border:1.5px solid var(--line);color:var(--ink)" data-act="closepiece">${ic('x')}</button>
   <button class="heart ${p.fav?'on':''}" style="position:static" data-act="fav" data-v="${p.id}">${ic('heart')}</button></div>
  <div style="background:var(--lav2);border-radius:24px;margin-top:14px;padding:10px"><img src="${SRC(p,pieceView)}" style="width:100%;height:340px;object-fit:contain;display:block;filter:drop-shadow(0 18px 16px rgba(80,60,140,.25))"></div>
- <div class="ftabs"><button class="${pieceView==='left'?'on':''}" data-act="pieceview" data-v="left">Left</button>
+ <div class="ftabs"><button class="${pieceView==='left'?'on':''}" data-act="pieceview" data-v="left">Left ¾</button>
  <button class="${pieceView==='front'?'on':''}" data-act="pieceview" data-v="front">Front</button>
  <button class="${pieceView==='back'?'on':''}" data-act="pieceview" data-v="back">Back</button></div>
  <h2 style="text-align:center">${esc(p.name)}</h2>
  <p class="sub" style="text-align:center;margin-top:4px">${esc(p.color)} · ${esc(p.cat)}</p>
  <button class="btn" style="margin-top:18px" data-act="togglettry" data-v="${p.id}">${S.tryList.includes(p.id)?ic('check')+' In try-on list':ic('plus')+' Add to try-on list'}</button>
  <button class="btn out" style="margin-top:12px" data-act="regen">${ic('refresh')} Regenerate angle</button>
- <p class="sub" style="text-align:center;font-size:12.5px;margin-top:8px">Uses AI credits…</p>
+ <p class="sub" style="text-align:center;font-size:12.5px;margin-top:8px">Demo — no AI credits are deducted.</p>
  <button class="btn out" style="margin-top:6px;color:var(--red)" data-act="deletepiece" data-v="${p.id}">${ic('trash')} Delete piece</button>
  </div></div>`;
  bindOverlay();
 }
 function readFile(input,cb){const f=input.files&&input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)}
-function bindOverlay(){$('#overlay').querySelectorAll('[data-act]').forEach(el=>el.onclick=e=>{e.stopPropagation();act(el.dataset.act,el.dataset.v,el)})}
+function labelize(root){const L={add:'Add outfit',filterbtn:'Sort pieces',styleme:'Open Style Me',share:'Share look',resultnext:'Next look',closepiece:'Close',obback:'Back',authback:'Back',addback:'Back',styleback:'Back',backprofile:'Back',settingsview:'Settings',showpw:'Show or hide password',stylerefresh:'Refresh outfits',gallery:'Choose from gallery',camera:'Take a photo',changephoto:'Change photo',savedmenu:'Saved look options',removelook:'Remove look',historylook:'Open history look',epavatar:'Change profile photo'};
+ root.querySelectorAll('button[data-act]').forEach(el=>{if(el.getAttribute('aria-label'))return;const a=el.dataset.act,v=el.dataset.v;const p=v&&piece(v);
+  let label=L[a]||'';
+  if(a==='fav'&&p)label=(p.fav?'Remove ':'Add ')+p.name+(p.fav?' from favorites':' to favorites');
+  else if(a==='togglettry'&&p)label=(S.tryList.includes(p.id)?'Remove ':'Add ')+p.name+(S.tryList.includes(p.id)?' from try-on list':' to try-on list');
+  else if(a==='piece'&&p)label='View '+p.name;
+  else if(a==='railsel')label='View '+(el.dataset.name||'piece');
+  else if(a==='removetry'&&p)label='Remove '+p.name+' from try-on list';
+  else if(!label&&!el.textContent.trim())label=a;
+  if(label)el.setAttribute('aria-label',label)});}
+function bindOverlay(){$('#overlay').querySelectorAll('[data-act]').forEach(el=>el.onclick=e=>{e.stopPropagation();act(el.dataset.act,el.dataset.v,el)});labelize($('#overlay'))}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#overlay').innerHTML){$('#overlay').innerHTML='';pieceId=null}});
 function bind(){
  document.querySelectorAll('#screen [data-act],.tabbar [data-act],.tray [data-act]').forEach(el=>{
   el.onclick=e=>{e.stopPropagation();if(el.dataset.act==='piece'&&e.target.closest('[data-act="fav"],[data-act="togglettry"]'))return;act(el.dataset.act,el.dataset.v,el)}});
@@ -650,6 +708,8 @@ function bind(){
  const fep=$('#file-epphoto');if(fep)fep.onchange=()=>readFile(fep,d=>{S.photo=d;save();render();toast('Try-on photo updated')});
  const ftp=$('#file-tpphoto');if(ftp)ftp.onchange=()=>readFile(ftp,d=>{S.photo=d;save();render();toast('Try-on photo updated')});
  const rail=$('#rail');if(rail){initRail(rail)}
+ labelize(document);
+ const onChip=document.querySelector('.chips .chip.on');if(onChip&&view==='closet')onChip.scrollIntoView({inline:'center',block:'nearest'});
 }
 
 function initRail(rail){
@@ -710,7 +770,7 @@ function act(a,v,el){
   case 'railsel':{const i=+v;const rail=$('#rail');
     if(i===railSel){pieceId=el.dataset.pid;pieceView='front';pieceModal()}
     else{railSel=i;const t=rail.children[i];rail.scrollTo({left:t.offsetLeft-rail.clientWidth/2+t.clientWidth/2,behavior:'smooth'})}break}
-  case 'styleme':tab='tryon';view='tryon';trySeg='style';genResults=null;render();$('#screen').scrollTop=0;break;
+  case 'styleme':vibe=defaultVibe();tab='tryon';view='tryon';trySeg='style';genResults=null;render();$('#screen').scrollTop=0;break;
   case 'add':addPhoto=null;go('add');break;
   case 'addback':go('home','home');break;
   case 'gallery':$('#file-gallery').click();break;
@@ -728,20 +788,28 @@ function act(a,v,el){
   case 'viewcloset':go('closet','closet');break;
   case 'addanother':addPhoto=null;go('add');break;
   case 'closetf':closetF=v;render();break;
-  case 'filterbtn':toast('Use the filters below');break;
+  case 'filterbtn':{const cur=view==='saved'?savedSort:closetSort;
+     $('#overlay').innerHTML=`<div class="dialogwrap"><div class="dialog" style="text-align:left"><h3>Sort by</h3>
+     ${[['recent','Recently added'],['name','Name A–Z'],['fav','Favorites first']].map(([k,l])=>`<button class="menurow" data-act="sortopt" data-v="${k}"><span class="grow">${l}</span>${cur===k?ic('check'):''}</button>`).join('')}
+     <button class="btn out" style="margin-top:16px" data-act="cancelreplace">Cancel</button></div></div>`;bindOverlay();break}
+  case 'sortopt':$('#overlay').innerHTML='';if(view==='saved')savedSort=v==='fav'?'recent':v;else closetSort=v;render();
+    toast('Sorted: '+({recent:'recently added',name:'name A–Z',fav:'favorites first'}[v]));break;
   case 'fav':{const p=piece(v);p.fav=!p.fav;save();render();if(pieceId)pieceModal();break}
   case 'togglettry':{const i=S.tryList.indexOf(v);i>=0?S.tryList.splice(i,1):S.tryList.push(v);save();render();if(pieceId)pieceModal();
     toast(i>=0?'Removed from try-on list':'Added to try-on list');break}
   case 'removetry':S.tryList=S.tryList.filter(id=>id!==v);save();render();break;
-  case 'cleartry':S.tryList=[];save();render();break;
+  case 'cleartry':confirmDialog('Clear try-on list?','All pieces will be removed from your try-on list.','Clear all','confirmcleartry');break;
+  case 'confirmcleartry':$('#overlay').innerHTML='';S.tryList=[];save();render();toast('Try-on list cleared');break;
   case 'piece':pieceId=v;pieceView='front';pieceModal();break;
   case 'closepiece':pieceId=null;$('#overlay').innerHTML='';break;
   case 'pieceview':pieceView=v;pieceModal();break;
-  case 'regen':toast('Demo: angle regeneration needs the AI backend');break;
-  case 'deletepiece':if(confirm('Delete this piece from your closet?')){
-    S.pieces=S.pieces.filter(p=>p.id!==v);S.tryList=S.tryList.filter(id=>id!==v);save();
-    pieceId=null;$('#overlay').innerHTML='';render();toast('Piece deleted')}break;
-  case 'tryseg':trySeg=v;genResults=null;render();break;
+  case 'regen':if(el){el.disabled=true;el.textContent='Regenerating…'}
+    setTimeout(()=>{if(pieceId)pieceModal();toast('Demo: angle kept, no credits deducted')},1200);break;
+  case 'deletepiece':{const p=piece(v);confirmDialog('Delete this piece?',(p?p.name:'This piece')+' will be removed from your closet.','Delete piece','confirmdeletepiece',v);break}
+  case 'confirmdeletepiece':S.pieces=S.pieces.filter(p=>p.id!==v);S.tryList=S.tryList.filter(id=>id!==v);
+    S.looks=S.looks.map(l=>({...l,items:l.items.filter(id=>id!==v)})).filter(l=>l.items.length);save();
+    pieceId=null;$('#overlay').innerHTML='';render();toast('Piece deleted');break;
+  case 'tryseg':trySeg=v;if(v==='style')vibe=defaultVibe();genResults=null;render();break;
 case 'changephoto':{const fp=$('#file-photo');if(fp)fp.click();break}
   case 'removelook':if(S.looks.length)S.looks.splice(+v,1);else S.tryList=[];save();render();break;
   case 'generate':{const rows=S.looks.length?S.looks:[{items:[...S.tryList],occ:'Your look',vibe}];
@@ -757,11 +825,12 @@ case 'changephoto':{const fp=$('#file-photo');if(fp)fp.click();break}
   case 'resultsel':resultIdx=+v;render();break;
   case 'savelook':{const r=genResults[resultIdx];r.saved=!r.saved;
     if(r.saved)S.saved.unshift({items:r.items,occ:r.occ,vibe:r.vibe});
+    else{const ix=S.saved.findIndex(h=>h.occ===r.occ&&h.vibe===r.vibe&&JSON.stringify(h.items)===JSON.stringify(r.items));if(ix>=0)S.saved.splice(ix,1)}
     save();render();toast(r.saved?'Look saved':'Removed from saved');break}
   case 'share':{const txt='My Drape look: '+(genResults[resultIdx].items.map(id=>piece(id)&&piece(id).name).filter(Boolean).join(', '));
     if(navigator.share)navigator.share({title:'Drape look',text:txt}).catch(()=>{});
-    else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast('Look copied to share'));
-    else toast(txt);break}
+    else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt+' '+location.href).then(()=>toast('Look copied to share')).catch(()=>toast(txt));
+    else{const ta=document.createElement('textarea');ta.value=txt+' '+location.href;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Look copied to share')}catch(e){toast(txt)}ta.remove()}break}
   case 'newtry':genResults=null;render();break;
   case 'historylook':toast('Saved in your history');break;
   case 'vibe':vibe=v;render();break;
@@ -796,14 +865,15 @@ case 'changephoto':{const fp=$('#file-photo');if(fp)fp.click();break}
   case 'epvibe':epVibe=v;{const n=$('#ep-name'),e=$('#ep-email'),l=$('#ep-loc');
     const vals=[n.value,e.value,l.value];render();
     $('#ep-name').value=vals[0];$('#ep-email').value=vals[1];$('#ep-loc').value=vals[2]}break;
-  case 'epsave':{const name=$('#ep-name').value.trim(),email=$('#ep-email').value.trim(),loc=$('#ep-loc').value.trim();
-    if(!name)return toast('Please enter your name');
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return toast('Enter a valid email');
-    S.user={...S.user,name,email,location:loc,vibePref:epVibe||'Chic'};vibe=S.user.vibePref;save();
+  case 'epsave':{const name=$('#ep-name').value.trim(),loc=$('#ep-loc').value.trim();
+    const err=$('#ep-err');
+    if(!name){if(err)err.textContent='Please enter your name.';$('#ep-name').classList.add('bad');break}
+    S.user={...S.user,name,location:loc,vibePref:epVibe||'Chic'};vibe=S.user.vibePref;save();
     toast('Profile saved');tab='profile';view='profile';render();break}
   case 'savedall':savedTab='looks';go('saved');break;
   case 'savedtab':savedTab=v;render();break;
-  case 'savedmenu':if(confirm('Remove this look from saved?')){S.saved.splice(+v,1);save();render();toast('Removed from saved')}break;
+  case 'savedmenu':confirmDialog('Remove saved look?','This look will be removed from your saved looks.','Remove','confirmsavedremove',v);break;
+  case 'confirmsavedremove':S.saved.splice(+v,1);save();$('#overlay').innerHTML='';render();toast('Removed from saved');break;
   case 'opensaved':{const h=S.saved[+v];if(h){genResults=[{...h,saved:true}];resultIdx=0;tab='tryon';view='tryon';trySeg='virtual';render();$('#screen').scrollTop=0}break}
   case 'openhistory':{const h=S.history[+v];if(h){genResults=[{...h,saved:false}];resultIdx=0;tab='tryon';view='tryon';trySeg='virtual';render();$('#screen').scrollTop=0}break}
   case 'favorites':go('favorites');break;
@@ -815,17 +885,29 @@ case 'changephoto':{const fp=$('#file-photo');if(fp)fp.click();break}
   case 'settingsview':go('settings');break;
   case 'toggle':S.settings[v]=!S.settings[v];save();render();break;
   case 'appearance':{const opts=['System','Light','Dark'];
-    S.settings.appearance=opts[(opts.indexOf(S.settings.appearance)+1)%3];save();render();break}
-  case 'settingrow':
-    $('#overlay').innerHTML=`<div class="dialogwrap"><div class="dialog">
-     <h3>${esc(v)}</h3><p class="sub">Demo build — this setting is stored on this device only and needs the real backend to take effect.</p>
+    S.settings.appearance=opts[(opts.indexOf(S.settings.appearance)+1)%3];save();render();toast('Appearance: '+S.settings.appearance);break}
+  case 'exportdata':{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),user:S.user,prefs:S.prefs,pieces:S.pieces.map(p=>({name:p.name,color:p.color,cat:p.cat,fav:p.fav})),saved:S.saved,history:S.history,settings:S.settings},null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='drape-my-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    toast('Your data downloaded');break}
+  case 'sendfeedback':{const t=($('#fb-text')||{}).value||'';if(!t.trim()){toast('Write feedback first');break}
+    $('#overlay').innerHTML='';toast('Thanks — feedback saved on this device (demo)');break}
+  case 'settingrow':{const C={
+     'Account & security':`<p class="sub">Signed in as <b>${esc(S.user?S.user.email:'Guest')}</b> (demo account, stored only on this device). No password is stored or sent anywhere in this demo build.</p>`,
+     'Photo permissions':`<p class="sub">Drape only opens your gallery or camera when you tap Gallery, Camera or Add photo. Photos stay in this browser's local storage.</p><button class="btn out" style="margin-top:14px" data-act="tryphoto">My try-on photo</button>`,
+     'Privacy & data':`<p class="sub">Your wardrobe, looks and preferences are stored locally in this browser (localStorage). Nothing is uploaded in this demo. You can download or delete everything below.</p><button class="btn out" style="margin-top:14px" data-act="exportdata">Export my data (JSON)</button>`,
+     'Help center':`<p class="sub"><b>How do I add clothes?</b><br>Home → + → choose a photo → review detected pieces.<br><br><b>How does Style Me work?</b><br>Pick a vibe and occasion; Drape builds outfits from your closet.<br><br><b>Why is try-on a composite?</b><br>This demo overlays the garment on your photo; real AI try-on needs the backend.</p>`,
+     'Send feedback':`<p class="sub">Tell us what to improve.</p><textarea class="inp" id="fb-text" rows="4" placeholder="Your feedback" style="margin-top:12px"></textarea><button class="btn" style="margin-top:14px" data-act="sendfeedback">Send feedback</button>`,
+     'Terms & privacy':`<p class="sub">Demo build for testing. AI extraction and try-on are simulated on this device; no account, payment or cloud service is active. Do not upload photos you would not keep in this browser.</p>`};
+    $('#overlay').innerHTML=`<div class="dialogwrap"><div class="dialog" style="text-align:left;max-height:86%;overflow-y:auto">
+     <h3>${esc(v)}</h3>${C[v]||'<p class="sub">Demo setting.</p>'}
      <button class="btn" style="margin-top:18px" data-act="cancelreplace">Done</button></div></div>`;
-    bindOverlay();break;
-  case 'deleteaccount':if(confirm('Delete your account and wardrobe?')){
-      localStorage.removeItem('drape2');localStorage.removeItem('drape3');location.reload()}break;
+    bindOverlay();break}
+  case 'deleteaccount':confirmDialog('Delete account?','Your account, wardrobe, saved looks and photo will be deleted from this device.','Delete account','confirmdeleteaccount');break;
+  case 'confirmdeleteaccount':localStorage.removeItem('drape2');localStorage.removeItem('drape3');
+    S={user:null,prefs:{style:['Casual','Minimal'],colors:['Ivory','Brown','Blue','Sage'],occ:['Everyday','Work','Travel']},pieces:SEED.map(p=>({...p,fav:false})),tryList:[],looks:[],saved:[],history:[],photo:null,poolIdx:0,settings:{notifications:true,saveAuto:true,appearance:'System'}};
+    genResults=null;pieceId=null;$('#overlay').innerHTML='';view='welcome';tab='home';render();toast('Account deleted');break;
   case 'editprefs':editPrefs=true;obStep=0;go('onboard');break;
-  case 'setting':if(v==='Delete account'){if(confirm('Delete your account and wardrobe?')){
-      localStorage.removeItem('drape2');localStorage.removeItem('drape3');location.reload()}}else toast(v+' settings');break;
+  case 'setting':if(v==='Delete account')act('deleteaccount');else act('settingrow',v,el);break;
   case 'logout':S.user=null;save();view='welcome';render();break;
  }
 }
