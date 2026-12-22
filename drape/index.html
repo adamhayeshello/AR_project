@@ -167,6 +167,12 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .occ-tile b{max-width:74%;font-size:16px;line-height:1.25;overflow-wrap:break-word}
 .occ-tile img{width:72px;height:72px}
 .composite{position:relative;overflow:hidden;background:#E7DFF8}
+.lookboard{display:flex;gap:0;background:linear-gradient(160deg,#F3EFFF,#E9E2FF);overflow:hidden}
+.lookboard .lb-photo{width:56%;height:100%;object-fit:cover;object-position:50% 8%;display:block}
+.lookboard .lb-pieces{flex:1;display:flex;flex-direction:column;gap:8px;padding:10px;justify-content:center}
+.lookboard .lb-pieces img{width:100%;flex:1;min-height:0;object-fit:contain;background:rgba(255,255,255,.75);border-radius:14px;padding:6px}
+.lookboard .lb-tag{position:absolute;left:10px;top:10px;background:rgba(17,24,39,.78);color:#fff;font:600 11px Inter;padding:5px 10px;border-radius:999px}
+
 .composite>img.model{width:100%;height:100%;object-fit:cover;display:block}
 .composite img.garm{position:absolute;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35));pointer-events:none}
 .composite .g-top{left:24%;top:38%;width:52%;height:36%}
@@ -376,7 +382,7 @@ function render(){
  $('.phone').classList.toggle('dark',!!dark);
  document.querySelectorAll('.tabbar,.tray').forEach(e=>e.remove());
  if(main&&S.user){$('.phone').insertAdjacentHTML('beforeend',tabbar());
-  if(tab==='closet'&&S.tryList.length)$('.phone').insertAdjacentHTML('beforeend',`<div class="tray">${S.tryList.slice(0,4).map(id=>`<img src="${SRC(piece(id))}">`).join('')}<div class="grow"><b>Try-on list (${S.tryList.length})</b><div style="font-size:12px;opacity:.75">Ready when you are</div></div><button class="btn" style="width:auto;height:42px;padding:0 18px" data-act="tab" data-v="tryon">Try on</button></div>`);}
+  if(tab==='closet'&&S.tryList.length)$('.phone').insertAdjacentHTML('beforeend',`<div class="tray">${S.tryList.slice(0,4).map(id=>`<img src="${SRC(piece(id))}">`).join('')}<div class="grow"><b>Look list (${S.tryList.length})</b><div style="font-size:12px;opacity:.75">Ready when you are</div></div><button class="btn" style="width:auto;height:42px;padding:0 18px" data-act="tab" data-v="tryon">Try on</button></div>`);}
  bind();
 }
 function vWelcome(){return `<div class="pad" style="padding-top:34px;text-align:center">
@@ -417,7 +423,7 @@ function vAuth(){const create=authMode==='create';
  <button class="btn out" data-act="google"><span style="font-weight:800;font-size:19px;color:#4285F4">G</span> Continue with Google (demo)</button>
  <p class="sub" style="text-align:center;font-size:12px;margin-top:10px">Demo build — accounts are stored only on this device.</p>
  <p class="sub" style="text-align:center;margin-top:20px">${create?'Already have an account?':'New to Drape?'} <button class="txtbtn" style="padding:0" data-act="authswitch">${create?'Log in':'Create account'}</button></p></div>`}
-function tryTiles(){return `<div class="row" style="justify-content:space-between;margin-top:20px"><b>Try-on list (${S.tryList.length})</b>${S.tryList.length?`<button class="txtbtn" style="padding:0" data-act="cleartry">Clear all</button>`:''}</div>
+function tryTiles(){return `<div class="row" style="justify-content:space-between;margin-top:20px"><b>Look list (${S.tryList.length})</b>${S.tryList.length?`<button class="txtbtn" style="padding:0" data-act="cleartry">Clear all</button>`:''}</div>
 <div class="tiles">${S.tryList.map(id=>`<button class="tile" data-act="removetry" data-v="${id}"><img src="${SRC(piece(id))}"><span class="x">×</span></button>`).join('')}
 <button class="tile dash" data-act="tab" data-v="closet">+</button></div>`}
 function vHome(){
@@ -534,12 +540,12 @@ function makeLooks(occ){
  return looks;
 }
 function vTryon(){
- const seg=`<div class="seg" style="margin-top:16px"><button class="${trySeg==='virtual'?'on':''}" data-act="tryseg" data-v="virtual">Virtual try-on</button>
+ const seg=`<div class="seg" style="margin-top:16px"><button class="${trySeg==='virtual'?'on':''}" data-act="tryseg" data-v="virtual">Look Board</button>
  <button class="${trySeg==='style'?'on':''}" data-act="tryseg" data-v="style">${ic('spark','width:16px;height:16px')} Style Me</button></div>`;
  if(trySeg==='style')return `<div class="padtab">${header()}${seg}${vStyleMe()}</div>`;
  if(generating)return `<div class="padtab">${header()}${seg}
   <div class="scanwrap" style="margin-top:20px"><img src="${S.photo||U('1524504388940-b1c1722653e1',800)}" style="height:430px"><div class="scanline"></div></div>
-  <h2 style="text-align:center;margin-top:22px">Creating your looks…</h2>
+  <h2 style="text-align:center;margin-top:22px">Creating your look boards…</h2>
   <p class="sub" style="text-align:center">Styling pieces from your closet.</p></div>`;
  if(genResults&&genResults.length){
   const r=genResults[resultIdx];
@@ -562,17 +568,17 @@ function vTryon(){
  :`<button class="uploadcard" style="margin-top:20px" data-act="changephoto">
    <div style="color:var(--vio)">${ic('person','width:44px;height:44px')}</div>
    <b style="font-size:17px;display:block;margin-top:10px">Add your photo</b>
-   <span class="sub">A full-length photo works best for virtual try-on.</span></button>`}
+   <span class="sub">Your photo sits beside your outfit pieces on a clean look board.</span></button>`}
  <input type="file" id="file-photo" accept="image/*" hidden>
- <div class="row" style="justify-content:space-between;margin-top:22px"><b>Try-on list (${S.tryList.length})</b>
+ <div class="row" style="justify-content:space-between;margin-top:22px"><b>Look list (${S.tryList.length})</b>
  ${S.tryList.length?`<button class="txtbtn" style="padding:0" data-act="tab" data-v="closet">Edit</button>`:''}</div>
  ${lookRows.length?lookRows.map((l,li)=>`<div class="lookrow"><b style="font-size:13px">Look ${li+1}</b>
    ${l.items.slice(0,4).map(id=>piece(id)?`<img src="${SRC(piece(id))}">`:'').join('')}
    <button class="iconbtn" style="margin-left:auto;width:32px;height:32px;background:#fff;color:var(--ink)" data-act="removelook" data-v="${li}">${ic('x','width:15px;height:15px')}</button></div>`).join('')
  :`<p class="sub" style="margin-top:8px">Choose pieces from Closet</p>
    <button class="btn out" style="margin-top:10px" data-act="tab" data-v="closet">Choose pieces from Closet</button>`}
- <button class="btn" style="margin-top:22px" data-act="generate" ${(!S.photo||!lookRows.length)?'disabled':''}>${ic('spark')} Generate 3 looks</button>
- ${(!S.photo||!lookRows.length)?`<p class="sub" style="text-align:center;margin-top:10px">${!S.photo?'Add your photo above to enable try-on.':'Choose pieces from your closet to enable try-on.'}</p>`:''}
+ <button class="btn" style="margin-top:22px" data-act="generate" ${(!S.photo||!lookRows.length)?'disabled':''}>${ic('spark')} Create 3 look boards</button>
+ ${(!S.photo||!lookRows.length)?`<p class="sub" style="text-align:center;margin-top:10px">${!S.photo?'Add your photo above to create a look board.':'Choose pieces from your closet to create a look board.'}</p>`:''}
  ${!S.photo?`<div style="text-align:center"><button class="txtbtn" data-act="tpsample">Use sample model photo</button></div>`:''}
  ${S.history.length?`<h3 style="margin:26px 0 10px;font-size:15px">History</h3>
   <div class="tiles">${S.history.slice(0,8).map(h=>`<button class="tile" data-act="historylook" style="padding:0;overflow:hidden">${compositeHTML(h,'width:100%;height:100%')}</button>`).join('')}</div>`:''}
@@ -597,7 +603,7 @@ function vStyleResults(){
  :`<div style="text-align:center;margin-top:40px"><p class="sub">Add dresses, accessories or a top and bottom to create the look.</p>
   <button class="btn" style="margin-top:16px" data-act="add">Add pieces to closet</button></div>`}
  </div>
- <div class="pinned" style="bottom:84px"><button class="btn" data-act="styleconfirm" ${!styleSel.length?'disabled':''}>Confirm &amp; add to try-on</button></div>`}
+ <div class="pinned" style="bottom:84px"><button class="btn" data-act="styleconfirm" ${!styleSel.length?'disabled':''}>Confirm &amp; add to Look Board</button></div>`}
 function backHead(title){return `<div class="row"><button class="iconbtn" style="background:#fff;border:1.5px solid var(--line);color:var(--ink)" data-act="backprofile">${ic('chevL')}</button><h2>${title}</h2></div>`}
 function lookImg(h){const it=h.items&&piece(h.items[0]);return SRC(it)}
 function defaultVibe(){if(S.user&&S.user.vibePref)return S.user.vibePref;const m={Casual:'Relaxed',Minimal:'Minimal',Streetwear:'Bold',Classic:'Elegant',Sporty:'Relaxed',Boho:'Relaxed'};return m[(S.prefs.style||[])[0]]||'Chic'}
@@ -609,7 +615,7 @@ function garmentOverlays(items){const ps=(items||[]).map(id=>piece(id)).filter(B
  if(shoe)h+=`<img class="garm g-shoe" src="${SRC(shoe)}" alt="">`;
  if(acc)h+=`<img class="garm g-acc" src="${SRC(acc)}" alt="">`;
  return h}
-function compositeHTML(h,style,label){return `<div class="composite" style="${style||''}"><img class="model" src="${S.photo||U('1524504388940-b1c1722653e1',800)}" alt="">${garmentOverlays(h.items)}${label?'<span class="comp-label">Demo composite</span>':''}</div>`}
+function compositeHTML(h,style,label){const ps=(h.items||[]).map(id=>piece(id)).filter(Boolean).slice(0,4);return `<div class="composite lookboard" style="${style||''}"><img class="lb-photo" src="${S.photo||U('1524504388940-b1c1722653e1',800)}" alt=""><div class="lb-pieces">${ps.map(x=>`<img src="${SRC(x)}" alt="">`).join('')}</div>${label?'<span class="lb-tag">Look board</span>':''}</div>`}
 function confirmDialog(title,body,label,actName,v){$('#overlay').innerHTML=`<div class="dialogwrap"><div class="dialog" role="alertdialog" aria-label="${esc(title)}">
  <h3>${esc(title)}</h3><p class="sub">${esc(body)}</p>
  <div class="row" style="margin-top:22px"><button class="btn out grow" data-act="cancelreplace">Cancel</button>
@@ -702,7 +708,7 @@ function vHistory(){
   <span class="grow"><b style="font-size:14.5px;display:block">${esc(lookName(h,i))}</b>
   <span class="mut" style="font-size:12.5px">${h.items.map(id=>piece(id)&&piece(id).name).filter(Boolean).join(', ')}</span></span>
   ${ic('chevR','width:18px;height:18px')}</button>`).join('')
- :`<p class="sub" style="text-align:center;margin-top:44px">No try-ons yet. Generate your first look.</p>`}</div>`}
+ :`<p class="sub" style="text-align:center;margin-top:44px">No look boards yet. Create your first board.</p>`}</div>`}
 function vTryPhoto(){
  return `<div class="pad">${backHead('My try-on photo')}
  <p class="sub" style="margin-top:12px">This photo is used for virtual try-on. A full-length photo works best.</p>
