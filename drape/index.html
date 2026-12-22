@@ -169,9 +169,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 .composite{position:relative;overflow:hidden;background:#E7DFF8}
 .composite>img.model{width:100%;height:100%;object-fit:cover;display:block}
 .composite img.garm{position:absolute;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35));pointer-events:none}
-.composite .g-top{left:19%;top:20%;width:62%;height:42%}
-.composite .g-dress{left:22%;top:18%;width:56%;height:62%}
-.composite .g-bot{left:24%;top:52%;width:52%;height:40%}
+.composite .g-top{left:24%;top:38%;width:52%;height:36%}
+.composite .g-dress{left:25%;top:36%;width:50%;height:56%}
+.composite .g-bot{left:26%;top:60%;width:48%;height:36%}
 .composite .g-shoe{left:34%;bottom:2%;width:32%;height:16%}
 .composite .g-acc{right:4%;top:6%;width:26%;height:20%}
 .comp-label{position:absolute;left:12px;top:12px;background:rgba(17,24,39,.82);color:#fff;padding:6px 12px;border-radius:999px;font:600 12px Inter;z-index:3}
@@ -199,10 +199,10 @@ button{color:inherit}
 .shelfrow button,.savedcard,.tile,.garment,.lookrow{color:var(--ink)}
 .resultimg{height:min(420px,58dvh)}
 .resultimg .composite{height:100%}
-.composite>img.model{object-position:50% 16%}
-.composite .g-top{left:12%;top:24%;width:76%;height:48%}
-.composite .g-dress{left:16%;top:22%;width:68%;height:72%}
-.composite .g-bot{left:13%;top:53%;width:74%;height:46%}
+.composite>img.model{object-position:50% 8%}
+.composite .g-top{left:21%;top:40%;width:58%;height:40%}
+.composite .g-dress{left:23%;top:38%;width:54%;height:58%}
+.composite .g-bot{left:22%;top:62%;width:56%;height:36%}
 .composite .g-shoe{left:27%;bottom:0;width:46%;height:21%}
 .composite .g-acc{right:2%;top:4%;width:32%;height:24%}
 .arpill{position:absolute;left:14px;bottom:96px;z-index:45;background:rgba(17,24,39,.78);color:#fff;text-decoration:none;font:600 13px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;backdrop-filter:blur(6px);box-shadow:0 8px 20px rgba(0,0,0,.25)}
@@ -346,7 +346,7 @@ const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const piece=id=>S.pieces.find(p=>p.id===id);
 const initial=()=>((S.user&&S.user.name)||'G').trim()[0].toUpperCase();
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('.phone').appendChild(t);setTimeout(()=>t.remove(),2200)}
-function header(){return `<div class="row" style="justify-content:space-between"><div class="logo">Drape</div><div class="avatar">${initial()}</div></div>`}
+function header(){return `<div class="row" style="justify-content:space-between"><button class="logo" data-act="gohome" aria-label="Drape home" style="background:none;border:0;cursor:pointer;padding:0">Drape</button><div class="avatar">${initial()}</div></div>`}
 function tabbar(){const t=[['home','home','Home'],['closet','hanger','Closet'],['tryon','dress','Try on'],['profile','person','Profile']];
 return `<nav class="tabbar">${t.map(([k,i,l])=>`<button class="tab ${tab===k?'on':''}" data-act="tab" data-v="${k}"><span class="tpill">${ic(i)}</span>${l}</button>`).join('')}</nav>`}
 function render(){
@@ -619,7 +619,7 @@ function vProfile(){
  const favs=S.pieces.filter(p=>p.fav);
  const menu=[['heart','Favorite pieces','favorites'],['clock','Try-on history','history'],['spark','Style preferences','editprefs'],['image','My try-on photo','tryphoto'],['gear','Settings','settingsview']];
  return `<div class="padtab">
- <div class="row" style="justify-content:space-between"><div class="logo">Drape</div>
+ <div class="row" style="justify-content:space-between"><button class="logo" data-act="gohome" aria-label="Drape home" style="background:none;border:0;cursor:pointer;padding:0">Drape</button>
  <button class="iconbtn" style="background:#fff;color:var(--ink)" data-act="settingsview">${ic('kebab')}</button></div>
  <div style="text-align:center;margin-top:20px">
  ${S.user&&S.user.avatar?`<img src="${S.user.avatar}" style="width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;margin:0 auto">`:`<div class="avatar" style="width:88px;height:88px;font-size:36px;margin:0 auto">${initial()}</div>`}
@@ -910,6 +910,7 @@ case 'changephoto':{toast('Opening photo picker…');const fp=$('#file-photo');i
     if(r.saved){const rec={items:r.items,occ:r.occ,vibe:r.vibe};if(!S.saved.some(h=>lookKey(h)===lookKey(rec)))S.saved.unshift(rec)}
     else{const ix=S.saved.findIndex(h=>h.occ===r.occ&&h.vibe===r.vibe&&JSON.stringify(h.items)===JSON.stringify(r.items));if(ix>=0)S.saved.splice(ix,1)}
     save();render();toast(r.saved?'Look saved':'Removed from saved');break}
+  case 'gohome':{tab='home';view='home';genResults=null;render();$('#screen').scrollTop=0;break}
   case 'share':{const txt='My Drape look: '+(genResults[resultIdx].items.map(id=>piece(id)&&piece(id).name).filter(Boolean).join(', '));
     if(navigator.share)navigator.share({title:'Drape look',text:txt}).then(()=>toast('Look shared')).catch(e=>toast(e&&e.name==='AbortError'?'Share cancelled':'Could not share — try again'));
     else if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt+' '+location.href).then(()=>toast('Look copied to share')).catch(()=>toast(txt));
